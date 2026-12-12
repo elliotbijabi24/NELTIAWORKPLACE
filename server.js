@@ -7,6 +7,7 @@ fs.mkdirSync(DIR,{recursive:true});
 /* Accounts and classes are saved in DATA_DIR. Live data (students, chat, signaling) stays in memory. */
 let store={users:{},rooms:{}};
 try{store=Object.assign(store,JSON.parse(fs.readFileSync(F,'utf8')))}catch(e){}
+for(const u of Object.values(store.users))u.role='b'; /* every account is Host and Attendant */
 const mem={students:{},sig:{},chat:{}},COLS={rooms:store.rooms,...mem},ADM={},conns=new Set();
 let dirty=false;const save=()=>{dirty=true};
 const flushDisk=()=>{if(!dirty)return;dirty=false;try{fs.writeFileSync(F+'.tmp',JSON.stringify(store));fs.renameSync(F+'.tmp',F)}catch(e){console.error('save failed',e.message)}};
@@ -44,10 +45,10 @@ app.post('/api/signup',async(q,s)=>{
   if(!/^\S+@\S+\.\S+$/.test(e)||e.length>80)return s.status(400).json({error:'Enter a valid email.'});
   if(!n)return s.status(400).json({error:'Enter your name.'});
   if(typeof pw!=='string'||pw.length<8||pw.length>100)return s.status(400).json({error:'Password must be 8 to 100 characters.'});
-  if(!['t','s','b'].includes(role))return s.status(400).json({error:'Pick a role.'});
+  
   const salt=crypto.randomBytes(16).toString('hex'),h=await scrypt(pw,salt);
   if(Object.values(store.users).some(u=>u.email===e))return s.status(409).json({error:'That email already has an account. Log in instead.'});
-  const u={id:'u_'+crypto.randomBytes(8).toString('hex'),email:e,name:n,role,salt,hash:h,created:Date.now()};
+  const u={id:'u_'+crypto.randomBytes(8).toString('hex'),email:e,name:n,role:'b',salt,hash:h,created:Date.now()};
   store.users[u.id]=u;save();setCookie(q,s,mk(u.id,'u'));s.json({account:pub(u)});
 });
 app.post('/api/login',async(q,s)=>{

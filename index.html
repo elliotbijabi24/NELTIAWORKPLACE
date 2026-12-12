@@ -57,6 +57,15 @@ ul{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}li{paddin
 .bar2{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd)}
 .bar2 button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;padding:8px 8px;font-size:12px;background:var(--card);color:var(--tx);border:1px solid var(--bd)}.bar2 button span{font-size:20px}.bar2 button.off{color:var(--mu);text-decoration:line-through}.bar2 button.on{background:var(--ac);color:var(--onac)}.bar2 .lv{background:var(--ab);color:#111;border-color:var(--ab)}
 .hide{display:none!important}video,canvas{display:none}
+#scrC.big{position:fixed;left:0;right:0;top:0;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:45;margin:0;padding:0;border:0;border-radius:0;background:#000;display:flex;flex-direction:column}
+#scrC.big h2,#scrC.big #scs{display:none}
+#scrC.big video{flex:1;min-height:0;width:100%!important;height:100%;object-fit:contain;border-radius:0!important}
+#scrC.big .row{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;margin:0;z-index:2}
+#scBar{display:none}
+#scrC.big #scBar{display:flex;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;z-index:2;align-items:center;gap:8px;background:rgba(0,0,0,.65);color:#fff;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700}
+#scBar .dot{display:block;width:12px;height:12px}
+body.scbig{overflow:hidden}
+
 </style>
 </head>
 <body class="hm">
@@ -90,7 +99,7 @@ ul{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}li{paddin
 </div>
 <div id="auth" class="card hide"><h2 id="at">Log in</h2>
   <input type="text" id="an" placeholder="Your name" maxlength="30" class="hide">
-  <div class="mu hide" id="arl" style="margin-top:6px">I am a…</div><div class="row hide" id="ar" style="margin-top:6px"><button class="g" id="arH">🎓 Host (teacher)</button><button class="g on" id="arA">🙋 Attendant (student)</button><button class="g" id="arB">🔄 Both (host &amp; attend)</button></div>
+  <div class="mu hide" id="arl" style="margin-top:6px">Account type</div><div class="row hide" id="ar" style="margin-top:6px"><button class="g on" id="arB" type="button">🔄 Both (host &amp; attend)</button></div>
   <input type="text" id="ae" placeholder="Email" maxlength="60" inputmode="email" autocapitalize="off">
   <input type="password" id="apw" placeholder="Password (8+ characters)" maxlength="100" autocomplete="current-password">
   <div class="mu" id="am" style="color:var(--ab)"></div>
@@ -148,7 +157,7 @@ ul{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}li{paddin
 <div id="stuView" class="hide">
   <div class="top"><button class="g" id="bkS" style="padding:4px 12px">← Back</button><span class="live">● LIVE</span><span style="color:var(--mu)">Code: <b class="rc" style="color:var(--ac)"></b></span><span class="clk">0:00</span></div>
   <div class="bar2"><button id="bMic" class="off"><span>🎤</span>Mic</button><button id="bCam"><span>📷</span>Camera</button><button id="bChat"><span>💬</span>Chat</button><button id="bHand"><span>✋</span>Hand</button><button id="bBrk" disabled><span>☕</span>Break</button><button id="bEnd" class="lv"><span>🚪</span>Leave</button></div>
-  <div id="scrC" class="card hide"><h2 id="scl">🖥 Teacher’s screen</h2><video id="scr" autoplay playsinline muted style="display:block;width:100%;border-radius:10px;background:#000"></video><div class="mu" id="scs">Connecting…</div><div class="row"><button class="g" id="unm">🔊 Unmute</button></div></div>
+  <div id="scrC" class="card hide"><h2 id="scl">🖥 Teacher’s screen</h2><video id="scr" autoplay playsinline muted style="display:block;width:100%;border-radius:10px;background:#000"></video><div class="mu" id="scs">Connecting…</div><div class="row"><button class="g" id="unm">🔊 Unmute</button><button class="g" id="enl">⛶ Enlarge</button></div><div id="scBar"><span class="dot" id="scDot"></span><span id="scSt">Present</span></div></div>
   <div id="mreq" class="card hide" style="border-top-color:var(--wa)">🎤 The host requires your microphone to be on. Tap Mic.</div>
   <div id="warn"><span>⚠️</span><div>We can’t detect you!<div style="font-weight:400;font-size:14px" id="warnT"></div></div></div>
   <div class="card">
@@ -173,7 +182,7 @@ ul{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}li{paddin
 
 <div id="tchView" class="hide">
   <div class="top"><button class="g" id="bkT" style="padding:4px 12px">← Back</button><span class="live">● LIVE · Teacher</span><span class="clk">0:00</span></div>
-  <div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1"><div class="mu">Class code</div><b class="rc" style="font-size:22px;letter-spacing:3px;color:var(--ac)"></b></div><button id="tCp">🔗 Copy class link</button></div>
+  <div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><div class="mu">Class code</div><b class="rc" style="font-size:22px;letter-spacing:3px;color:var(--ac)"></b></div><div style="flex:1;min-width:120px"><div class="mu">Password</div><b id="tPw" style="font-size:22px;letter-spacing:3px;color:var(--ac)">—</b></div><div class="row" style="margin:0;width:100%"><button id="tCp">🔗 Copy class link</button><button class="g" id="tCc">📋 Copy code &amp; password</button><button class="g hide" id="tNp">🔑 New password</button></div></div>
   <div class="card">
     <h2>Live class dashboard · code <span class="rc" style="color:var(--ac);letter-spacing:2px"></span></h2>
     <div class="sum" id="sum"></div>
@@ -183,6 +192,7 @@ ul{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}li{paddin
   </div>
 </div>
 </main>
+<div id="endM" class="hide" style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="text-align:center;max-width:360px;margin:0"><div style="font-size:40px">🚪</div><div class="big">Leave and end this class?</div><div class="mu" style="margin:6px 0 14px">Leaving will end the class for everyone. Attendants will be disconnected, and your screen sharing and mic will stop.</div><div class="row" style="justify-content:center"><button id="endY" style="background:var(--ab);color:#fff">End class &amp; leave</button><button class="g" id="endN">Stay in class</button></div></div></div>
 <div id="chk" class="hide" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="text-align:center;max-width:340px;margin:0"><div style="font-size:40px">👋</div><div class="big">Are you there?</div><div class="mu" style="margin:6px 0 14px">Tap to confirm within <b id="chkT">1:00</b> or you will be marked absent.</div><button id="chkb" style="width:100%">I’m here</button></div></div>
 <div id="chatP" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--card);border-top:3px solid var(--ac);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));max-height:70vh"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">💬 Class chat</h2><button class="g" id="cx" style="padding:4px 12px">← Back</button></div><ul id="msgs" style="max-height:38vh;margin:8px 0"></ul><div style="display:flex;gap:8px"><input type="text" id="cin" placeholder="Message…" maxlength="300" style="margin:0"><button id="csend">Send</button></div></div>
 <div id="guide" class="hide" style="position:fixed;inset:0;z-index:85;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))"><div style="max-width:640px;margin:0 auto">
@@ -430,7 +440,10 @@ function watchSig(){
       if(p&&x.answer&&x.oid===p.oid&&!p.done){p.done=true;p.pc.setRemoteDescription({type:'answer',sdp:x.answer}).catch(()=>{})}})
   },()=>{});
 }
-function showMedia(st){const v=st.getVideoTracks().length>0;$('scr').style.display=v?'block':'none';$('scl').textContent=v?'🖥 Teacher’s screen':'🎙 Teacher is speaking'}
+function showMedia(st){const v=st.getVideoTracks().length>0;$('enl').classList.toggle('hide',!v);if(!v)scBig(false);$('scr').style.display=v?'block':'none';$('scl').textContent=v?'🖥 Teacher’s screen':'🎙 Teacher is speaking'}
+function scSync(){$('scSt').textContent=$('status').textContent+(S.hand?' · ✋':'');$('scDot').style.background=$('dot').style.background||'var(--mu)'}
+function scBig(on){const c=$('scrC');c.classList.toggle('big',!!on);document.body.classList.toggle('scbig',!!on);$('enl').textContent=on?'⤡ Shrink':'⛶ Enlarge';if(on)scSync()}
+setInterval(()=>{if($('scrC').classList.contains('big'))scSync()},400);
 function tryPlay(){const v=$('scr');v.muted=false;v.play().then(()=>{$('unm').textContent='🔇 Mute'}).catch(()=>{v.muted=true;v.play().catch(()=>{});$('unm').textContent='🔊 Tap to hear'})}
 async function answerOffer(d){
   S.lo=d.oid;if(S.spc){try{S.spc.close()}catch(e){}}
@@ -439,7 +452,16 @@ async function answerOffer(d){
   pc.onconnectionstatechange=()=>{const s=pc.connectionState;$('scs').textContent=s==='connected'?'Connected':s==='failed'?'Could not connect to the host’s screen or voice. Try Wi-Fi, or tell the host.':'Connecting…'};
   try{
     await pc.setRemoteDescription({type:'offer',sdp:d.offer});
-    S.mtx=pc.getTransceivers().find(t=>t.direction==='sendonly')||null;
+    /* The host offers one audio line marked recvonly ("send me your voice"). The browser answers it as
+       inactive unless we switch that line to sendonly, which is why student mics were silent. */
+    S.mtx=null;
+    try{
+      let mid=null;
+      d.offer.split(/\r?\nm=/).slice(1).forEach(sec=>{if(/^audio /.test(sec)&&/a=recvonly/.test(sec)){const mm=/a=mid:(\S+)/.exec(sec);if(mm)mid=mm[1]}});
+      let tr=mid!==null?pc.getTransceivers().find(t=>t.mid===mid):null;
+      if(!tr){const au=pc.getTransceivers().filter(t=>t.receiver&&t.receiver.track&&t.receiver.track.kind==='audio');tr=au[au.length-1]||null}
+      if(tr){tr.direction='sendonly';S.mtx=tr}
+    }catch(e){}
     await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);
     await S.db.collection('sig').doc(S.room+'_'+S.uid).update({answer:pc.localDescription.sdp});
     if(S.mt&&S.mtx)S.mtx.sender.replaceTrack(S.mt).catch(()=>{});
@@ -458,7 +480,8 @@ function watchScreen(){
   if(!S.db)return;
   S.u4=S.db.collection('sig').doc(S.room+'_'+S.uid).onSnapshot(s=>{const d=s.exists?s.data():null;if(d&&d.offer&&!d.answer&&d.oid!==S.lo)answerOffer(d)},()=>{});
   S.u5=S.db.collection('rooms').doc(S.room).onSnapshot(s=>{const d=s.exists?s.data():null;if(!d)return;
-    if(!d.sharing){$('scrC').classList.add('hide');$('scr').srcObject=null}
+    if(!d.sharing){scBig(false);$('scrC').classList.add('hide');$('scr').srcObject=null}
+    if(d.live===false&&S.role==='s'&&!S.endedShown){S.endedShown=true;toast('The host ended the class.');setTimeout(()=>{if(S.role==='s')back()},1800)}
     S.mm=d.micmode||'opt';$('bMic').classList.toggle('lock',S.mm==='off');
     if(S.mm==='off'&&S.micOn)setMic();
     $('mreq').classList.toggle('hide',!(S.mm==='req'&&!S.micOn));
@@ -490,7 +513,7 @@ function back(){
   if(S.status==='waiting'&&S.db)S.db.collection('students').doc(S.uid).delete().catch(()=>{});
   if(S.on)end();
   if(S.u1){S.u1();S.u1=null}if(S.u2){S.u2();S.u2=null}
-  stopAll();['u3','u4','u5','u6'].forEach(k=>{if(S[k]){S[k]();S[k]=null}});if(S.spc){S.spc.close();S.spc=null}$('scrC').classList.add('hide');S.lo='';
+  stopAll();['u3','u4','u5','u6'].forEach(k=>{if(S[k]){S[k]();S[k]=null}});if(S.spc){S.spc.close();S.spc=null}scBig(false);$('scrC').classList.add('hide');S.lo='';S.endedShown=false;
   S.hand=false;$('bHand').classList.remove('on');
   if(S.stream){S.stream.getTracks().forEach(t=>t.stop());S.stream=null}$('gate').classList.add('hide');
   ['chatP','stuView','tchView','wait','hostp','inv','lobby','rosP'].forEach(i=>$(i).classList.add('hide'));
@@ -560,6 +583,7 @@ $('dl').onclick=async()=>{
 };
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(S.tt);S.tt=setTimeout(()=>t.style.opacity=0,2500)};
 $('bMic').onclick=stuMic;
+$('enl').onclick=()=>scBig(!$('scrC').classList.contains('big'));$('scr').onclick=()=>scBig(!$('scrC').classList.contains('big'));
 $('tShare').onclick=shareScreen;$('tMic').onclick=hostMic;$('unm').onclick=()=>{const v=$('scr');v.muted=!v.muted;v.play().catch(()=>{});$('unm').textContent=v.muted?'🔊 Unmute':'🔇 Mute'};
 function theme(m){document.documentElement.dataset.theme=m;$('dm').checked=m==='dark';$('mode').textContent=m==='dark'?'☀️':'🌙';LS.set('pc-theme',m)}
 function pick(role,from){S.from=from||'home';
@@ -574,7 +598,7 @@ let tm=LS.get('pc-theme')||'light';
 theme(tm);
 $('mode').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('rHost').onclick=()=>pick('t');$('rAtt').onclick=()=>pick('s');
-$('jb').onclick=()=>{$('join').classList.add('hide');$(S.from==='welc'?'welc':'home').classList.remove('hide');document.body.classList.add('hm');$('dbnote').textContent=''};
+$('jb').onclick=()=>{$('join').classList.add('hide');$(S.acct?'home':S.from==='welc'?'welc':'home').classList.remove('hide');document.body.classList.add('hm');$('dbnote').textContent=''};
 function paintAv(el,pic,av,name){
   el.textContent='';el.style.background='';
   if(typeof pic==='string'&&pic.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=pic;im.style.cssText='width:100%;height:100%;object-fit:cover';el.append(im)}
@@ -601,11 +625,10 @@ $('fil').onchange=e=>{
 paintMe();
 setTimeout(()=>{$('load').classList.add('out');setTimeout(()=>$('load').classList.add('hide'),800);if(!S.consent)setTimeout(()=>$('ck').classList.remove('hide'),1000)},5000);
 function acct(){return window.__me||null}
-let amode='in',arole='s';
-const markRole=()=>{['arH','arA','arB'].forEach((id,i)=>$(id).classList.toggle('on',arole==='tsb'[i]))};
-$('arH').onclick=()=>{arole='t';markRole()};$('arA').onclick=()=>{arole='s';markRole()};$('arB').onclick=()=>{arole='b';markRole()};
+let amode='in',arole='b';
+
 function authShow(m){amode=m;$('welc').classList.add('hide');$('auth').classList.remove('hide');$('at').textContent=m==='in'?'Log in':'Sign up';$('ago').textContent=m==='in'?'Log in':'Create account';$('an').classList.toggle('hide',m==='in');$('ar').classList.toggle('hide',m==='in');$('arl').classList.toggle('hide',m==='in');$('am').textContent='';const a=acct();if(a&&m==='in')$('ae').value=a.email}
-function signedIn(a){S.acct=a;$('name').value=a.name;paintMe();$('auth').classList.add('hide');toast('Welcome, '+a.name+'!');if(a.role==='t'||a.role==='s')pick(a.role,'welc');else $('home').classList.remove('hide')}
+function signedIn(a){S.acct=a;$('name').value=a.name;paintMe();$('auth').classList.add('hide');toast('Welcome, '+a.name+'!');$('welc').classList.add('hide');$('hb').classList.add('hide');$('home').classList.remove('hide')}
 $('wlog').onclick=()=>authShow('in');$('wsign').onclick=()=>authShow('up');
 $('aback').onclick=()=>{$('auth').classList.add('hide');$('welc').classList.remove('hide')};
 $('wskip').onclick=()=>{$('welc').classList.add('hide');$('home').classList.remove('hide')};
@@ -691,9 +714,10 @@ async function openDash(code){
   await S.db.collection('rooms').doc(code).update({live:true}).catch(()=>{});
   try{const r=await S.db.collection('rooms').doc(code).get();$('wr').checked=!!(r.exists&&r.data().wr);$('mm').value=(r.exists&&r.data().micmode)||'opt';segSync('mm')}catch(e){}
   $('hostp').classList.add('hide');$('inv').classList.add('hide');$('tchView').classList.remove('hide');S.cs=Date.now();
-  document.querySelectorAll('.rc').forEach(e=>e.textContent=code);
+  document.querySelectorAll('.rc').forEach(e=>e.textContent=code);paintPw(code);
   watchStudents();watchChat();watchSig();
 }
+function paintPw(code){const pw=PWS[code]||LS.get('pc-pw-'+code);$('tPw').textContent=pw||'—';$('tNp').classList.toggle('hide',!!pw)}
 function lobbyWait(){
   return new Promise(res=>{
     $('join').classList.add('hide');$('lobby').classList.remove('hide');
@@ -735,16 +759,18 @@ $('sid').value=LS.get('pc-sid')||'';
 $('mm').onchange=()=>{if(S.db&&S.room)S.db.collection('rooms').doc(S.room).update({micmode:$('mm').value}).catch(()=>{})};
 $('pwr').onclick=()=>{$('pwh').value=gp(8);$('cdh').value=gp(6)};
 $('hnow').onclick=()=>createClass(true);$('hsch').onclick=()=>createClass(false);
-$('hpb').onclick=()=>{$('hostp').classList.add('hide');if(S.u6){S.u6();S.u6=null}$(S.from==='welc'?'welc':'home').classList.remove('hide');document.body.classList.add('hm')};
+$('hpb').onclick=()=>{$('hostp').classList.add('hide');if(S.u6){S.u6();S.u6=null}$(S.acct?'home':S.from==='welc'?'welc':'home').classList.remove('hide');document.body.classList.add('hm')};
 $('ib').onclick=()=>{$('inv').classList.add('hide');if(S.invDash){S.invDash=false;$('tchView').classList.remove('hide')}else $('hostp').classList.remove('hide')};
 const cpy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast('Copy was blocked. Select the link above and copy it by hand.')}};
 $('icl').onclick=()=>cpy(linkFor(S.ic),LKS[S.ic]||LS.get('pc-lk-'+S.ic)?'Class link copied. It joins without a password.':'Copied. This link still needs the password. Tap New link for a no-password link.');
 $('ilk').onclick=async()=>{const k=gp(10);try{await S.db.collection('rooms').doc(S.ic).update({lk:await hpw('L'+S.ic,k)});LKS[S.ic]=k;LS.set('pc-lk-'+S.ic,k);$('il').textContent=linkFor(S.ic);$('il2').textContent='Anyone with this link joins without a password. Share it only with people you invited.';toast('New link made. The old link no longer works.')}catch(e){toast('Could not make a new link.')}};
 $('tCp').onclick=async()=>{try{await ensureKey(S.room);cpy(linkFor(S.room),'Class link copied. Attendants join without a password.')}catch(e){toast('Could not make the link.')}};
+$('tCc').onclick=()=>{const pw=PWS[S.room]||LS.get('pc-pw-'+S.room);cpy('Class code: '+S.room+(pw?'\nPassword: '+pw:''),pw?'Class code and password copied.':'Class code copied. Tap New password to make a password.')};
+$('tNp').onclick=async()=>{const pw=gp(8);try{await S.db.collection('rooms').doc(S.room).update({ph:await hpw(S.room,pw)});PWS[S.room]=pw;LS.set('pc-pw-'+S.room,pw);paintPw(S.room);toast('New password set. It only works with this class code.')}catch(e){toast('Could not change the password.')}};
 $('tInv').onclick=async()=>{let r={};try{const d=await S.db.collection('rooms').doc(S.room).get();if(d.exists)r=d.data()}catch(e){}$('tchView').classList.add('hide');showInvite(S.room,r);$('ist').classList.add('hide');S.invDash=true};
 $('ist').onclick=()=>openDash(S.ic);
 $('icp').onclick=async()=>{const t=S.it+'\n'+(S.iwh?'When: '+whenTxt(S.iwh)+'\n':'')+'Link: '+linkFor(S.ic)+'\nClass code: '+S.ic+'\nPassword: '+$('ip').textContent;try{await navigator.clipboard.writeText(t);toast('Invite copied.')}catch(e){toast('Copy was blocked. Select the details and copy them by hand.')}};
-$('inp').onclick=async()=>{const pw=gp(8);try{await S.db.collection('rooms').doc(S.ic).update({ph:await hpw(S.ic,pw)});PWS[S.ic]=pw;LS.set('pc-pw-'+S.ic,pw);$('ip').textContent=pw;toast('New password set. It only works with this class code.')}catch(e){toast('Could not change the password.')}};
+$('inp').onclick=async()=>{const pw=gp(8);try{await S.db.collection('rooms').doc(S.ic).update({ph:await hpw(S.ic,pw)});PWS[S.ic]=pw;LS.set('pc-pw-'+S.ic,pw);$('ip').textContent=pw;paintPw(S.ic);toast('New password set. It only works with this class code.')}catch(e){toast('Could not change the password.')}};
 function applyHash(auto){
   const m=(location.hash||'').replace('#','').toUpperCase().match(/^([A-Z0-9]{4,8})(?:-([A-Z0-9]{4,20}))?$/);if(!m)return;
   const c=m[1],pw=m[2]||'';$('code').value=c;$('wcode').value=c;S.lkey=pw;if(pw){$('pw').classList.add('hide');$('wpw').classList.add('hide')}
@@ -759,7 +785,11 @@ $('ckm').onclick=()=>{menu(false);$('ck').classList.remove('hide')};
 $('gm').onclick=()=>{menu(false);$('guide').classList.remove('hide')};$('wg').onclick=()=>$('guide').classList.remove('hide');$('gx').onclick=()=>$('guide').classList.add('hide');
 $('gc').onchange=()=>{$('gallow').disabled=!$('gc').checked};
 $('wr').onchange=()=>{if(S.db&&S.room)S.db.collection('rooms').doc(S.room).update({wr:$('wr').checked}).catch(()=>{})};
-$('bkS').onclick=back;$('bkT').onclick=back;$('bkW').onclick=back;
+$('bkS').onclick=back;$('bkW').onclick=back;
+$('bkT').onclick=()=>$('endM').classList.remove('hide');
+$('endN').onclick=()=>$('endM').classList.add('hide');
+$('endY').onclick=()=>{$('endM').classList.add('hide');back()};
+window.addEventListener('beforeunload',e=>{if(S.role==='t'&&S.room&&!$('tchView').classList.contains('hide')){e.preventDefault();e.returnValue=''}});
 const openChat=()=>{$('chatP').classList.toggle('hide');$('cin').focus()};
 $('bChat').onclick=openChat;$('tChat').onclick=openChat;$('cx').onclick=()=>$('chatP').classList.add('hide');
 $('csend').onclick=sendChat;$('cin').onkeydown=e=>{if(e.key==='Enter')sendChat()};
