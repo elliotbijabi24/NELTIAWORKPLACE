@@ -1,0 +1,39 @@
+# NELTIA Workplace
+
+Online class attendance with real accounts, a live teacher dashboard, waiting room, chat and screen sharing.
+Node.js server (Express + WebSocket). No database to set up.
+
+## Run it on your computer
+    npm install
+    npm start        # then open http://localhost:3000
+
+## Put it online with GitHub + Render (free)
+GitHub Pages can't run a server, so GitHub stores the code and Render runs it.
+1. Create a GitHub repository and upload every file in this folder (index.html, client.js, server.js, package.json, render.yaml, README.md).
+2. Go to render.com, sign in with GitHub, tap New > Web Service, pick the repository.
+3. Build command `npm install`, start command `npm start`, then Create. Render gives you a public https:// link.
+   (Or choose New > Blueprint and it reads render.yaml for you.)
+
+The camera only works on https, which Render provides.
+
+## Keeping accounts between restarts
+Accounts and classes are saved to the `data/` folder (set another place with the DATA_DIR variable).
+Render's free plan wipes the disk on every restart or redeploy, which deletes accounts. To keep them,
+add a Render Disk (paid) mounted at /var/data and set DATA_DIR=/var/data, or host on a service with a volume.
+
+## Settings (environment variables)
+- PORT: set by the host automatically
+- SESSION_SECRET: long random text that signs login cookies (render.yaml generates one)
+- DATA_DIR: where accounts and classes are saved
+
+## What the server enforces
+- Passwords are hashed (scrypt). Login and signup are rate limited.
+- Only logged-in Host or Both accounts can create classes. Only a class's host can change it.
+- Class passwords and invite links are checked on the server; the hashes are never sent to students.
+- Students in a waiting room can't see chat or the screen share until admitted.
+- Students can only write their own attendance row. The chat teacher flag can't be faked.
+
+## Known limits
+- Screen share uses Google STUN only. Strict school or office networks may need a TURN server.
+- Attendance detection runs in the student's browser, so a determined student can tamper with it.
+- Live data (who is in the room, chat) is in memory and resets on restart. Run one instance only.

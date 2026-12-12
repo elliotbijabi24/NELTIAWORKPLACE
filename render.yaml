@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: neltia-workplace
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true

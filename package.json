@@ -1,0 +1,10 @@
+{
+  "name": "neltia-workplace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NELTIA Workplace: online class attendance with accounts and a live teacher dashboard",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.0", "ws": "^8.18.0" }
+}

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NELTIA Workplace</title>
+<style>
+:root{color-scheme:light;--bg:#eef6fe;--card:#ffffff;--tx:#0f2238;--mu:#5b7189;--bd:#d3e5f6;--ok:#16a34a;--wa:#ea7a0c;--br:#64748b;--ab:#dc2626;--ac:#2196f3;--onac:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0b0b;--card:#1a1a1a;--tx:#f5f5f5;--mu:#9a9a9a;--bd:#2e2e2e;--ok:#4ade80;--wa:#fb923c;--br:#9ca3af;--ab:#ef4444;--ac:#ffffff;--onac:#000}
+:root[data-theme="dark"] .logo{background:#fff;color:#000;box-shadow:none}.logo circle{fill:#fff}:root[data-theme="dark"] .logo circle{fill:#000}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:10px}.hr{margin-left:auto;display:flex;align-items:center;gap:8px}#mode,#mnu{padding:6px 12px;font-size:18px}#me{width:34px;height:34px;font-size:18px;cursor:pointer;flex:none}
+body.hm h1,body.hm p.s{display:none}
+#load{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .7s}#load.out{opacity:0;pointer-events:none}
+#load .dots{display:flex;gap:14px;height:56px;align-items:center}#load .dots i{width:18px;height:18px;border-radius:50%;background:var(--ac);animation:wv 2.4s ease-in-out infinite}
+#load .dots i:nth-child(2){animation-delay:.3s}#load .dots i:nth-child(3){animation-delay:.6s}#load .dots i:nth-child(4){animation-delay:.9s}
+@keyframes wv{0%,100%{transform:translateY(9px)}50%{transform:translateY(-9px)}}
+#ar button.on{background:var(--ac);color:var(--onac)}
+.wv{display:flex;gap:10px;justify-content:center;height:44px;align-items:center}.wv i{width:12px;height:12px;border-radius:50%;background:var(--ac);animation:wv 2.4s ease-in-out infinite}.wv i:nth-child(2){animation-delay:.3s}.wv i:nth-child(3){animation-delay:.6s}.wv i:nth-child(4){animation-delay:.9s}
+#pw,#wpw,#pwh{text-transform:uppercase}
+#cr{position:fixed;right:10px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:30;font-size:10px;color:var(--mu);opacity:.85;pointer-events:none;text-align:right;max-width:70vw}body:has(#stuView:not(.hide)) #cr{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;margin-top:10px;cursor:pointer}.sw input{display:none}.sw i{width:46px;height:27px;border-radius:99px;background:var(--bd);position:relative;transition:.2s;flex:none}.sw i::after{content:'';position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.sw input:checked+i{background:var(--ac)}.sw input:checked+i::after{left:22px;background:var(--onac)}
+.mic-set{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:12px 0}.ms-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ms-h b{display:block;font-size:15px}.ms-h small{color:var(--mu);font-size:12px}.ms-i{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;background:var(--card);color:var(--tx);border:2px solid var(--bd);font-weight:600;transition:.15s}.seg button span{font-size:22px}.seg button b{font-size:13px}.seg button small{font-size:11px;color:var(--mu);font-weight:400}.seg button.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}.seg-note{margin-top:8px;font-size:12px}
+.bar2 button.lock{opacity:.45}
+.brand{text-align:center;margin:6px 0 22px}.logo{width:68px;height:68px;border-radius:20px;margin:0 auto 12px;background:linear-gradient(135deg,#7dd0ff,#2196f3);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;box-shadow:0 8px 24px rgba(33,150,243,.35)}
+.bn{font-size:30px;font-weight:800;letter-spacing:3px;color:var(--ac)}.bw{font-size:13px;letter-spacing:6px;color:var(--mu);font-weight:600}
+.q{font-size:20px;text-align:center;margin:0 0 14px}
+.role{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-bottom:12px;padding:18px;border-radius:18px;background:var(--card);color:var(--tx);border:2px solid var(--bd);box-shadow:0 4px 14px rgba(33,150,243,.08);font-weight:400}
+.role:hover,.role:active{border-color:var(--ac)}.role .ri{font-size:30px;width:56px;height:56px;border-radius:16px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
+.role .tx{flex:1}.role b{font-size:19px;display:block}.role small{color:var(--ac);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:11px}.role em{display:block;font-style:normal;color:var(--mu);font-size:13px;margin-top:4px}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);accent-color:var(--ac);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 16px 100px}
+h1{font-size:22px;margin:4px 0 2px;color:var(--ac);letter-spacing:.3px}h2{font-size:15px;margin:0 0 8px}p.s{color:var(--mu);margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:14px;padding:16px;margin-bottom:12px}
+.st{display:flex;align-items:center;gap:12px}.dot{width:16px;height:16px;border-radius:50%;background:var(--mu);flex:none}
+.big{font-size:22px;font-weight:700}.mu{color:var(--mu);font-size:14px}
+button,input[type=text],input[type=password]{font:inherit;border-radius:10px;padding:11px 16px}
+button{border:0;background:var(--ac);color:var(--onac);cursor:pointer;font-weight:700}
+button.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}button:disabled{opacity:.4;cursor:not-allowed}
+input[type=text],input[type=password]{border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s}
+.pips{display:flex;gap:6px}.pip{width:28px;height:10px;border-radius:5px;background:var(--ac)}.pip.u{background:var(--bd)}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;margin-top:10px}select{font:inherit}
+#warn{display:none;background:var(--ab);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;font-weight:700;align-items:center;gap:12px;animation:p 1s infinite}
+#warn span{font-size:30px}@keyframes p{50%{opacity:.6}}
+ul{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}li{padding:6px 0;border-bottom:1px solid var(--bd);font-size:14px}li b{color:var(--mu);font-weight:500;margin-right:8px}
+.stu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;aspect-ratio:4/3;border:2px solid var(--bd);border-radius:12px;background:var(--bg);padding:8px;overflow:hidden}.stu .dot{display:none}.stu .mu{font-size:11px}.stu .n{font-weight:600;font-size:14px}
+.chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:#111}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.sum div{flex:1;min-width:70px;text-align:center;border:1px solid var(--bd);border-radius:10px;padding:8px}.sum b{display:block;font-size:20px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;font-weight:700}.live{color:var(--ab)}.top .clk{background:var(--card);border:1px solid var(--bd);padding:3px 10px;border-radius:99px;color:var(--ac)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.av{width:44px;height:44px;overflow:hidden;border-radius:50%;background:var(--ac);color:var(--onac);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.bar2{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd)}
+.bar2 button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;padding:8px 8px;font-size:12px;background:var(--card);color:var(--tx);border:1px solid var(--bd)}.bar2 button span{font-size:20px}.bar2 button.off{color:var(--mu);text-decoration:line-through}.bar2 button.on{background:var(--ac);color:var(--onac)}.bar2 .lv{background:var(--ab);color:#111;border-color:var(--ab)}
+.hide{display:none!important}video,canvas{display:none}
+</style>
+</head>
+<body class="hm">
+<div id="load"><div class="dots"><i></i><i></i><i></i><i></i></div><div style="text-align:center"><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div></div>
+<main>
+<div class="hdr"><h1>NELTIA WORKPLACE</h1><div class="hr"><span class="av" id="me"></span><button class="g" id="mode">🌙</button><button class="g" id="mnu" aria-label="Menu">☰</button></div></div>
+<p class="s">Your front camera is used only to detect presence. Video is never shown, saved or sent.</p>
+
+<div id="menuB" class="hide" style="position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.4)"></div>
+<aside id="menu" class="hide" style="position:fixed;top:0;right:0;bottom:0;width:min(86vw,340px);z-index:71;background:var(--card);border-left:1px solid var(--bd);padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Settings</h2><button class="g" id="mx" style="padding:4px 12px">← Back</button></div>
+  <div style="display:flex;justify-content:center;margin:18px 0"><div class="av" id="mePrev" style="width:84px;height:84px;font-size:40px"></div></div>
+  <h2>Profile picture</h2>
+  <div class="row" style="margin-top:0"><button id="upl">Upload photo</button><button class="g" id="rmv">Remove</button></div>
+  <input type="file" id="fil" accept="image/*" class="hide">
+  <h2 style="margin-top:20px">Or pick an avatar</h2>
+  <div id="avg" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px"></div>
+  <h2 style="margin-top:20px">Appearance</h2>
+  <label class="sw" style="margin-top:0"><span>🌙 Dark mode</span><input type="checkbox" id="dm"><i></i></label>
+  <h2 style="margin-top:20px">Help &amp; privacy</h2>
+  <div class="row" style="margin-top:0"><button class="g" id="gm">📖 How to use</button><button class="g" id="ckm">🍪 Cookie settings</button></div>
+  <h2 style="margin-top:20px">Session</h2>
+  <button id="ex" class="g" style="width:100%;border-color:var(--ab);color:var(--ab)">🚪 Exit</button>
+</aside>
+<div id="welc">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 64 16" width="44" height="11" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><circle cx="40" cy="8" r="6"/><circle cx="56" cy="8" r="6"/></svg></div><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div>
+  <div class="card"><h2>Have a class code?</h2><input type="text" id="wcode" placeholder="Enter class code" maxlength="8" style="text-transform:uppercase"><input type="text" id="wpw" placeholder="Class password" maxlength="20" autocomplete="off"><div class="row"><button id="wjoin" style="width:100%">Go to class</button></div></div>
+  <div class="mu" style="text-align:center;margin:14px 0 8px">or</div>
+  <div class="row" style="justify-content:center;margin-top:0"><button class="g" id="wlog">Log in</button><button class="g" id="wsign">Sign up</button></div>
+  <div style="text-align:center;margin-top:14px"><button class="g" id="wskip" style="border:0">Continue without an account →</button><br><button class="g" id="wg" style="border:0;margin-top:6px">📖 How to use</button></div>
+</div>
+<div id="auth" class="card hide"><h2 id="at">Log in</h2>
+  <input type="text" id="an" placeholder="Your name" maxlength="30" class="hide">
+  <div class="mu hide" id="arl" style="margin-top:6px">I am a…</div><div class="row hide" id="ar" style="margin-top:6px"><button class="g" id="arH">🎓 Host (teacher)</button><button class="g on" id="arA">🙋 Attendant (student)</button><button class="g" id="arB">🔄 Both (host &amp; attend)</button></div>
+  <input type="text" id="ae" placeholder="Email" maxlength="60" inputmode="email" autocapitalize="off">
+  <input type="password" id="apw" placeholder="Password (8+ characters)" maxlength="100" autocomplete="current-password">
+  <div class="mu" id="am" style="color:var(--ab)"></div>
+  <div class="row"><button id="ago">Log in</button><button class="g" id="aback">← Back</button></div>
+  <div class="mu" style="margin-top:10px">Your account is saved on the server and your password is stored hashed, never in plain text.</div></div>
+<div id="home" class="hide">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 64 16" width="44" height="11" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><circle cx="40" cy="8" r="6"/><circle cx="56" cy="8" r="6"/></svg></div><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div>
+  <h2 class="q">Are you a…</h2>
+  <button class="role" id="rHost"><span class="ri">🎓</span><span class="tx"><b>Host</b><small>Teacher</small><em>Start a class, share your screen and see who is present.</em></span></button>
+  <button class="role" id="rAtt"><span class="ri">🙋</span><span class="tx"><b>Attendant</b><small>Student</small><em>Join with your class code and take part.</em></span></button>
+  <div class="row" style="justify-content:center;margin-top:6px"><button class="g" id="hb">← Back</button></div>
+</div>
+
+<div id="join" class="card hide">
+  <h2 id="jt">Join a class</h2>
+  <input type="text" id="name" placeholder="Your name" maxlength="30">
+  <input type="text" id="code" placeholder="Class code (students / attendants)" maxlength="8" style="text-transform:uppercase">
+  <input type="text" id="pw" placeholder="Class password" maxlength="20" autocapitalize="characters" autocomplete="off">
+  <input type="text" id="sid" placeholder="Index number / ID (optional)" maxlength="20" autocomplete="off">
+  <div class="row"><button id="bs">Join class</button><button id="bt" class="hide">Start a new class</button><button class="g" id="jb">← Back</button></div>
+  <div class="mu" id="dbnote" style="margin-top:10px"></div>
+</div>
+
+<div id="hostp" class="hide">
+ <div class="card"><h2>🎓 Host a class</h2>
+  <input type="text" id="hn" placeholder="Your name" maxlength="30">
+  <input type="text" id="ttl" placeholder="Class title (for example Maths, Period 2)" maxlength="40">
+  <label style="margin-top:4px">Date and time <input type="datetime-local" id="whn" style="font:inherit;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px"></label>
+  <div class="mic-set"><div class="ms-h"><span class="ms-i">🔐</span><div><b>Class code &amp; password</b><small>Made for you. This password only opens this class code.</small></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><div class="mu">Class code</div><input type="text" id="cdh" readonly style="margin:4px 0;font-weight:800;letter-spacing:3px;text-align:center"></div><div><div class="mu">Password</div><input type="text" id="pwh" readonly style="margin:4px 0;font-weight:800;letter-spacing:3px;text-align:center"></div></div>
+  <div class="row" style="margin-top:6px"><button type="button" class="g" id="pwr" style="padding:8px 14px">🎲 Make a new pair</button></div>
+  <div class="mu seg-note">After you create the class you also get a link that opens it with no password.</div></div>
+  <div class="mic-set"><div class="ms-h"><span class="ms-i">🎙</span><div><b>Student / Attendant microphones</b><small>Choose how student / attendant mics work in this class</small></div></div><select id="mmc" class="hide"><option value="off">off</option><option value="opt" selected>opt</option><option value="req">req</option></select><div class="seg" data-for="mmc"><button type="button" data-v="off"><span>🔇</span><b>Off</b><small>Locked</small></button><button type="button" data-v="opt" class="on"><span>🎚️</span><b>Optional</b><small>Off until unmuted</small></button><button type="button" data-v="req"><span>🎤</span><b>Required</b><small>Must stay on</small></button></div><div class="mu seg-note"></div></div>
+  <label class="sw"><span>🖼️ Require a profile picture or avatar</span><input type="checkbox" id="rqp"><i></i></label>
+  <label class="sw"><span>🪪 Require an index number / ID</span><input type="checkbox" id="rqi"><i></i></label>
+  <div class="mu">Every class gets a randomly made password. Students / attendants need the code and the password to join.</div>
+  <div class="mu" id="hpn" style="color:var(--ab);margin-top:6px"></div>
+  <div class="row"><button id="hnow">▶ Start now</button><button class="g" id="hsch">📅 Schedule</button><button class="g" id="hpb">← Back</button></div>
+ </div>
+ <div class="card"><h2>My classes</h2><div id="mine" class="mu">No classes yet.</div></div>
+</div>
+<div id="inv" class="card hide"><h2 id="it">Class</h2><div class="mu" id="iw"></div>
+  <div class="mu" style="margin-top:10px">Class link (opens the class with no password)</div><div id="il" style="word-break:break-all;font-weight:600"></div>
+  <div class="mu" style="margin-top:10px">Class code</div><div id="ic" style="font-size:26px;font-weight:800;letter-spacing:3px;color:var(--ac)"></div>
+  <div class="mu" style="margin-top:10px">Password</div><div id="ip" style="font-size:20px;font-weight:700;letter-spacing:2px"></div>
+  <div id="il2" class="mu" style="margin-top:6px"></div>
+  <div class="row"><button id="icl">🔗 Copy link</button><button class="g" id="ilk">🔄 New link</button></div>
+  <div class="row"><button class="g" id="icp">📋 Copy full invite</button><button class="g" id="inp">🔑 New password</button></div>
+  <div class="row"><button id="ist">▶ Start now</button><button class="g" id="ib">← Back</button></div>
+  <div class="mu" style="margin-top:10px">Share the link, or the code and password. Class passwords are checked by the server, not inside the page.</div></div>
+<div id="lobby" class="card hide" style="text-align:center"><div class="wv"><i></i><i></i><i></i><i></i></div><h2 id="lt" style="margin-top:12px">Class</h2><div style="display:flex;align-items:center;gap:12px;justify-content:center;margin:10px 0"><div class="av" id="lav" style="width:56px;height:56px;font-size:26px"></div><div style="text-align:left"><b id="lnm"></b><div class="mu" id="lid"></div><div class="mu" id="lmc"></div></div></div><div class="mu" id="lw"></div><div class="mu" style="margin-top:6px">You will join automatically when the host starts the class. Keep this page open.</div><div class="row" style="justify-content:center"><button class="g" id="lback">← Back</button></div></div>
+<div id="gate" class="card hide"><h2>📷 Camera permission needed</h2><div class="mu">To join, you must allow your front camera. It only checks that you are at your screen. Video is never shown, saved or sent to anyone.</div><label style="justify-content:flex-start;margin-top:12px"><input type="checkbox" id="gc"> I understand and agree</label><div class="mu" id="gmsg" style="color:var(--ab);margin-top:8px"></div>
+  <button class="g hide" id="gcopy" style="margin-top:8px">📋 Copy link to open in Safari or Chrome</button><div class="mu" id="glink" style="word-break:break-all;margin-top:6px"></div><div class="row"><button id="gallow" disabled>Allow camera</button><button class="g" id="gno">← Back</button></div></div>
+<div id="wait" class="card hide"><h2>Waiting room</h2><div class="mu">The teacher will let you in soon. Keep this page open.</div><div class="row"><button class="g" id="bkW">← Back</button></div></div>
+<div id="stuView" class="hide">
+  <div class="top"><button class="g" id="bkS" style="padding:4px 12px">← Back</button><span class="live">● LIVE</span><span style="color:var(--mu)">Code: <b class="rc" style="color:var(--ac)"></b></span><span class="clk">0:00</span></div>
+  <div class="bar2"><button id="bMic" class="off"><span>🎤</span>Mic</button><button id="bCam"><span>📷</span>Camera</button><button id="bChat"><span>💬</span>Chat</button><button id="bHand"><span>✋</span>Hand</button><button id="bBrk" disabled><span>☕</span>Break</button><button id="bEnd" class="lv"><span>🚪</span>Leave</button></div>
+  <div id="scrC" class="card hide"><h2 id="scl">🖥 Teacher’s screen</h2><video id="scr" autoplay playsinline muted style="display:block;width:100%;border-radius:10px;background:#000"></video><div class="mu" id="scs">Connecting…</div><div class="row"><button class="g" id="unm">🔊 Unmute</button></div></div>
+  <div id="mreq" class="card hide" style="border-top-color:var(--wa)">🎤 The host requires your microphone to be on. Tap Mic.</div>
+  <div id="warn"><span>⚠️</span><div>We can’t detect you!<div style="font-weight:400;font-size:14px" id="warnT"></div></div></div>
+  <div class="card">
+    <div class="st"><div class="dot" id="dot"></div><div><div class="big" id="status">Not started</div><div class="mu" id="detail">Press Start class to begin tracking.</div></div></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="row"><button id="start">Start class</button><button id="brk" class="g" disabled>Take a break</button><button id="end" class="g" disabled>End class</button></div>
+  </div>
+  <div class="card">
+    <h2>Break time (15 min total, up to 3 breaks)</h2><div class="pips" id="pips"></div>
+    <div class="mu" id="brkinfo" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h2>Detection</h2>
+    <div class="mu" id="sensor">Off</div><div class="bar"><i id="meter"></i></div>
+    <label>Sensitivity <input type="range" id="sens" min="1" max="10" value="6"></label>
+    
+    <label>Demo speed <select id="speed"><option value="1" selected>Normal</option><option value="10">10× faster</option><option value="60">60× faster</option></select></label>
+    <label>No camera? Simulate being at desk <input type="checkbox" id="sim" checked disabled></label>
+  </div>
+  <div class="card"><h2>My log</h2><ul id="log"></ul></div>
+</div>
+
+<div id="tchView" class="hide">
+  <div class="top"><button class="g" id="bkT" style="padding:4px 12px">← Back</button><span class="live">● LIVE · Teacher</span><span class="clk">0:00</span></div>
+  <div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1"><div class="mu">Class code</div><b class="rc" style="font-size:22px;letter-spacing:3px;color:var(--ac)"></b></div><button id="tCp">🔗 Copy class link</button></div>
+  <div class="card">
+    <h2>Live class dashboard · code <span class="rc" style="color:var(--ac);letter-spacing:2px"></span></h2>
+    <div class="sum" id="sum"></div>
+    <label class="sw"><span>🚪 Require approval (waiting room)</span><input type="checkbox" id="wr"><i></i></label>
+  <div class="mic-set"><div class="ms-h"><span class="ms-i">🎙</span><div><b>Student / Attendant microphones</b><small>Choose how student / attendant mics work in this class</small></div></div><select id="mm" class="hide"><option value="off">off</option><option value="opt" selected>opt</option><option value="req">req</option></select><div class="seg" data-for="mm"><button type="button" data-v="off"><span>🔇</span><b>Off</b><small>Locked</small></button><button type="button" data-v="opt" class="on"><span>🎚️</span><b>Optional</b><small>Off until unmuted</small></button><button type="button" data-v="req"><span>🎤</span><b>Required</b><small>Must stay on</small></button></div><div class="mu seg-note"></div></div><div id="wl"></div><div id="list"><div class="mu">Waiting for students / attendants to join…</div></div>
+    <div class="row"><button class="g" id="tInv">🔗 Class link</button><button class="g" id="tRos">📋 Roster</button><button class="g" id="tMic">🎤 Mic off</button><button id="tShare">🖥 Share screen</button><button class="g" id="tChat">💬 Chat</button><button id="dl">Download attendance (CSV)</button><button class="g" id="reset">Clear class list</button></div><div class="mu" id="dlnote" style="margin-top:8px"></div>
+  </div>
+</div>
+</main>
+<div id="chk" class="hide" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="text-align:center;max-width:340px;margin:0"><div style="font-size:40px">👋</div><div class="big">Are you there?</div><div class="mu" style="margin:6px 0 14px">Tap to confirm within <b id="chkT">1:00</b> or you will be marked absent.</div><button id="chkb" style="width:100%">I’m here</button></div></div>
+<div id="chatP" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--card);border-top:3px solid var(--ac);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));max-height:70vh"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">💬 Class chat</h2><button class="g" id="cx" style="padding:4px 12px">← Back</button></div><ul id="msgs" style="max-height:38vh;margin:8px 0"></ul><div style="display:flex;gap:8px"><input type="text" id="cin" placeholder="Message…" maxlength="300" style="margin:0"><button id="csend">Send</button></div></div>
+<div id="guide" class="hide" style="position:fixed;inset:0;z-index:85;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))"><div style="max-width:640px;margin:0 auto">
+<button class="g" id="gb" style="padding:4px 12px;margin-bottom:10px">← Back</button>
+<h2 style="font-size:20px">📖 How to use NELTIA Workplace</h2>
+<div class="card"><h2>🎓 If you are the Host (teacher)</h2>
+<p style="margin:6px 0"><b>1.</b> Sign up or log in as a Host, or tap Host on the home screen.</p>
+<p style="margin:6px 0"><b>2.</b> Tap Start now, or Schedule to pick a date. You get a link, a class code and a password to share.</p>
+<p style="margin:6px 0"><b>3.</b> Send the link (or the code) and the password to your students / attendants. Tick Require approval to let them in one by one.</p>
+<p style="margin:6px 0"><b>4.</b> Watch the tiles: green is present, orange is a warning, grey is on a break and red is absent. Raised hands ✋ jump to the top.</p>
+<p style="margin:6px 0"><b>5.</b> Use Share screen to show your screen, Chat to talk to the class, and Excuse to fix a student / attendant marked absent by mistake.</p>
+<p style="margin:6px 0"><b>6.</b> When class ends, download the attendance CSV.</p></div>
+<div class="card"><h2>🙋 If you are an Attendant (student)</h2>
+<p style="margin:6px 0"><b>1.</b> Open the host’s link, or enter the class code and password. If the host hasn’t started yet you wait, then join automatically.</p>
+<p style="margin:6px 0"><b>2.</b> Allow your front camera. It only checks that you are there. Video is never shown, saved or sent.</p>
+<p style="margin:6px 0"><b>3.</b> Tracking starts by itself. Stay in view of the camera.</p>
+<p style="margin:6px 0"><b>4.</b> If the camera can’t see you for 5 seconds, a warning appears and your 15 minutes of break time starts counting down.</p>
+<p style="margin:6px 0"><b>5.</b> Tap Break for up to 3 breaks that share those 15 minutes. Detection pauses during a break.</p>
+<p style="margin:6px 0"><b>6.</b> When “Are you there?” pops up, tap I’m here within 1 minute.</p>
+<p style="margin:6px 0"><b>7.</b> Tap ✋ to raise your hand and 💬 to chat. Tap Leave when you are done.</p></div>
+<div class="card"><h2>🔄 Hybrid accounts</h2><div class="mu">Choose Both when you sign up. Each time you open the app you can pick Host for one class and Attendant for another.</div></div>
+<button id="gx" style="width:100%">Got it</button></div></div>
+<div id="ck" class="hide" style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.25)"><div style="font-weight:700;margin-bottom:4px">🍪 Cookies &amp; storage</div><div class="mu">We use cookies and local storage on this device to remember your theme, profile picture and sign-in. Nothing from your camera is stored.</div><div class="row"><button id="cka">Accept</button><button class="g" id="ckd">Decline</button></div></div>
+<div id="rosP" class="hide" style="position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))"><div style="max-width:640px;margin:0 auto">
+<button class="g" id="rx" style="padding:4px 12px;margin-bottom:10px">← Back</button>
+<h2 style="font-size:20px">📋 Class roster</h2><div class="mu" id="rcnt"></div>
+<div class="seg" id="rf" style="margin:12px 0"><button type="button" data-v="present" class="on"><b>Present</b></button><button type="button" data-v="absent"><b>Absent</b></button><button type="button" data-v="all"><b>All</b></button></div>
+<div class="card"><div style="display:grid;grid-template-columns:24px 30px 1fr auto auto;gap:8px;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;padding-bottom:6px;border-bottom:1px solid var(--bd)"><span>#</span><span></span><span>Name</span><span>Index no. / ID</span><span>Status</span></div><div id="rlist"></div></div>
+</div></div>
+<div id="cr">© Copyrights reserved by Elliot Bijabi</div>
+<div id="toast" style="position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ac);color:var(--onac);padding:8px 14px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60;text-align:center"></div>
+<video id="vid" playsinline muted></video><canvas id="cv" width="80" height="60"></canvas>
+
+<script src="/client.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{if(k!=='pc-consent'&&S.consent!=='y')return;try{localStorage.setItem(k,v)}catch(e){}}};
+const BREAK=300,RET=900,TICK=0.25,CAN_SEE=5;
+const COL={idle:'--mu',present:'--ok',warning:'--wa',break:'--br',returning:'--wa',absent:'--ab',left:'--mu'};
+const LBL={idle:'Not started',present:'Present',warning:'Not detected',break:'On break',returning:'Overdue back',absent:'ABSENT',left:'Ended'};
+const S={on:false,status:'idle',breaks:3,left:0,idle:0,ret:0,seen:0,prev:null,stream:null,cam:false,moving:false,face:false,fd:null,db:null,uid:'u'+Math.random().toString(36).slice(2,10),name:'',lastSync:0,lastKey:'',nextChk:600,chk:0,ok:0,miss:0,pool:900,lt:0,exc:0,sub:false,hand:false,lw:0,room:'',role:'',cn:'',admitted:false,consent:(()=>{try{return localStorage.getItem('pc-consent')||''}catch(e){return ''}})()};
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function log(m){const li=document.createElement('li'),b=document.createElement('b');b.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});li.append(b,m);$('log').prepend(li)}
+function setStatus(s,m){S.status=s;if(m)log(m);sync(true)}
+
+/* ---------- sharing ---------- */
+async function initDb(){
+  try{
+    const user=await claude.use('user'),db=await claude.use('db');
+    if(!db){$('dbnote').textContent='Live sharing is unavailable here, so the teacher dashboard will only show this device.';return}
+    S.db=db;try{S.uid=await user.id()}catch(e){}
+    let t=false;try{t=(await user.canEdit())||(await user.isOwner())}catch(e){}
+    S.canHost=t;
+    $('dbnote').textContent=t?'You can open the teacher dashboard.':'Live sharing on. Your teacher can see your attendance status.';
+    applyHash(true);
+  }catch(e){$('dbnote').textContent='Live sharing is unavailable here.'}
+}
+function sync(force){
+  if(!S.db||!S.name)return;
+  const now=Date.now(),key=S.status+S.breaks+S.seen;
+  if(!force&&now-S.lastSync<8000)return;
+  S.lastSync=now;
+  S.db.collection('students').doc(S.uid).set({name:S.name,room:S.room,pic:S.pic,av:S.av,sid:S.sid||'',mic:!!S.micOn,status:S.status,breaks:S.breaks,hand:S.hand,pool:Math.round(S.pool),ok:S.ok,miss:S.miss,detected:S.seen<1,absentAt:S.status==='absent'?(S.absentAt||now):0,ts:now}).catch(()=>{});
+}
+function watchStudents(){
+  if(!S.db){$('list').innerHTML='<div class="mu">Sharing unavailable.</div>';return}
+  S.u1=S.db.collection('students').where('room','==',S.room).onSnapshot(snap=>{
+    const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.hand?1:0)-(a.hand?1:0)||a.name.localeCompare(b.name));
+    S.rows=rows.filter(r=>r.status!=='waiting');syncPeers(S.rows);renderRoster();const now=Date.now(),c={present:0,break:0,warn:0,absent:0};
+    const list=$('list');list.textContent='';
+    if(!rows.length)list.innerHTML='<div class="mu">Waiting for students / attendants to join…</div>';
+    const wl=$('wl');wl.textContent='';
+    const w=rows.filter(r=>r.status==='waiting');
+    if(w.length){const h=document.createElement('div');h.className='mu';h.textContent='Waiting room ('+w.length+')';wl.append(h)}
+    const admit=r=>S.db.collection('students').doc(r.id).update({admit:true}).catch(()=>{});
+    if(w.length>1){const aa=document.createElement('button');aa.textContent='Admit all ('+w.length+')';aa.style.padding='4px 12px';aa.onclick=()=>w.forEach(admit);wl.append(aa)}
+    w.forEach(r=>{const x=document.createElement('div');x.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)';const nm=document.createElement('span');nm.style.flex='1';nm.textContent=r.name;const a=document.createElement('button');a.style.padding='4px 12px';a.textContent='Admit';a.onclick=()=>S.db.collection('students').doc(r.id).update({admit:true}).catch(()=>{});const dn=document.createElement('button');dn.className='g';dn.style.padding='4px 12px';dn.textContent='Deny';dn.onclick=()=>S.db.collection('students').doc(r.id).update({deny:true}).catch(()=>{});x.append(nm,a,dn);wl.append(x)});
+    rows.filter(r=>r.status!=='waiting').forEach(r=>{
+      let s=r.status;const stale=now-r.ts>45000&&s!=='left'&&s!=='absent';
+      if(stale)s='left';
+      if(s==='present')c.present++;else if(s==='break')c.break++;else if(s==='absent')c.absent++;else if(s==='warning'||s==='returning')c.warn++;
+      const row=document.createElement('div');row.className='stu';row.style.borderColor='var('+COL[s]+')';if(s==='warning'||s==='returning')row.style.animation='p 1s infinite';
+      const dot=document.createElement('div');dot.className='dot';dot.style.background='var('+COL[s]+')';
+      const n=document.createElement('div');n.className='n';n.textContent=(r.mic?'🎤 ':'')+(r.hand?'✋ ':'')+(s==='warning'||s==='returning'?'⚠️ ':'')+r.name;
+      const m=document.createElement('div');m.className='mu';m.textContent=(r.sid?'ID '+r.sid+' · ':'')+'Time '+fmt(r.pool==null?900:r.pool)+' · Breaks '+r.breaks+' · Checks '+(r.ok||0)+'/'+((r.ok||0)+(r.miss||0))+(stale?' · connection lost':'');
+      const ch=document.createElement('span');ch.className='chip';ch.style.background='var('+COL[s]+')';ch.textContent=LBL[s]||s;
+      const av=document.createElement('div');av.className='av';paintAv(av,r.pic,r.av,r.name);row.append(av,n,m,ch);
+      if(s==='absent'){const x=document.createElement('button');x.className='g';x.style.padding='4px 10px';x.textContent='Excuse';x.onclick=()=>S.db.collection('students').doc(r.id).update({excuse:Date.now()}).catch(()=>{});row.append(x)}
+      if(r.hand){row.style.borderColor='var(--ac)';const x=document.createElement('button');x.style.padding='4px 10px';x.textContent='Lower hand';x.onclick=()=>S.db.collection('students').doc(r.id).update({lower:Date.now()}).catch(()=>{});row.append(x)}
+      list.append(row);
+    });
+    $('sum').innerHTML='';
+    [['Present',c.present],['Break',c.break],['Warning',c.warn],['Absent',c.absent]].forEach(([k,v])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=v;d.append(b,k);$('sum').append(d)});
+  },()=>{$('list').textContent='Could not load students / attendants.'});
+}
+
+/* ---------- detection ---------- */
+async function start(){
+  $('start').disabled=true;
+  try{
+    S.stream=(S.stream&&S.stream.active)?S.stream:await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'},width:320,height:240}});
+    $('vid').srcObject=S.stream;await $('vid').play();S.cam=true;
+    if('FaceDetector' in window){try{S.fd=new FaceDetector({fastMode:true,maxDetectedFaces:1})}catch(e){}}
+    $('sensor').textContent='Front camera active · '+(S.fd?'face + motion':'motion')+' detection';
+  }catch(e){S.cam=false;$('sim').disabled=false;$('sensor').textContent='Camera unavailable here. Use the simulation checkbox.'}
+  Object.assign(S,{on:true,breaks:3,idle:0,ret:0,seen:0,prev:null,absentAt:0,pool:900,lt:0,nextChk:300+Math.random()*600,chk:0,ok:0,miss:0});
+  $('log').textContent='';setStatus('present','Class started.');
+  $('brk').disabled=false;$('end').disabled=false;watchSelf();
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
+}
+function motion(){
+  if(!S.cam){S.blocked=false;return $('sim').checked?1:0}
+  const tr=S.stream&&S.stream.getVideoTracks()[0];
+  if(document.hidden||!tr||tr.readyState!=='live'||tr.muted||$('vid').readyState<2){S.blocked=true;S.prev=null;return 0}
+  const c=$('cv').getContext('2d',{willReadFrequently:true});
+  c.drawImage($('vid'),0,0,80,60);
+  const d=c.getImageData(0,0,80,60).data,g=new Float32Array(4800);let n=0,sum=0,sq=0;
+  for(let i=0;i<4800;i++){const x=(d[i*4]+d[i*4+1]+d[i*4+2])/3;g[i]=x;sum+=x;sq+=x*x}
+  const mean=sum/4800,sd=Math.sqrt(Math.max(0,sq/4800-mean*mean));
+  S.blocked=mean<25||sd<6;
+  if(S.blocked){S.prev=null;return 0}
+  for(let i=0;i<4800;i++)g[i]-=mean;
+  if(S.prev)for(let i=0;i<4800;i++)if(Math.abs(g[i]-S.prev[i])>16)n++;
+  S.prev=g;return n/4800;
+}
+let fdBusy=false;
+async function faceCheck(){
+  if(!S.fd||fdBusy||S.status==='break')return;fdBusy=true;
+  try{S.face=(await S.fd.detect($('vid'))).length>0}catch(e){S.face=false}fdBusy=false;
+}
+function takeBreak(){
+  if(S.breaks<1||!['present','warning'].includes(S.status))return;
+  S.left=Math.floor(S.pool/S.breaks);S.breaks--;S.seen=0;S.prev=null;S.chk=0;$('chk').classList.add('hide');
+  setStatus('break','Break started: '+fmt(S.left)+' ('+S.breaks+' breaks left). Sensor off.');
+}
+function watchSelf(){
+  if(!S.db||S.sub)return;S.sub=true;
+  S.db.collection('students').doc(S.uid).onSnapshot(s=>{
+    const d=s.exists?s.data():null;
+    if(d&&d.lower&&d.lower>S.lw){S.lw=d.lower;S.hand=false;$('bHand').classList.remove('on')}
+    if(d&&d.admit===true&&S.status==='waiting')admitMe();
+    if(d&&d.deny===true&&S.status==='waiting'){toast('The teacher declined your request.');S.db.collection('students').doc(S.uid).delete().catch(()=>{});back()}
+    if(d&&d.excuse&&d.excuse>S.exc){S.exc=d.excuse;if(S.status==='absent'){S.pool=Math.max(S.pool,300);S.seen=0;setStatus('present','Your teacher excused you. 5:00 of break time restored.')}}
+  },()=>{});
+}
+function end(){
+  S.on=false;S.chk=0;$('chk').classList.add('hide');if(S.stream)S.stream.getTracks().forEach(t=>t.stop());
+  const fin=S.status==='absent'?'ABSENT':'PRESENT';log('Class ended. Final: '+fin);
+  if(S.status!=='absent')S.status='left';sync(true);
+  $('start').disabled=false;$('brk').disabled=true;$('end').disabled=true;
+  $('status').textContent='Class ended';$('detail').textContent='Final attendance: '+fin;$('warn').style.display='none';document.title='PresenceClass';
+}
+function tick(){
+  if(!S.on)return;
+  const t=performance.now(),real=Math.min((t-(S.lt||t))/1000,5);S.lt=t;
+  const dt=real*(+$('speed').value),v=motion();
+  const th=0.03-(+$('sens').value)*0.0022;
+  S.moving=S.cam?v>th:v>0;faceCheck();
+  if(S.blocked)S.face=false;
+  const here=!S.blocked&&(S.moving||S.face);
+  $('meter').style.width=(S.status==='break'?0:here?100:Math.min(100,v*500))+'%';
+  const s=S.status;
+  const dead=()=>{S.pool=0;S.absentAt=Date.now();setStatus('absent','Break time ran out. Marked ABSENT.')};
+  if(s==='present'||s==='warning'){
+    if(here){S.seen=0;if(s==='warning')setStatus('present','Back. '+fmt(S.pool)+' of break time left.')}
+    else{S.seen=S.blocked?Math.max(S.seen,CAN_SEE):S.seen+real;
+      if(S.seen>=CAN_SEE){if(s==='present')setStatus('warning','Not detected. Break countdown started.');S.pool-=dt;if(S.pool<=0)dead()}}
+  }else if(s==='break'){
+    S.pool-=dt;S.left-=dt;if(S.pool<=0)dead();else if(S.left<=0){S.prev=null;setStatus('returning','Break over. Come back, the countdown continues.')}
+  }else if(s==='returning'){
+    if(here){S.seen=0;setStatus('present','Returned. '+fmt(S.pool)+' of break time left.')}
+    else{S.pool-=dt;S.seen+=real;if(S.pool<=0)dead()}
+  }
+  if(S.status==='present'||S.status==='warning'){
+    if(S.chk>0){S.chk-=dt;$('chkT').textContent=fmt(S.chk);if(S.chk<=0){S.chk=0;S.miss++;$('chk').classList.add('hide');S.absentAt=Date.now();setStatus('absent','Missed the presence check. Marked ABSENT.')}}
+    else{S.nextChk-=dt;if(S.nextChk<=0){S.chk=60;$('chk').classList.remove('hide');log('Presence check sent.')}}
+  }
+  render();sync(false);
+}
+function render(){
+  const s=S.status;
+  $('dot').style.background='var('+COL[s]+')';
+  const warn=(s==='warning'||(s==='returning'&&S.seen>=CAN_SEE));
+  $('warn').style.display=warn?'flex':'none';
+  document.title=warn&&Math.floor(Date.now()/700)%2?'⚠️ NOT DETECTED':'PresenceClass';
+  if(warn)$('warnT').textContent=(S.blocked?'Your camera is covered or too dark. ':'Come back to the camera. ')+'Break time left: '+fmt(S.pool)+'.';
+  const T={present:['Present','Detecting you. Break time left '+fmt(S.pool)+'.'],warning:['Not detected','Break time left '+fmt(S.pool)+'.'],
+    break:['On break','Break ends in '+fmt(S.left)+' · total left '+fmt(S.pool)],returning:['Break over','Break time left '+fmt(S.pool)+'.'],
+    absent:['Marked absent','Rejoining won’t change this. Only your teacher can excuse you.']}[s];
+  if(T){$('status').textContent=T[0];$('detail').textContent=T[1]}
+  $('prog').style.width=((1-S.pool/900)*100)+'%';
+  $('pips').innerHTML=[0,1,2].map(i=>'<div class="pip'+(i<S.breaks?'':' u')+'"></div>').join('');
+  $('brkinfo').textContent=S.breaks+' of 3 breaks left · next break is '+(S.breaks?fmt(Math.floor(S.pool/S.breaks)):'0:00')+' · total break time left '+fmt(S.pool)+'.';
+  $('brk').disabled=!(S.on&&S.breaks>0&&(s==='present'||s==='warning'));$('bBrk').disabled=$('brk').disabled;
+}
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]},PEERS={};
+const waitIce=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const f=()=>{if(pc.iceGatheringState==='complete'){pc.removeEventListener('icegatheringstatechange',f);r()}};pc.addEventListener('icegatheringstatechange',f);setTimeout(r,4000)});
+function outTracks(){const t=[];if(S.ss)S.ss.getTracks().forEach(x=>t.push(x));if(S.mic)S.mic.getTracks().forEach(x=>t.push(x));return t}
+function flag(){if(S.db&&S.room&&S.role==='t')S.db.collection('rooms').doc(S.room).update({sharing:outTracks().length>0}).catch(()=>{})}
+async function offerTo(uid){
+  const old=PEERS[uid];if(old){try{old.pc.close()}catch(e){}}
+  const oa=document.getElementById('au-'+uid);if(oa)oa.remove();
+  const pc=new RTCPeerConnection(ICE),oid=Math.random().toString(36).slice(2);
+  PEERS[uid]={pc,oid,done:false,t:Date.now()};
+  const out=new MediaStream(outTracks());out.getTracks().forEach(t=>pc.addTrack(t,out));
+  pc.addTransceiver('audio',{direction:'recvonly'});
+  pc.ontrack=e=>{if(e.track.kind!=='audio')return;let a=document.getElementById('au-'+uid);if(!a){a=document.createElement('audio');a.id='au-'+uid;a.autoplay=true;document.body.append(a)}a.srcObject=new MediaStream([e.track]);a.play().catch(()=>{})};
+  try{await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);
+    await S.db.collection('sig').doc(S.room+'_'+uid).set({room:S.room,uid,oid,offer:pc.localDescription.sdp,ts:Date.now()})}catch(e){}
+}
+function syncPeers(rows){
+  if(!S.db||S.role!=='t'||!S.room)return;
+  rows.forEach(r=>{if(Date.now()-r.ts>45000)return;const p=PEERS[r.id];
+    if(!p||(['failed','closed','disconnected'].includes(p.pc.connectionState)&&Date.now()-p.t>8000))offerTo(r.id)});
+}
+function rebuild(){Object.values(PEERS).forEach(p=>{try{p.pc.close()}catch(e){}});for(const k in PEERS)delete PEERS[k];flag();syncPeers(S.rows||[])}
+async function shareScreen(){
+  if(S.ss){stopShare();return}
+  if(!S.db){toast('Sharing needs live sharing turned on.');return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){toast('Screen sharing needs a computer browser, not iPhone.');return}
+  try{S.ss=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true})}catch(e){toast('Screen sharing was blocked or cancelled. Try opening the page link in its own browser tab.');return}
+  S.ss.getVideoTracks()[0].onended=stopShare;
+  $('tShare').textContent='⏹ Stop sharing';rebuild();toast('Sharing your screen with the class.');
+}
+function stopShare(){if(S.ss){S.ss.getTracks().forEach(t=>t.stop());S.ss=null}$('tShare').textContent='🖥 Share screen';if(S.role==='t')rebuild()}
+async function hostMic(){
+  if(S.mic){S.mic.getTracks().forEach(t=>t.stop());S.mic=null;$('tMic').textContent='🎤 Mic off';rebuild();return}
+  if(!S.db){toast('Sharing needs live sharing turned on.');return}
+  try{S.mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){toast('Microphone blocked. Allow it in your browser settings.');return}
+  $('tMic').textContent='🎙 Mic on';rebuild();
+}
+function stopAll(){
+  if(S.ss){S.ss.getTracks().forEach(t=>t.stop());S.ss=null}
+  if(S.mic){S.mic.getTracks().forEach(t=>t.stop());S.mic=null}
+  if(S.mst){S.mst.getTracks().forEach(t=>t.stop());S.mst=null}S.mt=null;S.micOn=false;$('bMic').classList.add('off');
+  Object.values(PEERS).forEach(p=>{try{p.pc.close()}catch(e){}});for(const k in PEERS)delete PEERS[k];
+  document.querySelectorAll('audio[id^="au-"]').forEach(a=>a.remove());
+  $('tShare').textContent='🖥 Share screen';$('tMic').textContent='🎤 Mic off';
+  if(S.db&&S.room&&S.role==='t')S.db.collection('rooms').doc(S.room).update({sharing:false}).catch(()=>{});
+}
+function watchSig(){
+  if(!S.db||S.u3)return;
+  S.u3=S.db.collection('sig').where('room','==',S.room).onSnapshot(snap=>{
+    snap.docs.forEach(d=>{const x=d.data(),p=PEERS[x.uid];
+      if(p&&x.answer&&x.oid===p.oid&&!p.done){p.done=true;p.pc.setRemoteDescription({type:'answer',sdp:x.answer}).catch(()=>{})}})
+  },()=>{});
+}
+function showMedia(st){const v=st.getVideoTracks().length>0;$('scr').style.display=v?'block':'none';$('scl').textContent=v?'🖥 Teacher’s screen':'🎙 Teacher is speaking'}
+function tryPlay(){const v=$('scr');v.muted=false;v.play().then(()=>{$('unm').textContent='🔇 Mute'}).catch(()=>{v.muted=true;v.play().catch(()=>{});$('unm').textContent='🔊 Tap to hear'})}
+async function answerOffer(d){
+  S.lo=d.oid;if(S.spc){try{S.spc.close()}catch(e){}}
+  const pc=S.spc=new RTCPeerConnection(ICE);S.mtx=null;$('scs').textContent='Connecting…';
+  pc.ontrack=e=>{const st=e.streams[0]||new MediaStream([e.track]);$('scr').srcObject=st;$('scrC').classList.remove('hide');showMedia(st);tryPlay()};
+  pc.onconnectionstatechange=()=>{const s=pc.connectionState;$('scs').textContent=s==='connected'?'Connected':s==='failed'?'Could not connect to the host’s screen or voice. Try Wi-Fi, or tell the host.':'Connecting…'};
+  try{
+    await pc.setRemoteDescription({type:'offer',sdp:d.offer});
+    S.mtx=pc.getTransceivers().find(t=>t.direction==='sendonly')||null;
+    await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);
+    await S.db.collection('sig').doc(S.room+'_'+S.uid).update({answer:pc.localDescription.sdp});
+    if(S.mt&&S.mtx)S.mtx.sender.replaceTrack(S.mt).catch(()=>{});
+  }catch(e){}
+}
+function setMic(){if(S.mst){S.mst.getTracks().forEach(t=>t.stop());S.mst=null}S.mt=null;S.micOn=false;if(S.mtx)S.mtx.sender.replaceTrack(null).catch(()=>{});$('bMic').classList.add('off');sync(true)}
+async function stuMic(){
+  const m=S.mm||'opt';
+  if(m==='off'){toast('The host has turned student / attendant microphones off.');return}
+  if(S.micOn){if(m==='req'){toast('The host requires your microphone to stay on.');return}setMic();toast('Mic off.');return}
+  try{S.mst=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});S.mt=S.mst.getAudioTracks()[0]}catch(e){toast('Microphone blocked. Allow it in your browser settings.');return}
+  if(S.mtx)S.mtx.sender.replaceTrack(S.mt).catch(()=>{});
+  S.micOn=true;$('bMic').classList.remove('off');$('mreq').classList.add('hide');sync(true);toast('Mic on. Tap again to mute.');
+}
+function watchScreen(){
+  if(!S.db)return;
+  S.u4=S.db.collection('sig').doc(S.room+'_'+S.uid).onSnapshot(s=>{const d=s.exists?s.data():null;if(d&&d.offer&&!d.answer&&d.oid!==S.lo)answerOffer(d)},()=>{});
+  S.u5=S.db.collection('rooms').doc(S.room).onSnapshot(s=>{const d=s.exists?s.data():null;if(!d)return;
+    if(!d.sharing){$('scrC').classList.add('hide');$('scr').srcObject=null}
+    S.mm=d.micmode||'opt';$('bMic').classList.toggle('lock',S.mm==='off');
+    if(S.mm==='off'&&S.micOn)setMic();
+    $('mreq').classList.toggle('hide',!(S.mm==='req'&&!S.micOn));
+  },()=>{});
+}
+function camErr(e){
+  const n=e&&e.name;
+  if(!navigator.mediaDevices)return 'This browser or viewer can’t reach the camera. Copy the link below and open it in Safari or Chrome.';
+  if(n==='NotAllowedError'||n==='SecurityError')return 'Camera blocked. If no pop-up appeared, you are probably inside an in-app viewer: copy the link below and open it in Safari or Chrome. If you tapped Don’t Allow before, on iPhone open Safari, tap aA in the address bar, then Website Settings, Camera, Allow. On Android Chrome tap the lock icon, then Permissions, Camera, Allow. Then tap Allow camera again.';
+  if(n==='NotFoundError')return 'No camera was found on this device.';
+  if(n==='NotReadableError')return 'Your camera is being used by another app. Close it and try again.';
+  return 'Could not start the camera ('+(n||'error')+'). Try again, or copy the link below and open it in Safari or Chrome.';
+}
+$('gcopy').onclick=async()=>{const link=(location.hostname.includes('claude')||window.self!==window.top)?(location.origin+location.pathname):location.href;try{await navigator.clipboard.writeText(link);toast('Link copied. Paste it in Safari or Chrome.')}catch(e){$('glink').textContent=link}};
+function camGate(){
+  return new Promise(res=>{
+    $('join').classList.add('hide');$('gate').classList.remove('hide');$('gmsg').textContent=(window.self!==window.top)?'Tip: inside the Claude app the camera pop-up may not appear. If it doesn’t, copy the link below and open it in Safari or Chrome.':'';if(window.self!==window.top)$('gcopy').classList.remove('hide');$('glink').textContent='';$('gc').checked=false;$('gallow').disabled=true;
+    const done=v=>{$('gate').classList.add('hide');if(!v)$('join').classList.remove('hide');res(v)};
+    $('gallow').onclick=async()=>{
+      try{S.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'},width:320,height:240}});done(true)}
+      catch(e){$('gmsg').textContent=camErr(e)+' [code: '+((e&&e.name)||'none')+(window.self!==window.top?', inside a frame':', top-level page')+']';$('gcopy').classList.remove('hide')}
+    };
+    $('gno').onclick=()=>done(false);
+  });
+}
+function admitMe(){S.admitted=true;S.status='idle';$('wait').classList.add('hide');$('stuView').classList.remove('hide');render();sync(true);toast('You are in!');start()}
+function back(){
+  if(S.role==='t'&&S.room&&S.db)S.db.collection('rooms').doc(S.room).update({live:false}).catch(()=>{});
+  if(S.status==='waiting'&&S.db)S.db.collection('students').doc(S.uid).delete().catch(()=>{});
+  if(S.on)end();
+  if(S.u1){S.u1();S.u1=null}if(S.u2){S.u2();S.u2=null}
+  stopAll();['u3','u4','u5','u6'].forEach(k=>{if(S[k]){S[k]();S[k]=null}});if(S.spc){S.spc.close();S.spc=null}$('scrC').classList.add('hide');S.lo='';
+  S.hand=false;$('bHand').classList.remove('on');
+  if(S.stream){S.stream.getTracks().forEach(t=>t.stop());S.stream=null}$('gate').classList.add('hide');
+  ['chatP','stuView','tchView','wait','hostp','inv','lobby','rosP'].forEach(i=>$(i).classList.add('hide'));
+  $('join').classList.add('hide');$('home').classList.remove('hide');document.body.classList.add('hm');$('dbnote').textContent='';$('wr').checked=false;
+  S.room='';S.role='';S.cs=0;S.cn='';S.status='idle';
+}
+function watchChat(){
+  if(!S.db)return;
+  S.u2=S.db.collection('chat').where('room','==',S.room).onSnapshot(snap=>{
+    const ms=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.ts-b.ts).slice(-60),ul=$('msgs');ul.textContent='';
+    ms.forEach(m=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=m.name+(m.t?' (teacher)':'');if(m.t)b.style.color='var(--ac)';li.append(b,m.text);ul.append(li)});
+    ul.scrollTop=ul.scrollHeight;
+    const l=ms[ms.length-1];
+    if(l&&S.cn&&l.id!==S.cn&&l.uid!==S.uid&&$('chatP').classList.contains('hide'))toast('💬 '+l.name+': '+String(l.text).slice(0,40));
+    S.cn=l?l.id:'x';
+  },()=>{});
+}
+function sendChat(){
+  const t=$('cin').value.trim().slice(0,300);
+  if(!t)return;if(!S.db){toast('Chat needs live sharing.');return}
+  $('cin').value='';
+  S.db.collection('chat').doc('m'+Date.now()+Math.random().toString(36).slice(2,6)).set({room:S.room,uid:S.uid,name:S.name,t:S.role==='t',text:t,ts:Date.now()}).catch(()=>{});
+}
+async function enter(role){
+  S.role=role;S.wr=false;const note=$('dbnote');S.sid=$('sid').value.trim();LS.set('pc-sid',S.sid);
+  if(role==='s'&&!$('name').value.trim()){$('name').focus();return}
+  if(role==='t'){
+    S.room=Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+    if(S.db){try{await S.db.collection('rooms').doc(S.room).set({created:Date.now()})}catch(e){note.textContent='Could not create the class.';return}}
+  }else{
+    S.room=$('code').value.trim().toUpperCase();
+    if(S.db){
+      if(!S.room){$('code').focus();note.textContent='Enter the class code from your teacher.';return}
+      const pw=$('pw').value.trim();
+      try{const j=await S.db.join(S.room,pw?await hpw(S.room,pw):'',S.lkey?await hpw('L'+S.room,S.lkey):'');
+        if(j.error==='nf'){note.textContent='That class code was not found.';return}
+        if(j.error==='rate'){note.textContent='Too many wrong tries. Wait a few minutes.';return}
+        if(j.error==='pw'){$('pw').classList.remove('hide');if(!pw)$('pw').focus();note.textContent=!pw?(S.lkey?'This link is no longer valid. Enter the class password.':'Enter the class password.'):'Wrong password for this class code.';return}
+        const d=j.room;
+        S.wr=d.wr===true;S.live=d.live===true;S.rt=d.title||'Class';S.rw=d.when||0;S.mm=d.micmode||'opt';S.reqPic=d.reqPic===true;S.reqId=d.reqId===true;
+        if(S.reqId&&!S.sid){note.textContent='This class needs your index number / ID. Enter it above.';return}
+        if(S.reqPic&&!S.pic&&!S.av){note.textContent='This class needs a profile picture or avatar. Open the ☰ menu to add one.';return}}catch(e){note.textContent='Could not check the code.';return}
+    }
+  }
+  if(role==='s'&&!(S.stream&&S.stream.active)&&!(await camGate()))return;
+  if(role==='s'&&S.db&&!S.live&&!(await lobbyWait()))return;
+  enter0(role);if(role==='t'&&!S.name)S.name='Teacher';paintMe();
+  if(role==='s'&&S.db&&S.wr){S.admitted=false;S.status='waiting';$('stuView').classList.add('hide');$('wait').classList.remove('hide');watchSelf();sync(true)}
+  else if(role==='s'&&S.db){watchSelf();sync(true)}
+  if(role==='s'&&!(S.db&&S.wr))start();
+  document.querySelectorAll('.rc').forEach(e=>e.textContent=S.room||'DEMO');
+  watchChat();if(role==='s')watchScreen();else watchSig();
+}
+function enter0(role){
+  S.name=$('name').value.trim();if(!S.name&&role==='s'){$('name').focus();return}
+  $('join').classList.add('hide');S.cs=Date.now();
+  if(role==='s'){$('stuView').classList.remove('hide');render()}else{$('tchView').classList.remove('hide');watchStudents()}
+}
+$('bs').onclick=()=>enter('s');$('bt').onclick=()=>enter('t');
+$('chkb').onclick=()=>{S.chk=0;S.ok++;S.nextChk=300+Math.random()*600;$('chk').classList.add('hide');log('Presence check passed.');sync(true)};
+$('dl').onclick=async()=>{
+  const note=$('dlnote'),d=await (window.claude?claude.use('downloads'):null);
+  if(!d){note.textContent='Downloads are not available in this view.';return}
+  const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},now=Date.now();
+  const out=[['Name','Index no. / ID','Final attendance','Last status','Breaks used','Checks passed','Checks missed','Absent at']].concat((S.rows||[]).map(r=>[r.name,r.sid||'',r.status==='absent'?'Absent':'Present',(now-r.ts>45000&&r.status!=='absent')?'left':r.status,3-r.breaks,r.ok||0,r.miss||0,r.absentAt?new Date(r.absentAt).toLocaleTimeString():'']));
+  try{await d.save({filename:'attendance-'+new Date().toISOString().slice(0,10)+'.csv',data:out.map(r=>r.map(q).join(',')).join('\n')});note.textContent='Saved.'}catch(e){note.textContent='Download cancelled.'}
+};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(S.tt);S.tt=setTimeout(()=>t.style.opacity=0,2500)};
+$('bMic').onclick=stuMic;
+$('tShare').onclick=shareScreen;$('tMic').onclick=hostMic;$('unm').onclick=()=>{const v=$('scr');v.muted=!v.muted;v.play().catch(()=>{});$('unm').textContent=v.muted?'🔊 Unmute':'🔇 Mute'};
+function theme(m){document.documentElement.dataset.theme=m;$('dm').checked=m==='dark';$('mode').textContent=m==='dark'?'☀️':'🌙';LS.set('pc-theme',m)}
+function pick(role,from){S.from=from||'home';
+  const h=role==='t';
+  if(h){hostOpen();return}
+  $('home').classList.add('hide');$('join').classList.remove('hide');document.body.classList.remove('hm');
+  $('code').classList.toggle('hide',h);$('bs').classList.toggle('hide',h);$('bt').classList.toggle('hide',!h);
+  $('jt').textContent=h?'Start a class':'Join a class';
+  $('dbnote').textContent=(h&&S.db&&S.canHost===false)?'Log in with a Host account to host a class.':'';
+}
+let tm=LS.get('pc-theme')||'light';
+theme(tm);
+$('mode').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('rHost').onclick=()=>pick('t');$('rAtt').onclick=()=>pick('s');
+$('jb').onclick=()=>{$('join').classList.add('hide');$(S.from==='welc'?'welc':'home').classList.remove('hide');document.body.classList.add('hm');$('dbnote').textContent=''};
+function paintAv(el,pic,av,name){
+  el.textContent='';el.style.background='';
+  if(typeof pic==='string'&&pic.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=pic;im.style.cssText='width:100%;height:100%;object-fit:cover';el.append(im)}
+  else if(av){el.textContent=av;el.style.background='var(--bg)'}
+  else el.textContent=name?String(name)[0].toUpperCase():'👤';
+}
+function paintMe(){const n=S.name||$('name').value.trim();paintAv($('me'),S.pic,S.av,n);paintAv($('mePrev'),S.pic,S.av,n)}
+function saveProfile(){LS.set('pc-pic',S.pic||'');LS.set('pc-av',S.av||'');paintMe();if(S.db&&S.room&&S.name&&S.role==='s')sync(true)}
+S.pic=LS.get('pc-pic')||'';S.av=LS.get('pc-av')||'';
+['🦊','🐼','🦁','🐯','🐸','🐙','🦄','🐧','🚀','⚡','🎧','🌟','🦉','🐢','🎮'].forEach(a=>{const b=document.createElement('button');b.className='g';b.style.cssText='font-size:22px;padding:8px';b.textContent=a;b.onclick=()=>{S.av=a;S.pic='';saveProfile()};$('avg').append(b)});
+const menu=o=>{$('menu').classList.toggle('hide',!o);$('menuB').classList.toggle('hide',!o)};
+$('mnu').onclick=()=>menu(true);$('me').onclick=()=>menu(true);$('mx').onclick=()=>menu(false);$('menuB').onclick=()=>menu(false);
+$('upl').onclick=()=>$('fil').click();$('rmv').onclick=()=>{S.pic='';S.av='';saveProfile()};
+$('dm').onchange=()=>theme($('dm').checked?'dark':'light');
+$('name').oninput=paintMe;
+$('fil').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();
+    im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,96,96);S.pic=c.toDataURL('image/jpeg',.7);S.av='';saveProfile()};
+    im.onerror=()=>toast('Could not read that image.');im.src=fr.result};
+  fr.readAsDataURL(f);e.target.value='';
+};
+paintMe();
+setTimeout(()=>{$('load').classList.add('out');setTimeout(()=>$('load').classList.add('hide'),800);if(!S.consent)setTimeout(()=>$('ck').classList.remove('hide'),1000)},5000);
+function acct(){return window.__me||null}
+let amode='in',arole='s';
+const markRole=()=>{['arH','arA','arB'].forEach((id,i)=>$(id).classList.toggle('on',arole==='tsb'[i]))};
+$('arH').onclick=()=>{arole='t';markRole()};$('arA').onclick=()=>{arole='s';markRole()};$('arB').onclick=()=>{arole='b';markRole()};
+function authShow(m){amode=m;$('welc').classList.add('hide');$('auth').classList.remove('hide');$('at').textContent=m==='in'?'Log in':'Sign up';$('ago').textContent=m==='in'?'Log in':'Create account';$('an').classList.toggle('hide',m==='in');$('ar').classList.toggle('hide',m==='in');$('arl').classList.toggle('hide',m==='in');$('am').textContent='';const a=acct();if(a&&m==='in')$('ae').value=a.email}
+function signedIn(a){S.acct=a;$('name').value=a.name;paintMe();$('auth').classList.add('hide');toast('Welcome, '+a.name+'!');if(a.role==='t'||a.role==='s')pick(a.role,'welc');else $('home').classList.remove('hide')}
+$('wlog').onclick=()=>authShow('in');$('wsign').onclick=()=>authShow('up');
+$('aback').onclick=()=>{$('auth').classList.add('hide');$('welc').classList.remove('hide')};
+$('wskip').onclick=()=>{$('welc').classList.add('hide');$('home').classList.remove('hide')};
+$('ago').onclick=async()=>{
+  const e=$('ae').value.trim().toLowerCase(),n=$('an').value.trim(),p=$('apw').value;
+  if(!/^\S+@\S+\.\S+$/.test(e)){$('am').textContent='Enter a valid email.';return}
+  if(amode==='up'&&!n){$('am').textContent='Enter your name.';return}
+  if(p.length<8){$('am').textContent='Password must be at least 8 characters.';return}
+  $('ago').disabled=true;$('am').textContent='';
+  try{const r=await fetch(amode==='up'?'/api/signup':'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,name:n,password:p,role:arole})});
+    const j=await r.json();if(!r.ok){$('am').textContent=j.error||'Something went wrong.';return}
+    location.reload()}catch(x){$('am').textContent='Could not reach the server.'}finally{$('ago').disabled=false}
+};
+$('wjoin').onclick=()=>{
+  const c=$('wcode').value.trim().toUpperCase();if(!c){$('wcode').focus();return}
+  $('welc').classList.add('hide');$('code').value=c;$('pw').value=$('wpw').value.trim();pick('s','welc');
+  if(S.acct){$('name').value=S.acct.name;paintMe();if($('pw').value)enter('s');else $('pw').focus()}else $('name').focus();
+};
+$('hb').onclick=()=>{$('home').classList.add('hide');$('welc').classList.remove('hide')};
+$('gb').onclick=()=>$('guide').classList.add('hide');
+let exArm=false;
+$('ex').onclick=()=>{
+  if(!exArm){exArm=true;$('ex').textContent='Tap again to confirm exit';setTimeout(()=>{exArm=false;$('ex').textContent='🚪 Exit'},4000);return}
+  exArm=false;$('ex').textContent='🚪 Exit';menu(false);
+  back();S.acct=null;fetch('/api/logout',{method:'POST'}).finally(()=>location.replace(location.pathname));$('name').value='';$('code').value='';paintMe();
+  ['home','join','auth','guide','chatP'].forEach(i=>$(i).classList.add('hide'));
+  $('welc').classList.remove('hide');document.body.classList.add('hm');toast('You have exited.');
+};
+const PWS={},LKS={};
+function gp(n){return Array.from({length:n},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('')}
+async function hpw(code,pw){const b=new TextEncoder().encode(code+':'+pw.trim().toUpperCase());const h=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function inviteLink(code){const base=(location.hostname.includes('claude')||window.self!==window.top)?(location.origin+location.pathname):location.origin+location.pathname;return base+'#'+code}
+function linkFor(code){const k=LKS[code]||LS.get('pc-lk-'+code);return k?inviteLink(code)+'-'+k:inviteLink(code)}
+async function ensureKey(code){let k=LKS[code]||LS.get('pc-lk-'+code);if(!k){k=gp(10);await S.db.collection('rooms').doc(code).update({lk:await hpw('L'+code,k)})}LKS[code]=k;LS.set('pc-lk-'+code,k);return k}
+function whenTxt(w){return w?new Date(w).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):''}
+function hostOpen(){
+  $('home').classList.add('hide');$('welc').classList.add('hide');$('hostp').classList.remove('hide');document.body.classList.remove('hm');
+  S.role='t';$('hn').value=(S.acct&&S.acct.name)||$('hn').value||$('name').value||'';if(!$('pwh').value)$('pwh').value=gp(8);if(!$('cdh').value)$('cdh').value=gp(6);
+  $('hpn').textContent=(S.db&&S.canHost===false)?'Log in with a Host account to host a class.':'';
+  watchMine();
+}
+function watchMine(){
+  if(!S.db||S.u6)return;
+  S.u6=S.db.collection('rooms').where('host','==',S.uid).onSnapshot(snap=>{
+    const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.when>0||Date.now()-r.created<86400000).sort((a,b)=>(a.when||a.created)-(b.when||b.created));
+    const el=$('mine');el.textContent='';
+    if(!rows.length){el.textContent='No classes yet.';return}
+    rows.forEach(r=>{
+      const x=document.createElement('div');x.style.cssText='display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap';
+      const t=document.createElement('div');t.style.flex='1';const b=document.createElement('b');b.textContent=r.title||'Class';b.style.color='var(--tx)';
+      const s=document.createElement('div');s.className='mu';s.textContent=r.id+' · '+(r.when?whenTxt(r.when):'Instant class');t.append(b,s);
+      const st=document.createElement('button');st.style.padding='4px 12px';st.textContent='Start';st.onclick=()=>openDash(r.id);
+      const iv=document.createElement('button');iv.className='g';iv.style.padding='4px 12px';iv.textContent='Invite';iv.onclick=()=>showInvite(r.id,r);
+      const dl=document.createElement('button');dl.className='g';dl.style.padding='4px 10px';dl.textContent='✕';dl.onclick=()=>S.db.collection('rooms').doc(r.id).delete().catch(()=>{});
+      x.append(t,st,iv,dl);el.append(x);
+    });
+  },()=>{});
+}
+async function createClass(now){
+  const note=$('hpn');note.textContent='';
+  if(!S.db){note.textContent='Could not reach the server. Check your connection and refresh.';return}
+  if(S.canHost===false){note.textContent='Log in with a Host account to host a class.';return}
+  const name=$('hn').value.trim()||'Teacher',pw=$('pwh').value.trim().toUpperCase(),title=$('ttl').value.trim()||'Class';
+  if(pw.length<4){note.textContent='Use a password of at least 4 characters.';return}
+  let when=0;if(!now){const dv=$('whn').value;if(!dv){note.textContent='Pick a date and time to schedule.';return}when=new Date(dv).getTime()}
+  S.name=name;$('name').value=name;paintMe();
+  let code=($('cdh').value||gp(6)).toUpperCase();try{const ex=await S.db.collection('rooms').doc(code).get();if(ex.exists)code=gp(6)}catch(e){}
+  const lkey=gp(10);
+  try{await S.db.collection('rooms').doc(code).set({host:S.uid,hname:name,title,when,ph:await hpw(code,pw),lk:await hpw('L'+code,lkey),live:false,created:Date.now(),reqPic:$('rqp').checked,reqId:$('rqi').checked,micmode:$('mmc').value})}catch(e){note.textContent='Could not create the class.';return}
+  PWS[code]=pw;LS.set('pc-pw-'+code,pw);LKS[code]=lkey;LS.set('pc-lk-'+code,lkey);
+  if(now)openDash(code);else{showInvite(code,{title,when});$('whn').value='';$('ttl').value='';$('pwh').value=gp(8);$('cdh').value=gp(6)}
+}
+function showInvite(code,r){
+  S.invDash=false;S.ic=code;S.it=r.title||'Class';S.iwh=r.when||0;$('hostp').classList.add('hide');$('inv').classList.remove('hide');
+  const pw=PWS[code]||LS.get('pc-pw-'+code);
+  $('it').textContent=S.it;$('iw').textContent=r.when?whenTxt(r.when):'Starts when the host opens it';
+  const lk=LKS[code]||LS.get('pc-lk-'+code);$('il').textContent=lk?linkFor(code):inviteLink(code);$('il2').textContent=lk?'Anyone with this link joins without a password. Share it only with people you invited.':'Tap New link to make a link that joins without a password.';$('ist').classList.remove('hide');$('ic').textContent=code;$('ip').textContent=pw||'Tap New password to set one';
+}
+async function openDash(code){
+  if(!S.db)return;
+  S.name=$('hn').value.trim()||S.name||'Teacher';$('name').value=S.name;paintMe();
+  S.room=code;S.role='t';
+  await S.db.collection('rooms').doc(code).update({live:true}).catch(()=>{});
+  try{const r=await S.db.collection('rooms').doc(code).get();$('wr').checked=!!(r.exists&&r.data().wr);$('mm').value=(r.exists&&r.data().micmode)||'opt';segSync('mm')}catch(e){}
+  $('hostp').classList.add('hide');$('inv').classList.add('hide');$('tchView').classList.remove('hide');S.cs=Date.now();
+  document.querySelectorAll('.rc').forEach(e=>e.textContent=code);
+  watchStudents();watchChat();watchSig();
+}
+function lobbyWait(){
+  return new Promise(res=>{
+    $('join').classList.add('hide');$('lobby').classList.remove('hide');
+    $('lt').textContent=S.rt||'Class';
+    paintAv($('lav'),S.pic,S.av,$('name').value.trim());$('lnm').textContent=$('name').value.trim();$('lid').textContent='Index no. / ID: '+(S.sid||'not set')+(S.reqId?' (required)':' (optional)')+' · Photo '+((S.pic||S.av)?'set':(S.reqPic?'required':'optional'));$('lmc').textContent='Mic: off by default'+(S.mm==='off'?' (locked off by the host)':S.mm==='req'?' (the host requires it on)':'');$('lw').textContent=S.rw?('Scheduled for '+whenTxt(S.rw)):'The host has not started yet.';
+    let un=null,done=false;
+    const fin=v=>{done=true;if(un)un();$('lobby').classList.add('hide');if(!v){$('join').classList.remove('hide');if(S.stream){S.stream.getTracks().forEach(t=>t.stop());S.stream=null}}res(v)};
+    un=S.db.collection('rooms').doc(S.room).onSnapshot(s=>{const d=s.exists?s.data():null;if(d&&d.live===true&&!done)fin(true)},()=>{});
+    if(done)un();
+    $('lback').onclick=()=>fin(false);
+  });
+}
+let rosF='present';
+function stat(r){let s=r.status;if(Date.now()-r.ts>45000&&s!=='left'&&s!=='absent')s='left';return s}
+function renderRoster(){
+  const rows=(S.rows||[]).map(r=>({...r,st:stat(r)})),inC=['present','warning','break','returning'];
+  const f=rosF==='present'?rows.filter(r=>inC.includes(r.st)):rosF==='absent'?rows.filter(r=>r.st==='absent'):rows.slice();
+  $('rcnt').textContent=rows.filter(r=>inC.includes(r.st)).length+' present · '+rows.filter(r=>r.st==='absent').length+' absent · '+rows.length+' total';
+  const el=$('rlist');el.textContent='';
+  if(!f.length){const d=document.createElement('div');d.className='mu';d.style.padding='10px 0';d.textContent='Nobody here yet.';el.append(d);return}
+  f.sort((a,b)=>String(a.name).localeCompare(String(b.name))).forEach((r,i)=>{
+    const x=document.createElement('div');x.style.cssText='display:grid;grid-template-columns:24px 30px 1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px';
+    const n=document.createElement('span');n.className='mu';n.textContent=i+1;
+    const av=document.createElement('div');av.className='av';av.style.cssText='width:30px;height:30px;font-size:14px';paintAv(av,r.pic,r.av,r.name);
+    const nm=document.createElement('b');nm.textContent=(r.mic?'🎤 ':'')+(r.hand?'✋ ':'')+r.name;
+    const id=document.createElement('span');id.className='mu';id.textContent=r.sid||'—';
+    const ch=document.createElement('span');ch.className='chip';ch.style.background='var('+(COL[r.st]||'--mu')+')';ch.textContent=LBL[r.st]||r.st;
+    x.append(n,av,nm,id,ch);el.append(x);
+  });
+}
+$('tRos').onclick=()=>{$('rosP').classList.remove('hide');renderRoster()};
+$('rx').onclick=()=>$('rosP').classList.add('hide');
+$('rf').querySelectorAll('button').forEach(b=>b.onclick=()=>{rosF=b.dataset.v;$('rf').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderRoster()});
+const SEGN={off:'Students / attendants can’t turn their mic on.',opt:'Mics start off. Students / attendants unmute themselves when you ask a question.',req:'Students / attendants must keep their mic on.'};
+function segSync(sg){sg=typeof sg==='string'?document.querySelector('.seg[data-for="'+sg+'"]'):sg;const sel=$(sg.dataset.for);sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===sel.value));const n=sg.parentElement.querySelector('.seg-note');if(n)n.textContent=SEGN[sel.value]||''}
+document.querySelectorAll('.seg[data-for]').forEach(sg=>{sg.querySelectorAll('button').forEach(b=>b.onclick=()=>{const sel=$(sg.dataset.for);sel.value=b.dataset.v;sel.dispatchEvent(new Event('change'));segSync(sg)});segSync(sg)});
+[$('pw'),$('wpw'),$('pwh')].forEach(el=>{el.oninput=()=>{const p=el.selectionStart;el.value=el.value.toUpperCase();try{el.setSelectionRange(p,p)}catch(e){}}});
+$('sid').value=LS.get('pc-sid')||'';
+$('mm').onchange=()=>{if(S.db&&S.room)S.db.collection('rooms').doc(S.room).update({micmode:$('mm').value}).catch(()=>{})};
+$('pwr').onclick=()=>{$('pwh').value=gp(8);$('cdh').value=gp(6)};
+$('hnow').onclick=()=>createClass(true);$('hsch').onclick=()=>createClass(false);
+$('hpb').onclick=()=>{$('hostp').classList.add('hide');if(S.u6){S.u6();S.u6=null}$(S.from==='welc'?'welc':'home').classList.remove('hide');document.body.classList.add('hm')};
+$('ib').onclick=()=>{$('inv').classList.add('hide');if(S.invDash){S.invDash=false;$('tchView').classList.remove('hide')}else $('hostp').classList.remove('hide')};
+const cpy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast('Copy was blocked. Select the link above and copy it by hand.')}};
+$('icl').onclick=()=>cpy(linkFor(S.ic),LKS[S.ic]||LS.get('pc-lk-'+S.ic)?'Class link copied. It joins without a password.':'Copied. This link still needs the password. Tap New link for a no-password link.');
+$('ilk').onclick=async()=>{const k=gp(10);try{await S.db.collection('rooms').doc(S.ic).update({lk:await hpw('L'+S.ic,k)});LKS[S.ic]=k;LS.set('pc-lk-'+S.ic,k);$('il').textContent=linkFor(S.ic);$('il2').textContent='Anyone with this link joins without a password. Share it only with people you invited.';toast('New link made. The old link no longer works.')}catch(e){toast('Could not make a new link.')}};
+$('tCp').onclick=async()=>{try{await ensureKey(S.room);cpy(linkFor(S.room),'Class link copied. Attendants join without a password.')}catch(e){toast('Could not make the link.')}};
+$('tInv').onclick=async()=>{let r={};try{const d=await S.db.collection('rooms').doc(S.room).get();if(d.exists)r=d.data()}catch(e){}$('tchView').classList.add('hide');showInvite(S.room,r);$('ist').classList.add('hide');S.invDash=true};
+$('ist').onclick=()=>openDash(S.ic);
+$('icp').onclick=async()=>{const t=S.it+'\n'+(S.iwh?'When: '+whenTxt(S.iwh)+'\n':'')+'Link: '+linkFor(S.ic)+'\nClass code: '+S.ic+'\nPassword: '+$('ip').textContent;try{await navigator.clipboard.writeText(t);toast('Invite copied.')}catch(e){toast('Copy was blocked. Select the details and copy them by hand.')}};
+$('inp').onclick=async()=>{const pw=gp(8);try{await S.db.collection('rooms').doc(S.ic).update({ph:await hpw(S.ic,pw)});PWS[S.ic]=pw;LS.set('pc-pw-'+S.ic,pw);$('ip').textContent=pw;toast('New password set. It only works with this class code.')}catch(e){toast('Could not change the password.')}};
+function applyHash(auto){
+  const m=(location.hash||'').replace('#','').toUpperCase().match(/^([A-Z0-9]{4,8})(?:-([A-Z0-9]{4,20}))?$/);if(!m)return;
+  const c=m[1],pw=m[2]||'';$('code').value=c;$('wcode').value=c;S.lkey=pw;if(pw){$('pw').classList.add('hide');$('wpw').classList.add('hide')}
+  const a=acct();if(a&&!$('name').value)$('name').value=a.name;
+  if(auto!==true){['welc','home','auth','hostp'].forEach(i=>$(i).classList.add('hide'));pick('s','welc');paintMe();if(pw)$('dbnote').textContent='Invite link found. Enter your name and tap Join. No password needed.'}
+  else if(pw&&S.db&&$('name').value.trim()&&!S.autoDone){S.autoDone=true;enter('s')}
+}
+applyHash();window.addEventListener('hashchange',applyHash);
+$('cka').onclick=()=>{S.consent='y';LS.set('pc-consent','y');LS.set('pc-theme',document.documentElement.dataset.theme);saveProfile();$('ck').classList.add('hide');toast('Cookies accepted.')};
+$('ckd').onclick=()=>{S.consent='n';LS.set('pc-consent','n');['pc-theme','pc-pic','pc-av','pc-acct'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});$('ck').classList.add('hide');toast('Only essential storage is used.')};
+$('ckm').onclick=()=>{menu(false);$('ck').classList.remove('hide')};
+$('gm').onclick=()=>{menu(false);$('guide').classList.remove('hide')};$('wg').onclick=()=>$('guide').classList.remove('hide');$('gx').onclick=()=>$('guide').classList.add('hide');
+$('gc').onchange=()=>{$('gallow').disabled=!$('gc').checked};
+$('wr').onchange=()=>{if(S.db&&S.room)S.db.collection('rooms').doc(S.room).update({wr:$('wr').checked}).catch(()=>{})};
+$('bkS').onclick=back;$('bkT').onclick=back;$('bkW').onclick=back;
+const openChat=()=>{$('chatP').classList.toggle('hide');$('cin').focus()};
+$('bChat').onclick=openChat;$('tChat').onclick=openChat;$('cx').onclick=()=>$('chatP').classList.add('hide');
+$('csend').onclick=sendChat;$('cin').onkeydown=e=>{if(e.key==='Enter')sendChat()};
+$('bHand').onclick=()=>{S.hand=!S.hand;$('bHand').classList.toggle('on',S.hand);sync(true);toast(S.hand?'Hand raised. Your teacher can see it.':'Hand lowered.')};
+$('bCam').onclick=()=>toast('Camera stays on for attendance detection.');
+$('bBrk').onclick=()=>$('brk').click();
+$('bEnd').onclick=()=>{if(S.on)end();else toast('Class has not started yet.')};
+setInterval(()=>{if(!S.cs)return;const t=Math.floor((Date.now()-S.cs)/1000);document.querySelectorAll('.clk').forEach(e=>e.textContent=fmt(t))},1000);
+$('start').onclick=start;$('brk').onclick=takeBreak;$('end').onclick=end;
+$('reset').onclick=async()=>{if(!S.db)return;try{const s=await S.db.collection('students').where('room','==',S.room).get();await Promise.all(s.docs.map(d=>d.ref?d.ref.delete():S.db.collection('students').doc(d.id).delete()))}catch(e){}};
+$('pips').innerHTML='<div class="pip"></div><div class="pip"></div><div class="pip"></div>';
+setInterval(tick,TICK*1000);initDb();
+(async()=>{for(let i=0;i<100&&!S.db;i++)await new Promise(r=>setTimeout(r,60));const a=window.__me;if(a&&!location.hash){$('welc').classList.add('hide');signedIn(a)}})();
+</script>
+</body>
+</html>
