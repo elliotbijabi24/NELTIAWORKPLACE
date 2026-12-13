@@ -8,7 +8,7 @@
 :root{color-scheme:light;--bg:#eef6fe;--card:#ffffff;--tx:#0f2238;--mu:#5b7189;--bd:#d3e5f6;--ok:#16a34a;--wa:#ea7a0c;--br:#64748b;--ab:#dc2626;--ac:#2196f3;--onac:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
 
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0b0b;--card:#1a1a1a;--tx:#f5f5f5;--mu:#9a9a9a;--bd:#2e2e2e;--ok:#4ade80;--wa:#fb923c;--br:#9ca3af;--ab:#ef4444;--ac:#ffffff;--onac:#000}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e0e0f;--card:#2a2a2c;--tx:#f5f5f5;--mu:#a8a8ad;--bd:#434347;--btx:#111;--ok:#4ade80;--wa:#fb923c;--br:#9ca3af;--ab:#ef4444;--ac:#ffffff;--onac:#000}
 :root[data-theme="dark"] .logo{background:#fff;color:#000;box-shadow:none}.logo circle{fill:#fff}:root[data-theme="dark"] .logo circle{fill:#000}
 .hdr{display:flex;justify-content:space-between;align-items:center;gap:10px}.hr{margin-left:auto;display:flex;align-items:center;gap:8px}#mode,#mnu{padding:6px 12px;font-size:18px}#me{width:34px;height:34px;font-size:18px;cursor:pointer;flex:none}
 body.hm h1,body.hm p.s{display:none}
@@ -68,16 +68,16 @@ body.scbig{overflow:hidden}
 
 /* ===== Liquid Glass: buttons and input fields only (clear in light, dark-tinted in dark) ===== */
 :root{--acf:#0a84ff;--gf:rgba(33,150,243,.1);--gbd:rgba(33,150,243,.45);--gtx:#0a6fdc;--fi:rgba(33,150,243,.07);--fb:rgba(255,255,255,.9);--fr:rgba(33,100,170,.22);--hi:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
-:root[data-theme="dark"]{--acf:#0a78ec;--gf:rgba(255,255,255,.08);--gbd:rgba(255,255,255,.24);--gtx:#fff;--fi:rgba(255,255,255,.07);--fb:rgba(255,255,255,.2);--fr:rgba(0,0,0,.6);--hi:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04)}
+:root[data-theme="dark"]{--acf:#ffffff;--gf:rgba(255,255,255,.06);--gbd:rgba(255,255,255,.34);--gtx:#fff;--fi:rgba(255,255,255,.17);--fb:rgba(255,255,255,.3);--fr:rgba(0,0,0,.35);--hi:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04)}
 /* buttons */
-button{border-radius:999px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,color-mix(in srgb,var(--acf) 78%,#fff),var(--acf));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.1),0 6px 16px color-mix(in srgb,var(--acf) 35%,transparent);transition:transform .15s,box-shadow .2s}
+button{border-radius:999px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,color-mix(in srgb,var(--acf) 78%,#fff),var(--acf));color:var(--btx,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.1),0 6px 16px color-mix(in srgb,var(--acf) 35%,transparent);transition:transform .15s,box-shadow .2s}
 button:active{transform:scale(.96)}
 button.g{background:var(--gf);color:var(--gtx);border:1px solid var(--gbd);box-shadow:var(--hi),0 3px 10px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
 #ex{border-color:color-mix(in srgb,var(--ab) 55%,transparent)}
 .seg button{border-radius:18px;background:var(--fi);color:var(--tx);border:1.5px solid var(--fb);box-shadow:var(--hi),0 0 0 1px var(--fr)}
 .seg button.on{background:color-mix(in srgb,var(--acf) 20%,var(--fi));border-color:var(--acf);box-shadow:var(--hi),0 0 0 4px color-mix(in srgb,var(--acf) 22%,transparent)}
 .bar2 button{border-radius:18px;background:var(--fi);color:var(--tx);border:1px solid var(--fb);box-shadow:var(--hi),0 0 0 1px var(--fr)}
-.bar2 button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--acf) 78%,#fff),var(--acf));color:#fff;border-color:rgba(255,255,255,.55)}
+.bar2 button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--acf) 78%,#fff),var(--acf));color:var(--btx,#fff);border-color:rgba(255,255,255,.55)}
 .bar2 .lv{background:linear-gradient(180deg,color-mix(in srgb,var(--ab) 78%,#fff),var(--ab));color:#fff;border-color:rgba(255,255,255,.5)}
 /* input fields */
 input[type=text],input[type=password],input[type=datetime-local],select{border:1px solid var(--fb);background:var(--fi);color:var(--tx);border-radius:16px;box-shadow:inset 0 2px 5px rgba(0,0,0,.1),0 0 0 1px var(--fr);-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%)}
@@ -99,7 +99,7 @@ select{padding:6px 10px}
 #warn span .ic{width:30px;height:30px}.sw span .ic,h2 .ic{color:var(--acf);margin-right:2px}
 .mi{width:72px;height:72px;margin:0 auto 10px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--acf) 14%,var(--card));color:var(--acf);font-size:36px}.mi .ic{width:38px;height:38px}.lvi.mi{font-size:36px}
 .role{--rc:#3b6cff;position:relative;overflow:hidden;gap:0;padding:18px 16px 18px 22px;border:1px solid color-mix(in srgb,var(--rc) 14%,var(--bd));border-radius:24px;box-shadow:0 12px 30px rgba(60,90,200,.12);text-align:left;font-weight:400;border-radius:24px;background:var(--card);color:var(--tx)}
-.role.r2{--rc:#7c5cff}:root[data-theme="dark"] .role{--rc:#7aa2ff}:root[data-theme="dark"] .role.r2{--rc:#a78bfa}
+.role.r2{--rc:#7c5cff}:root[data-theme="dark"] .role{--rc:#ffffff}:root[data-theme="dark"] .role.r2{--rc:#c7c7cc}
 .role::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--rc)}
 .role .ri{width:76px;height:76px;border-radius:22px;background:color-mix(in srgb,var(--rc) 13%,var(--card));font-size:0}.role .ri svg{width:58px;height:58px}
 .role .tx{flex:1;margin-left:18px;padding-left:18px;border-left:1.5px solid color-mix(in srgb,var(--rc) 28%,transparent)}
@@ -107,16 +107,16 @@ select{padding:6px 10px}
 .role .go{width:44px;height:44px;border-radius:50%;flex:none;margin-left:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--rc) 20%,var(--card));color:var(--tx)}.role .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .role:hover,.role:active{border-color:var(--rc);transform:translateY(-1px)}
 body:has(#home:not(.hide)){background:radial-gradient(120% 55% at 0% 0%,#c9d9ff 0,transparent 60%),linear-gradient(180deg,#f3f7ff,#e8f0ff)}
-:root[data-theme="dark"] body:has(#home:not(.hide)){background:radial-gradient(120% 55% at 0% 0%,#1d2a52 0,transparent 60%),#0b0b0b}
+:root[data-theme="dark"] body:has(#home:not(.hide)){background:#0e0e0f}
 #home .q{font-size:26px;font-weight:800;letter-spacing:-.4px;margin:6px 0 18px}
 
 /* ===== Welcome screen (first page) ===== */
 body:has(#welc:not(.hide)),body:has(#auth:not(.hide)){background:radial-gradient(120% 55% at 0% 0%,#c9d9ff 0,transparent 60%),linear-gradient(180deg,#f3f7ff,#e8f0ff)}
-:root[data-theme="dark"] body:has(#welc:not(.hide)),:root[data-theme="dark"] body:has(#auth:not(.hide)){background:radial-gradient(120% 55% at 0% 0%,#1d2a52 0,transparent 60%),#0b0b0b}
+:root[data-theme="dark"] body:has(#welc:not(.hide)),:root[data-theme="dark"] body:has(#auth:not(.hide)){background:#0e0e0f}
 #welc{max-width:520px;margin:0 auto}
 .wc,#auth{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,#3b6cff 14%,var(--bd));border-radius:24px;padding:20px 18px 18px 24px;box-shadow:0 12px 30px rgba(60,90,200,.12)}
 .wc::before,#auth::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:#3b6cff}
-:root[data-theme="dark"] .wc::before,:root[data-theme="dark"] #auth::before{background:#7aa2ff}
+:root[data-theme="dark"] .wc::before,:root[data-theme="dark"] #auth::before{background:#fff}
 .wh{display:flex;align-items:center;gap:14px;margin-bottom:6px}.wh h2{font-size:21px;font-weight:800;margin:0;letter-spacing:-.3px}.wh small{color:var(--mu);font-size:13px}
 .wt{width:64px;height:64px;border-radius:20px;background:color-mix(in srgb,#3b6cff 13%,var(--card));display:flex;align-items:center;justify-content:center;flex:none}.wt svg{width:48px;height:48px}
 .fi{position:relative}.fi .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mu);pointer-events:none}.fi input{padding-left:46px;margin:7px 0}
@@ -141,12 +141,43 @@ button.go2{display:flex;align-items:center;justify-content:center;gap:8px;paddin
 #scrC .row button.sb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #scrC.big #scBar{-webkit-backdrop-filter:none;backdrop-filter:none}
 #scrC.big.rot video{position:absolute;left:50%;top:50%;flex:none;width:calc(100vh - 86px - env(safe-area-inset-bottom,0px))!important;width:calc(100dvh - 86px - env(safe-area-inset-bottom,0px))!important;height:100vw!important;transform:translate(-50%,-50%) rotate(var(--rot,90deg))}
+
+/* ===== Dark mode: neutral black / grey glass look (light mode untouched) ===== */
+:root[data-theme="dark"] .logo{background:#fff;box-shadow:0 0 34px rgba(255,255,255,.55)}
+:root[data-theme="dark"] .bn{text-shadow:0 0 18px rgba(255,255,255,.55)}
+:root[data-theme="dark"] .bw{color:#e6e6e8}
+:root[data-theme="dark"] .wc,:root[data-theme="dark"] #auth,:root[data-theme="dark"] .role{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+:root[data-theme="dark"] .wt{background:rgba(255,255,255,.16)}
+:root[data-theme="dark"] .wt svg,:root[data-theme="dark"] .role .ri svg{filter:grayscale(1) invert(1) brightness(1.15)}
+:root[data-theme="dark"] .role .ri,:root[data-theme="dark"] .role .go{background:rgba(255,255,255,.14)}
+:root[data-theme="dark"] .role small{color:#d0d0d4}
+:root[data-theme="dark"] button.go2{box-shadow:0 0 22px rgba(255,255,255,.2)}
+:root[data-theme="dark"] #lvY{color:#fff}
+:root[data-theme="dark"] .bar2 .lv{color:#fff}
+:root[data-theme="dark"] .mi{background:rgba(255,255,255,.14)}
+:root[data-theme="dark"] input::placeholder{color:#c9c9ce;opacity:1}
+
+/* ===== Header title = back / home button on every inner page ===== */
+.hdr h1.hbtn{display:none;align-items:center;gap:8px;margin:0;padding:6px 14px 6px 10px;font-size:15px;letter-spacing:.6px;white-space:nowrap;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:999px;border:1px solid var(--gbd);background:var(--gf);color:var(--ac);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);transition:transform .15s}
+.hdr h1.hbtn:active{transform:scale(.96)}.hdr h1.hbtn .ic{width:18px;height:18px}
+body:not(.hm) .hdr h1.hbtn,body.hm:has(#auth:not(.hide)) .hdr h1.hbtn,body.hm:has(#home:not(.hide)):has(#hb:not(.hide)) .hdr h1.hbtn,body.hm:has(#inv:not(.hide)) .hdr h1.hbtn,body.hm:has(#hostp:not(.hide)) .hdr h1.hbtn,body.hm:has(#join:not(.hide)) .hdr h1.hbtn,body.hm:has(#lobby:not(.hide)) .hdr h1.hbtn,body.hm:has(#gate:not(.hide)) .hdr h1.hbtn,body.hm:has(#wait:not(.hide)) .hdr h1.hbtn,body.hm:has(#stuView:not(.hide)) .hdr h1.hbtn,body.hm:has(#tchView:not(.hide)) .hdr h1.hbtn{display:flex}
+
+/* ===== Profile picture: default pictures + pop-down avatar creator ===== */
+.dfp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+button.dfo{width:100%;aspect-ratio:1;padding:0;border-radius:50%;overflow:hidden;border:2px solid transparent;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+button.dfo.on{border-color:var(--acf);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acf)}
+button.dfo svg{display:block;width:100%;height:100%}
+#avt .chev{width:18px;height:18px;transition:transform .3s}#avt[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.avw{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .35s ease,opacity .3s ease,visibility 0s linear .35s}
+.avw.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .35s ease,opacity .3s ease,visibility 0s}
+.avw>.avi{overflow:hidden;min-height:0}
+@media (prefers-reduced-motion:reduce){.avw,.avw.open,#avt .chev{transition:none}}
 </style>
 </head>
 <body class="hm">
 <div id="load"><div class="dots"><i></i><i></i><i></i><i></i></div><div style="text-align:center"><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div></div>
 <main>
-<div class="hdr"><h1>NELTIA WORKPLACE</h1><div class="hr"><span class="av" id="me"></span><button class="g" id="mode">🌙</button><button class="g" id="mnu" aria-label="Menu">☰</button></div></div>
+<div class="hdr"><h1 class="hbtn" id="homeBtn" role="button" tabindex="0" aria-label="Back to home" title="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>NELTIA WORKPLACE</span></h1><div class="hr"><span class="av" id="me"></span><button class="g" id="mode">🌙</button><button class="g" id="mnu" aria-label="Menu">☰</button></div></div>
 <p class="s">Your front camera is used only to detect presence. Video is never shown, saved or sent.</p>
 
 <div id="menuB" class="hide" style="position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.4)"></div>
@@ -156,8 +187,10 @@ button.go2{display:flex;align-items:center;justify-content:center;gap:8px;paddin
   <h2>Profile picture</h2>
   <div class="row" style="margin-top:0"><button id="upl">Upload photo</button><button class="g" id="rmv">Remove</button></div>
   <input type="file" id="fil" accept="image/*" class="hide">
-  <h2 style="margin-top:20px">Or create your avatar</h2>
-  <div id="avg"></div>
+  <h2 style="margin-top:20px">Default pictures</h2>
+  <div id="dfp" class="dfp"></div>
+  <button class="g" id="avt" type="button" aria-expanded="false" aria-controls="avw" style="width:100%;margin-top:16px;display:flex;justify-content:space-between;align-items:center;padding:12px 18px"><span>Create your avatar</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="avw" id="avw"><div class="avi"><div id="avg" style="padding-top:4px"></div></div></div>
   <h2 style="margin-top:20px">Appearance</h2>
   <label class="sw" style="margin-top:0"><span>🌙 Dark mode</span><input type="checkbox" id="dm"><i></i></label>
   <h2 style="margin-top:20px">Help &amp; privacy</h2>
@@ -770,6 +803,7 @@ const AVD={
  hn:['Round','Oval','Square'],fn:['Smile','Happy','Calm','Glasses'],
  hs:{m:['Short','Buzz','Curly','Side part','Bald'],f:['Long','Bob','Bun','Curly','Pixie']},bn:['None','Stubble','Mustache','Beard']
 };
+const DFP=[{g:'m',sk:1,hd:0,fc:0,hr:0,hc:0,bd:0},{g:'f',sk:2,hd:0,fc:0,hr:0,hc:1,bd:0},{g:'m',sk:3,hd:2,fc:2,hr:1,hc:1,bd:1},{g:'f',sk:4,hd:1,fc:2,hr:1,hc:0,bd:0},{g:'m',sk:0,hd:0,fc:3,hr:3,hc:2,bd:0},{g:'f',sk:1,hd:2,fc:3,hr:2,hc:2,bd:0},{g:'m',sk:5,hd:1,fc:0,hr:0,hc:0,bd:3},{g:'f',sk:5,hd:0,fc:1,hr:4,hc:0,bd:0}];
 const avOK=c=>typeof c==='string'&&/^~[mf][0-5][0-2][0-3][0-4][0-5][0-3]$/.test(c);
 const avParse=c=>{const n=c.slice(2).split('').map(Number);return{g:c[1],sk:n[0],hd:n[1],fc:n[2],hr:n[3],hc:n[4],bd:n[5]}};
 const avCode=o=>'~'+o.g+o.sk+o.hd+o.fc+o.hr+o.hc+o.bd;
@@ -817,7 +851,7 @@ function paintAv(el,pic,av,name){
   else el.textContent=name?String(name)[0].toUpperCase():'👤';
 }
 function paintMe(){const n=S.name||$('name').value.trim();paintAv($('me'),S.pic,S.av,n);paintAv($('mePrev'),S.pic,S.av,n)}
-function saveProfile(){LS.set('pc-pic',S.pic||'');LS.set('pc-av',S.av||'');paintMe();if(S.db&&S.room&&S.name&&S.role==='s')sync(true)}
+function saveProfile(){LS.set('pc-pic',S.pic||'');LS.set('pc-av',S.av||'');paintMe();dfBuild();if(S.db&&S.room&&S.name&&S.role==='s')sync(true)}
 S.pic=LS.get('pc-pic')||'';S.av=LS.get('pc-av')||'';
 let AVS=avOK(S.av)?avParse(S.av):{g:'m',sk:1,hd:0,fc:0,hr:0,hc:1,bd:0};
 function avBuild(){
@@ -835,7 +869,16 @@ function avBuild(){
   const cr=grp('Hair colour',6);AVD.hc.forEach((c,i)=>sw(cr,c,'Hair colour '+(i+1),AVS.hc===i,()=>set({...AVS,hc:i})));
   if(AVS.g==='m'){const br=grp('Facial hair',4);AVD.bn.forEach((t,i)=>thumb(br,{...AVS,bd:i},t,AVS.bd===i,()=>set({...AVS,bd:i})))}
 }
-avBuild();
+function dfBuild(){const box=$('dfp');if(!box)return;box.textContent='';
+  DFP.forEach((o,i)=>{const code=avCode(o),b=document.createElement('button');b.type='button';b.className='dfo'+(S.av===code&&!S.pic?' on':'');b.setAttribute('aria-label','Default picture '+(i+1));b.innerHTML=avSvg(o);
+    b.onclick=()=>{AVS={...o};S.av=code;S.pic='';saveProfile();avBuild()};box.append(b)})}
+avBuild();dfBuild();
+$('avt').onclick=()=>{const o=!$('avw').classList.contains('open');$('avw').classList.toggle('open',o);$('avt').setAttribute('aria-expanded',o)};
+/* header title: back / home button on every inner page (uses each page's own Back so live-class leave prompts still appear) */
+function goBack(){const vis=id=>{const e=$(id);return e&&!e.classList.contains('hide')};
+  for(const [v,b] of [['stuView','bkS'],['tchView','bkT'],['inv','ib'],['hostp','hpb'],['join','jb'],['lobby','lback'],['gate','gno'],['wait','bkW'],['auth','aback'],['home','hb']]){
+    if(vis(v)){const bt=$(b);if(bt&&!bt.classList.contains('hide')){bt.click();return}}}}
+$('homeBtn').onclick=goBack;$('homeBtn').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goBack()}};
 const menu=o=>{$('menu').classList.toggle('hide',!o);$('menuB').classList.toggle('hide',!o)};
 $('mnu').onclick=()=>menu(true);$('me').onclick=()=>menu(true);$('mx').onclick=()=>menu(false);$('menuB').onclick=()=>menu(false);
 $('upl').onclick=()=>$('fil').click();$('rmv').onclick=()=>{S.pic='';S.av='';saveProfile()};
