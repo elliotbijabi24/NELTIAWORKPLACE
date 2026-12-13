@@ -9,6 +9,8 @@ let store={users:{},rooms:{}};
 try{store=Object.assign(store,JSON.parse(fs.readFileSync(F,'utf8')))}catch(e){}
 for(const u of Object.values(store.users))u.role='b'; /* every account is Host and Attendant */
 const mem={students:{},sig:{},chat:{}},COLS={rooms:store.rooms,...mem},ADM={},conns=new Set();
+/* ACT: the one meeting an account is in right now. uid -> {code, role:'t' host | 's' attendant, c: connection, pid: browser page id} */
+const ACT={};
 let dirty=false;const save=()=>{dirty=true};
 const flushDisk=()=>{if(!dirty)return;dirty=false;try{fs.writeFileSync(F+'.tmp',JSON.stringify(store));fs.renameSync(F+'.tmp',F)}catch(e){console.error('save failed',e.message)}};
 setInterval(flushDisk,2000);
@@ -38,6 +40,12 @@ setInterval(()=>{const n=Date.now();for(const[k,a]of hits)if(!a.some(t=>n-t<36e5
 const app=express();app.set('trust proxy',1);app.use(express.json({limit:'10kb'}));
 app.use((q,s,n)=>{s.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Permissions-Policy':'camera=(self), microphone=(self), display-capture=(self)'});n()});
 app.get('/healthz',(q,s)=>s.send('ok'));
+/* WebRTC servers. STUN is built in; set TURN_URL (+ TURN_USER, TURN_PASS) so voice and screen also work across strict networks. */
+app.get('/api/ice',(q,s)=>{
+  const l=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
+  if(process.env.TURN_URL)l.push({urls:process.env.TURN_URL.split(',').map(x=>x.trim()).filter(Boolean),username:process.env.TURN_USER||'',credential:process.env.TURN_PASS||''});
+  s.set('Cache-Control','no-store').json({iceServers:l});
+});
 app.get('/api/me',(q,s)=>{const w=session(q,s);s.set('Cache-Control','no-store').json({uid:w.uid,account:pub(w.user)})});
 app.post('/api/signup',async(q,s)=>{
   if(limited('su'+q.ip,10,36e5))return s.status(429).json({error:'Too many attempts. Try again later.'});
@@ -95,6 +103,7 @@ function okQ(c,m){
 }
 function dropRoom(code){
   delete store.rooms[code];delete ADM[code];
+  for(const u in ACT)if(ACT[u].code===code)delete ACT[u];
   for(const k in mem)for(const id in mem[k])if(mem[k][id].room===code)delete mem[k][id];
   save();notify(...ALL);
 }
@@ -108,11 +117,30 @@ function pickRoom(d){
 function join(c,m){
   const code=str(m.code,8).toUpperCase(),r=store.rooms[code];
   if(!r)return{error:'nf'};
-  const ok=hostOf(c,code)||!r.ph||(m.lk&&r.lk&&m.lk===r.lk)||(m.ph&&m.ph===r.ph);
+  if(hostOf(c,code))return{error:'host'}; /* hybrid accounts can't be host and attendant of the same class */
+  const ok=!r.ph||(m.lk&&r.lk&&m.lk===r.lk)||(m.ph&&m.ph===r.ph);
   if(!ok)return limited('jf'+c.ip+code,10,6e5)?{error:'rate'}:{error:'pw'};
-  c.joined.add(code);if(!r.wr||hostOf(c,code))admit(code,c.uid);
+  c.joined.add(code);if(!r.wr)admit(code,c.uid);
   notify(...ALL);
   const{ph,lk,host,...p}=r;return{room:p};
+}
+/* One meeting at a time: claim it when entering, release it when leaving or when the connection drops. */
+function release(c){const a=ACT[c.uid];if(a&&a.c===c)delete ACT[c.uid]}
+function meetOp(c,m){
+  const pid=str(m.pid,40),a=ACT[c.uid];
+  if(m.action==='leave'){if(a&&(a.c===c||(pid&&a.pid===pid)))delete ACT[c.uid];return{ok:true}}
+  if(m.action!=='claim')return{error:'bad'};
+  const code=str(m.code,8).toUpperCase(),role=m.role==='t'?'t':'s';
+  if(!store.rooms[code])return{error:'nf'};
+  if(role==='t'&&!hostOf(c,code))return{error:'denied'};
+  if(role==='s'&&hostOf(c,code))return{error:'host'};
+  if(role==='s'&&!c.joined.has(code))return{error:'denied'};
+  if(a){
+    const same=a.code===code&&a.role===role;
+    if(a.c===c){if(!same)return{error:'busy',code:a.code,role:a.role}}
+    else if(!(same&&pid&&a.pid===pid)&&conns.has(a.c)&&a.c.ws.readyState===1)return{error:'busy',code:a.code,role:a.role};
+  }
+  ACT[c.uid]={code,role,c,pid};return{ok:true};
 }
 function read(c,m){
   if(!COLS[m.col])throw'bad';
@@ -126,7 +154,7 @@ function read(c,m){
 }
 function write(c,m){
   const{op,col,doc:id}=m,C=COLS[col];
-  if(!C||!['set','update','delete'].includes(op)||typeof id!=='string'||!/^[\w.:-]{1,80}$/.test(id))throw'bad';
+  if(!C||!['set','update','delete'].includes(op)||typeof id!=='string'||!/^[\w.:~-]{1,80}$/.test(id))throw'bad';
   const d=m.data&&typeof m.data==='object'&&!Array.isArray(m.data)?m.data:{},prev=C[id];
   if(col==='rooms'){
     if(!/^[A-Z0-9]{4,8}$/.test(id))throw'bad';
@@ -136,6 +164,7 @@ function write(c,m){
       if(op!=='set'||!c.user||c.user.role==='s')throw'denied';
       if(Object.values(store.rooms).filter(r=>r.host===c.uid).length>=50)throw'limit';
     }
+    if(d.live===true){const a=ACT[c.uid];if(!a||a.role!=='t'||a.code!==id)throw'busy'}
     C[id]={...(op==='update'&&prev?prev:{}),...pickRoom(d),host:c.uid};
     if(op==='update'&&!prev)throw'nf';
     save();return;
@@ -159,12 +188,18 @@ function write(c,m){
     if(op==='delete'){if(prev&&!c.joined.has(prev.room))throw'denied';delete C[id];return}
     if(op!=='set')throw'denied';
     const room=str(d.room,8).toUpperCase();
-    if(!c.joined.has(room)||(prev&&prev.room!==room))throw'denied';
+    if(!c.joined.has(room)||hostOf(c,room))throw'denied';
+    const act=ACT[c.uid];if(!act||act.role!=='s'||act.code!==room)throw'busy';
+    /* Keep each class's record of this person: moving to another class files the old row away instead of overwriting it. */
+    let cur=prev;
+    if(cur&&cur.room!==room){C[id+'~'+cur.room]=cur;delete C[id];cur=undefined}
+    const ak=id+'~'+room;
+    if(!cur&&C[ak]){cur=C[ak];delete C[ak]}
     const o={name:str(d.name,30),room,pic:/^data:image\/jpeg;base64,[\w+\/=]{0,30000}$/.test(d.pic||'')?d.pic:'',av:str(d.av,8),sid:str(d.sid,20),mic:!!d.mic,
       status:STAT.includes(d.status)?d.status:'idle',breaks:num(d.breaks,0,3),hand:!!d.hand,pool:num(d.pool,0,900),ok:num(d.ok,0,1e4),miss:num(d.miss,0,1e4),
       detected:!!d.detected,absentAt:num(d.absentAt,0,9e15),ts:num(d.ts,0,9e15)||Date.now()};
     if(!isAdm(c,room))o.status='waiting';
-    for(const k of['admit','deny','excuse','lower'])if(prev&&k in prev)o[k]=prev[k];
+    for(const k of['admit','deny','excuse','lower'])if(cur&&k in cur)o[k]=cur[k];
     C[id]=o;return;
   }
   if(col==='sig'){
@@ -197,7 +232,7 @@ wss.on('connection',(ws,req)=>{
   const w=who(req.headers.cookie);if(!w)return ws.close(4401,'no session');
   const c={ws,uid:w.uid,user:w.user,joined:new Set(),subs:new Map(),n:0,ip:String(req.headers['x-forwarded-for']||req.socket.remoteAddress).split(',')[0].trim()};
   conns.add(c);ws.alive=true;ws.on('pong',()=>{ws.alive=true});
-  ws.on('close',()=>conns.delete(c));ws.on('error',()=>{});
+  ws.on('close',()=>{conns.delete(c);release(c)});ws.on('error',()=>{});
   ws.on('message',raw=>{
     if(++c.n>300)return ws.close(1008,'rate');
     let m;try{m=JSON.parse(String(raw))}catch(e){return}
@@ -210,6 +245,7 @@ wss.on('connection',(ws,req)=>{
         const s={id:m.id,col:m.col,doc:m.doc,f:m.f,v:m.v,last:''};c.subs.set(m.id,s);pushSub(c,s,true);return;
       }
       if(m.op==='join')return reply({result:join(c,m)});
+      if(m.op==='meet')return reply({result:meetOp(c,m)});
       if(m.op==='get'||m.op==='query')return reply({result:read(c,m)});
       write(c,m);reply({result:true});notify(m.col);
     }catch(e){if(typeof e!=='string')console.error(e);reply({error:typeof e==='string'?e:'error'})}

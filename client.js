@@ -2,12 +2,14 @@
 (()=>{
   const meP=fetch('/api/me',{credentials:'same-origin'}).then(r=>r.json()).catch(()=>({uid:'g_offline',account:null}));
   meP.then(m=>{window.__me=m.account});
-  let ws,ready,seq=0;const pend=new Map(),subs=new Map(),joins=new Map();
+  let ws,ready,seq=0,meet=null;const pid=Math.random().toString(36).slice(2)+Date.now().toString(36);const pend=new Map(),subs=new Map(),joins=new Map();
   const raw=o=>{try{ws.send(JSON.stringify(o))}catch(e){}};
   function open(){
     ready=meP.then(()=>new Promise(res=>{
       ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
-      ws.onopen=()=>{joins.forEach((j,code)=>raw({op:'join',code,ph:j.ph,lk:j.lk}));subs.forEach(s=>raw(s.req));res()};
+      ws.onopen=()=>{joins.forEach((j,code)=>raw({op:'join',code,ph:j.ph,lk:j.lk}));
+        if(meet)raw({op:'meet',action:'claim',code:meet.code,role:meet.role,pid,id:++seq}),pend.set(seq,{res:r=>{if(r&&r.error)window.dispatchEvent(new CustomEvent('meet-lost',{detail:r}))},rej:()=>{}});
+        subs.forEach(s=>raw(s.req));res()};
       ws.onmessage=e=>{
         let m;try{m=JSON.parse(e.data)}catch(x){return}
         if(m.sub){const s=subs.get(m.sub);if(s){if(m.error)s.err&&s.err(new Error(m.error));else s.cb(m.snap)}return}
@@ -43,7 +45,10 @@
         onSnapshot:(cb,err)=>sub({col,f,v},s=>cb(wq(s)),err)
       })
     }),
-    join:async(code,ph,lk)=>{const r=await call({op:'join',code,ph,lk});if(r&&r.room)joins.set(code,{ph,lk});return r}
+    join:async(code,ph,lk)=>{const r=await call({op:'join',code,ph,lk});if(r&&r.room)joins.set(code,{ph,lk});return r},
+    /* One meeting at a time: claim before entering as host ('t') or attendant ('s'), release when leaving. */
+    meet:async(code,role)=>{const r=await call({op:'meet',action:'claim',code,role,pid});if(r&&!r.error)meet={code,role};return r},
+    unmeet:()=>{meet=null;return call({op:'meet',action:'leave',pid}).catch(()=>{})}
   };
   window.claude={use:async n=>{
     const me=await meP;window.__me=me.account;

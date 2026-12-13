@@ -90,7 +90,7 @@ body.scbig{overflow:hidden}
   <h2 style="margin-top:20px">Session</h2>
   <button id="ex" class="g" style="width:100%;border-color:var(--ab);color:var(--ab)">🚪 Exit</button>
 </aside>
-<div id="welc">
+<div id="welc" class="hide">
   <div class="brand"><div class="logo"><svg viewBox="0 0 64 16" width="44" height="11" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><circle cx="40" cy="8" r="6"/><circle cx="56" cy="8" r="6"/></svg></div><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div>
   <div class="card"><h2>Have a class code?</h2><input type="text" id="wcode" placeholder="Enter class code" maxlength="8" style="text-transform:uppercase"><input type="text" id="wpw" placeholder="Class password" maxlength="20" autocomplete="off"><div class="row"><button id="wjoin" style="width:100%">Go to class</button></div></div>
   <div class="mu" style="text-align:center;margin:14px 0 8px">or</div>
@@ -107,9 +107,10 @@ body.scbig{overflow:hidden}
   <div class="mu" style="margin-top:10px">Your account is saved on the server and your password is stored hashed, never in plain text.</div></div>
 <div id="home" class="hide">
   <div class="brand"><div class="logo"><svg viewBox="0 0 64 16" width="44" height="11" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><circle cx="40" cy="8" r="6"/><circle cx="56" cy="8" r="6"/></svg></div><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div>
-  <h2 class="q">Are you a…</h2>
+  <h2 class="q" id="hq">Are you a…</h2>
   <button class="role" id="rHost"><span class="ri">🎓</span><span class="tx"><b>Host</b><small>Teacher</small><em>Start a class, share your screen and see who is present.</em></span></button>
   <button class="role" id="rAtt"><span class="ri">🙋</span><span class="tx"><b>Attendant</b><small>Student</small><em>Join with your class code and take part.</em></span></button>
+  <div class="mu hide" id="hnote" style="text-align:center;margin-top:6px">You can only be in one meeting at a time. Use Host for one meeting and Attendant for a different one, never both in the same meeting. To sign out, open ☰ Settings.</div>
   <div class="row" style="justify-content:center;margin-top:6px"><button class="g" id="hb">← Back</button></div>
 </div>
 
@@ -163,7 +164,7 @@ body.scbig{overflow:hidden}
   <div class="card">
     <div class="st"><div class="dot" id="dot"></div><div><div class="big" id="status">Not started</div><div class="mu" id="detail">Press Start class to begin tracking.</div></div></div>
     <div class="bar"><i id="prog"></i></div>
-    <div class="row"><button id="start">Start class</button><button id="brk" class="g" disabled>Take a break</button><button id="end" class="g" disabled>End class</button></div>
+    <div class="row"><button id="start">Start class</button><button id="brk" class="g" disabled>Take a break</button><button id="ebrk" class="g hide">End break</button><button id="end" class="g" disabled>End class</button></div>
   </div>
   <div class="card">
     <h2>Break time (15 min total, up to 3 breaks)</h2><div class="pips" id="pips"></div>
@@ -188,7 +189,7 @@ body.scbig{overflow:hidden}
     <div class="sum" id="sum"></div>
     <label class="sw"><span>🚪 Require approval (waiting room)</span><input type="checkbox" id="wr"><i></i></label>
   <div class="mic-set"><div class="ms-h"><span class="ms-i">🎙</span><div><b>Student / Attendant microphones</b><small>Choose how student / attendant mics work in this class</small></div></div><select id="mm" class="hide"><option value="off">off</option><option value="opt" selected>opt</option><option value="req">req</option></select><div class="seg" data-for="mm"><button type="button" data-v="off"><span>🔇</span><b>Off</b><small>Locked</small></button><button type="button" data-v="opt" class="on"><span>🎚️</span><b>Optional</b><small>Off until unmuted</small></button><button type="button" data-v="req"><span>🎤</span><b>Required</b><small>Must stay on</small></button></div><div class="mu seg-note"></div></div><div id="wl"></div><div id="list"><div class="mu">Waiting for students / attendants to join…</div></div>
-    <div class="row"><button class="g" id="tInv">🔗 Class link</button><button class="g" id="tRos">📋 Roster</button><button class="g" id="tMic">🎤 Mic off</button><button id="tShare">🖥 Share screen</button><button class="g" id="tChat">💬 Chat</button><button id="dl">Download attendance (CSV)</button><button class="g" id="reset">Clear class list</button></div><div class="mu" id="dlnote" style="margin-top:8px"></div>
+    <div class="row"><button class="g" id="tInv">🔗 Class link</button><button class="g" id="tRos">📋 Roster</button><button class="g" id="tMic">🎤 Mic off</button><button id="tShare">🖥 Share screen</button><button class="g" id="tChat">💬 Chat</button><button id="dl">Download attendance (CSV)</button><button class="g" id="reset">Clear class list</button></div><div id="hmw" class="hide" style="margin-top:8px"><div class="mu">Your mic level. If this bar never moves, your browser is using the wrong microphone.</div><div class="bar"><i id="hmeter"></i></div></div><div class="mu" id="dlnote" style="margin-top:8px"></div>
   </div>
 </div>
 </main>
@@ -210,10 +211,10 @@ body.scbig{overflow:hidden}
 <p style="margin:6px 0"><b>2.</b> Allow your front camera. It only checks that you are there. Video is never shown, saved or sent.</p>
 <p style="margin:6px 0"><b>3.</b> Tracking starts by itself. Stay in view of the camera.</p>
 <p style="margin:6px 0"><b>4.</b> If the camera can’t see you for 5 seconds, a warning appears and your 15 minutes of break time starts counting down.</p>
-<p style="margin:6px 0"><b>5.</b> Tap Break for up to 3 breaks that share those 15 minutes. Detection pauses during a break.</p>
+<p style="margin:6px 0"><b>5.</b> Tap Take a break for up to 3 breaks that share those 15 minutes. Detection pauses during a break. Tap End break when you are back; the time you did not use stays in your 15 minutes.</p>
 <p style="margin:6px 0"><b>6.</b> When “Are you there?” pops up, tap I’m here within 1 minute.</p>
 <p style="margin:6px 0"><b>7.</b> Tap ✋ to raise your hand and 💬 to chat. Tap Leave when you are done.</p></div>
-<div class="card"><h2>🔄 Hybrid accounts</h2><div class="mu">Choose Both when you sign up. Each time you open the app you can pick Host for one class and Attendant for another.</div></div>
+<div class="card"><h2>🔄 Hybrid accounts</h2><div class="mu">Choose Both when you sign up. After you log in, your home screen asks whether you want to host a meeting or join one as an attendant. You can pick Host for one meeting and Attendant for a different one, but you can only be in one meeting at a time, and you can never be the host and an attendant of the same meeting. To sign out, open ☰ Settings and tap Sign out.</div></div>
 <button id="gx" style="width:100%">Got it</button></div></div>
 <div id="ck" class="hide" style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.25)"><div style="font-weight:700;margin-bottom:4px">🍪 Cookies &amp; storage</div><div class="mu">We use cookies and local storage on this device to remember your theme, profile picture and sign-in. Nothing from your camera is stored.</div><div class="row"><button id="cka">Accept</button><button class="g" id="ckd">Decline</button></div></div>
 <div id="rosP" class="hide" style="position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))"><div style="max-width:640px;margin:0 auto">
@@ -224,7 +225,7 @@ body.scbig{overflow:hidden}
 </div></div>
 <div id="cr">© Copyrights reserved by Elliot Bijabi</div>
 <div id="toast" style="position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ac);color:var(--onac);padding:8px 14px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60;text-align:center"></div>
-<video id="vid" playsinline muted></video><canvas id="cv" width="80" height="60"></canvas>
+<audio id="hAud" autoplay playsinline></audio><video id="vid" playsinline muted></video><canvas id="cv" width="80" height="60"></canvas>
 
 <script src="/client.js"></script>
 <script>
@@ -250,6 +251,15 @@ async function initDb(){
     applyHash(true);
   }catch(e){$('dbnote').textContent='Live sharing is unavailable here.'}
 }
+const MEETBUSY='You are already in a meeting. Leave it first. You can only be in one meeting at a time.';
+function meetMsg(r){
+  if(r&&r.error==='busy')return 'You are already in a meeting ('+r.code+(r.role==='t'?', as the host':', as an attendant')+'). Leave it first. You can only be in one meeting at a time.';
+  if(r&&r.error==='host')return 'You are the host of this class, so you can’t join it as an attendant too.';
+  if(r&&r.error==='nf')return 'That class was not found.';
+  return 'Could not enter the meeting. Try again.';
+}
+function leaveMeet(){if(!S.meeting)return;S.meeting=false;if(S.db&&S.db.unmeet)S.db.unmeet()}
+window.addEventListener('meet-lost',()=>{if(S.meeting){toast('This account joined another meeting, so you were removed from this one.');S.meeting=false;back()}});
 function sync(force){
   if(!S.db||!S.name)return;
   const now=Date.now(),key=S.status+S.breaks+S.seen;
@@ -328,6 +338,11 @@ function takeBreak(){
   S.left=Math.floor(S.pool/S.breaks);S.breaks--;S.seen=0;S.prev=null;S.chk=0;$('chk').classList.add('hide');
   setStatus('break','Break started: '+fmt(S.left)+' ('+S.breaks+' breaks left). Sensor off.');
 }
+function endBreak(){
+  if(!['break','returning'].includes(S.status))return;
+  S.seen=0;S.prev=null;S.left=0;
+  setStatus('present','Break ended. '+fmt(S.pool)+' of break time left.');
+}
 function watchSelf(){
   if(!S.db||S.sub)return;S.sub=true;
   S.db.collection('students').doc(S.uid).onSnapshot(s=>{
@@ -342,7 +357,7 @@ function end(){
   S.on=false;S.chk=0;$('chk').classList.add('hide');if(S.stream)S.stream.getTracks().forEach(t=>t.stop());
   const fin=S.status==='absent'?'ABSENT':'PRESENT';log('Class ended. Final: '+fin);
   if(S.status!=='absent')S.status='left';sync(true);
-  $('start').disabled=false;$('brk').disabled=true;$('end').disabled=true;
+  $('start').disabled=false;$('brk').disabled=true;$('end').disabled=true;$('ebrk').classList.add('hide');$('brk').classList.remove('hide');$('bBrk').innerHTML='<span>☕</span>Break';$('bBrk').disabled=true;
   $('status').textContent='Class ended';$('detail').textContent='Final attendance: '+fin;$('warn').style.display='none';document.title='PresenceClass';
 }
 function tick(){
@@ -386,17 +401,22 @@ function render(){
   $('prog').style.width=((1-S.pool/900)*100)+'%';
   $('pips').innerHTML=[0,1,2].map(i=>'<div class="pip'+(i<S.breaks?'':' u')+'"></div>').join('');
   $('brkinfo').textContent=S.breaks+' of 3 breaks left · next break is '+(S.breaks?fmt(Math.floor(S.pool/S.breaks)):'0:00')+' · total break time left '+fmt(S.pool)+'.';
-  $('brk').disabled=!(S.on&&S.breaks>0&&(s==='present'||s==='warning'));$('bBrk').disabled=$('brk').disabled;
+  const ob=(s==='break'||s==='returning');
+  $('brk').disabled=!(S.on&&S.breaks>0&&(s==='present'||s==='warning'));
+  $('brk').classList.toggle('hide',ob);$('ebrk').classList.toggle('hide',!ob);$('ebrk').disabled=!S.on;
+  if($('bBrk').dataset.m!==(ob?'e':'b')){$('bBrk').dataset.m=ob?'e':'b';$('bBrk').innerHTML=ob?'<span>▶️</span>End break':'<span>☕</span>Break'}
+  $('bBrk').disabled=ob?!S.on:$('brk').disabled;
 }
-const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]},PEERS={};
+let ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};const PEERS={};
+fetch('/api/ice').then(r=>r.json()).then(j=>{if(j&&Array.isArray(j.iceServers)&&j.iceServers.length)ICE={iceServers:j.iceServers}}).catch(()=>{});
 const waitIce=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const f=()=>{if(pc.iceGatheringState==='complete'){pc.removeEventListener('icegatheringstatechange',f);r()}};pc.addEventListener('icegatheringstatechange',f);setTimeout(r,4000)});
 function outTracks(){const t=[];if(S.ss)S.ss.getTracks().forEach(x=>t.push(x));if(S.mic)S.mic.getTracks().forEach(x=>t.push(x));return t}
 function flag(){if(S.db&&S.room&&S.role==='t')S.db.collection('rooms').doc(S.room).update({sharing:outTracks().length>0}).catch(()=>{})}
-async function offerTo(uid){
+async function offerTo(uid,tries){
   const old=PEERS[uid];if(old){try{old.pc.close()}catch(e){}}
   const oa=document.getElementById('au-'+uid);if(oa)oa.remove();
   const pc=new RTCPeerConnection(ICE),oid=Math.random().toString(36).slice(2);
-  PEERS[uid]={pc,oid,done:false,t:Date.now()};
+  PEERS[uid]={pc,oid,done:false,t:Date.now(),tries:tries||0};
   const out=new MediaStream(outTracks());out.getTracks().forEach(t=>pc.addTrack(t,out));
   pc.addTransceiver('audio',{direction:'recvonly'});
   pc.ontrack=e=>{if(e.track.kind!=='audio')return;let a=document.getElementById('au-'+uid);if(!a){a=document.createElement('audio');a.id='au-'+uid;a.autoplay=true;document.body.append(a)}a.srcObject=new MediaStream([e.track]);a.play().catch(()=>{})};
@@ -405,9 +425,11 @@ async function offerTo(uid){
 }
 function syncPeers(rows){
   if(!S.db||S.role!=='t'||!S.room)return;
-  rows.forEach(r=>{if(Date.now()-r.ts>45000)return;const p=PEERS[r.id];
-    if(!p||(['failed','closed','disconnected'].includes(p.pc.connectionState)&&Date.now()-p.t>8000))offerTo(r.id)});
+  rows.forEach(r=>{if(String(r.id).includes('~')||Date.now()-r.ts>45000)return;const p=PEERS[r.id],age=p?Date.now()-p.t:0;
+    /* offer again when there is no line yet, the line broke, or the attendant never answered (a lost answer meant silence) */
+    if(!p||(['failed','closed','disconnected'].includes(p.pc.connectionState)&&age>8000)||(['new','connecting'].includes(p.pc.connectionState)&&age>15000&&(p.tries||0)<5))offerTo(r.id,p?(p.tries||0)+1:0)});
 }
+setInterval(()=>{if(S.role==='t'&&S.room&&S.rows)syncPeers(S.rows)},5000);
 function rebuild(){Object.values(PEERS).forEach(p=>{try{p.pc.close()}catch(e){}});for(const k in PEERS)delete PEERS[k];flag();syncPeers(S.rows||[])}
 async function shareScreen(){
   if(S.ss){stopShare();return}
@@ -418,15 +440,22 @@ async function shareScreen(){
   $('tShare').textContent='⏹ Stop sharing';rebuild();toast('Sharing your screen with the class.');
 }
 function stopShare(){if(S.ss){S.ss.getTracks().forEach(t=>t.stop());S.ss=null}$('tShare').textContent='🖥 Share screen';if(S.role==='t')rebuild()}
+function meterOff(){clearInterval(S.mti);if(S.mctx){try{S.mctx.close()}catch(e){}S.mctx=null}$('hmw').classList.add('hide');$('hmeter').style.width='0'}
+function meterOn(){
+  meterOff();
+  try{const AC=window.AudioContext||window.webkitAudioContext,ctx=S.mctx=new AC(),an=ctx.createAnalyser();an.fftSize=256;ctx.createMediaStreamSource(S.mic).connect(an);
+    const buf=new Uint8Array(an.frequencyBinCount);$('hmw').classList.remove('hide');
+    S.mti=setInterval(()=>{an.getByteTimeDomainData(buf);let m=0;for(const x of buf)m=Math.max(m,Math.abs(x-128));$('hmeter').style.width=Math.min(100,m/64*100)+'%'},100)}catch(e){}
+}
 async function hostMic(){
-  if(S.mic){S.mic.getTracks().forEach(t=>t.stop());S.mic=null;$('tMic').textContent='🎤 Mic off';rebuild();return}
+  if(S.mic){S.mic.getTracks().forEach(t=>t.stop());S.mic=null;meterOff();$('tMic').textContent='🎤 Mic off';rebuild();return}
   if(!S.db){toast('Sharing needs live sharing turned on.');return}
   try{S.mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){toast('Microphone blocked. Allow it in your browser settings.');return}
-  $('tMic').textContent='🎙 Mic on';rebuild();
+  $('tMic').textContent='🎙 Mic on';meterOn();rebuild();
 }
 function stopAll(){
   if(S.ss){S.ss.getTracks().forEach(t=>t.stop());S.ss=null}
-  if(S.mic){S.mic.getTracks().forEach(t=>t.stop());S.mic=null}
+  if(S.mic){S.mic.getTracks().forEach(t=>t.stop());S.mic=null}meterOff();
   if(S.mst){S.mst.getTracks().forEach(t=>t.stop());S.mst=null}S.mt=null;S.micOn=false;$('bMic').classList.add('off');
   Object.values(PEERS).forEach(p=>{try{p.pc.close()}catch(e){}});for(const k in PEERS)delete PEERS[k];
   document.querySelectorAll('audio[id^="au-"]').forEach(a=>a.remove());
@@ -440,15 +469,28 @@ function watchSig(){
       if(p&&x.answer&&x.oid===p.oid&&!p.done){p.done=true;p.pc.setRemoteDescription({type:'answer',sdp:x.answer}).catch(()=>{})}})
   },()=>{});
 }
-function showMedia(st){const v=st.getVideoTracks().length>0;$('enl').classList.toggle('hide',!v);if(!v)scBig(false);$('scr').style.display=v?'block':'none';$('scl').textContent=v?'🖥 Teacher’s screen':'🎙 Teacher is speaking'}
+function showMedia(){const v=!!(S.rv&&S.rv.getVideoTracks().length>0);$('enl').classList.toggle('hide',!v);if(!v)scBig(false);$('scr').style.display=v?'block':'none';$('scl').textContent=v?'🖥 Teacher’s screen':'🎙 Teacher is speaking'}
 function scSync(){$('scSt').textContent=$('status').textContent+(S.hand?' · ✋':'');$('scDot').style.background=$('dot').style.background||'var(--mu)'}
 function scBig(on){const c=$('scrC');c.classList.toggle('big',!!on);document.body.classList.toggle('scbig',!!on);$('enl').textContent=on?'⤡ Shrink':'⛶ Enlarge';if(on)scSync()}
 setInterval(()=>{if($('scrC').classList.contains('big'))scSync()},400);
-function tryPlay(){const v=$('scr');v.muted=false;v.play().then(()=>{$('unm').textContent='🔇 Mute'}).catch(()=>{v.muted=true;v.play().catch(()=>{});$('unm').textContent='🔊 Tap to hear'})}
+/* The host's voice plays through its own audio element (not the hidden video), so it can't be paused or blocked as a muted, invisible video. */
+function tryPlay(){
+  const a=$('hAud'),v=$('scr');v.muted=true;v.play().catch(()=>{});
+  if(S.hmute){a.muted=true;$('unm').textContent='🔊 Unmute';return}
+  a.muted=false;
+  a.play().then(()=>{S.needTap=false;$('unm').textContent='🔇 Mute'}).catch(()=>{if(!S.needTap)toast('Tap “Tap to hear” to turn on the host’s sound.');S.needTap=true;$('unm').textContent='🔊 Tap to hear'});
+}
+document.addEventListener('pointerdown',()=>{if(S.needTap&&!S.hmute&&$('hAud').srcObject)tryPlay()},true);
 async function answerOffer(d){
   S.lo=d.oid;if(S.spc){try{S.spc.close()}catch(e){}}
   const pc=S.spc=new RTCPeerConnection(ICE);S.mtx=null;$('scs').textContent='Connecting…';
-  pc.ontrack=e=>{const st=e.streams[0]||new MediaStream([e.track]);$('scr').srcObject=st;$('scrC').classList.remove('hide');showMedia(st);tryPlay()};
+  const rv=new MediaStream(),ra=new MediaStream();S.rv=rv;S.ra=ra;
+  pc.ontrack=e=>{
+    if(S.spc!==pc)return;
+    const t=e.track,tgt=t.kind==='video'?rv:ra;if(!tgt.getTracks().includes(t))tgt.addTrack(t);
+    if($('scr').srcObject!==rv)$('scr').srcObject=rv;if($('hAud').srcObject!==ra)$('hAud').srcObject=ra;
+    $('scrC').classList.remove('hide');showMedia();tryPlay();
+  };
   pc.onconnectionstatechange=()=>{const s=pc.connectionState;$('scs').textContent=s==='connected'?'Connected':s==='failed'?'Could not connect to the host’s screen or voice. Try Wi-Fi, or tell the host.':'Connecting…'};
   try{
     await pc.setRemoteDescription({type:'offer',sdp:d.offer});
@@ -480,7 +522,7 @@ function watchScreen(){
   if(!S.db)return;
   S.u4=S.db.collection('sig').doc(S.room+'_'+S.uid).onSnapshot(s=>{const d=s.exists?s.data():null;if(d&&d.offer&&!d.answer&&d.oid!==S.lo)answerOffer(d)},()=>{});
   S.u5=S.db.collection('rooms').doc(S.room).onSnapshot(s=>{const d=s.exists?s.data():null;if(!d)return;
-    if(!d.sharing){scBig(false);$('scrC').classList.add('hide');$('scr').srcObject=null}
+    if(!d.sharing){scBig(false);$('scrC').classList.add('hide');$('scr').srcObject=null;$('hAud').srcObject=null}
     if(d.live===false&&S.role==='s'&&!S.endedShown){S.endedShown=true;toast('The host ended the class.');setTimeout(()=>{if(S.role==='s')back()},1800)}
     S.mm=d.micmode||'opt';$('bMic').classList.toggle('lock',S.mm==='off');
     if(S.mm==='off'&&S.micOn)setMic();
@@ -513,12 +555,13 @@ function back(){
   if(S.status==='waiting'&&S.db)S.db.collection('students').doc(S.uid).delete().catch(()=>{});
   if(S.on)end();
   if(S.u1){S.u1();S.u1=null}if(S.u2){S.u2();S.u2=null}
-  stopAll();['u3','u4','u5','u6'].forEach(k=>{if(S[k]){S[k]();S[k]=null}});if(S.spc){S.spc.close();S.spc=null}scBig(false);$('scrC').classList.add('hide');S.lo='';S.endedShown=false;
+  stopAll();['u3','u4','u5','u6'].forEach(k=>{if(S[k]){S[k]();S[k]=null}});if(S.spc){S.spc.close();S.spc=null}scBig(false);$('scrC').classList.add('hide');$('scr').srcObject=null;$('hAud').srcObject=null;S.hmute=false;S.needTap=false;S.lo='';S.endedShown=false;
   S.hand=false;$('bHand').classList.remove('on');
   if(S.stream){S.stream.getTracks().forEach(t=>t.stop());S.stream=null}$('gate').classList.add('hide');
   ['chatP','stuView','tchView','wait','hostp','inv','lobby','rosP'].forEach(i=>$(i).classList.add('hide'));
   $('join').classList.add('hide');$('home').classList.remove('hide');document.body.classList.add('hm');$('dbnote').textContent='';$('wr').checked=false;
   S.room='';S.role='';S.cs=0;S.cn='';S.status='idle';
+  leaveMeet();
 }
 function watchChat(){
   if(!S.db)return;
@@ -538,6 +581,7 @@ function sendChat(){
   S.db.collection('chat').doc('m'+Date.now()+Math.random().toString(36).slice(2,6)).set({room:S.room,uid:S.uid,name:S.name,t:S.role==='t',text:t,ts:Date.now()}).catch(()=>{});
 }
 async function enter(role){
+  if(S.meeting){toast(MEETBUSY);return}
   S.role=role;S.wr=false;const note=$('dbnote');S.sid=$('sid').value.trim();LS.set('pc-sid',S.sid);
   if(role==='s'&&!$('name').value.trim()){$('name').focus();return}
   if(role==='t'){
@@ -550,6 +594,7 @@ async function enter(role){
       const pw=$('pw').value.trim();
       try{const j=await S.db.join(S.room,pw?await hpw(S.room,pw):'',S.lkey?await hpw('L'+S.room,S.lkey):'');
         if(j.error==='nf'){note.textContent='That class code was not found.';return}
+        if(j.error==='host'){note.textContent=meetMsg(j);return}
         if(j.error==='rate'){note.textContent='Too many wrong tries. Wait a few minutes.';return}
         if(j.error==='pw'){$('pw').classList.remove('hide');if(!pw)$('pw').focus();note.textContent=!pw?(S.lkey?'This link is no longer valid. Enter the class password.':'Enter the class password.'):'Wrong password for this class code.';return}
         const d=j.room;
@@ -558,8 +603,9 @@ async function enter(role){
         if(S.reqPic&&!S.pic&&!S.av){note.textContent='This class needs a profile picture or avatar. Open the ☰ menu to add one.';return}}catch(e){note.textContent='Could not check the code.';return}
     }
   }
-  if(role==='s'&&!(S.stream&&S.stream.active)&&!(await camGate()))return;
-  if(role==='s'&&S.db&&!S.live&&!(await lobbyWait()))return;
+  if(role==='s'&&S.db){const mr=await S.db.meet(S.room,'s').catch(()=>({error:'x'}));if(mr&&mr.error){note.textContent=meetMsg(mr);return}S.meeting=true}
+  if(role==='s'&&!(S.stream&&S.stream.active)&&!(await camGate())){leaveMeet();return}
+  if(role==='s'&&S.db&&!S.live&&!(await lobbyWait())){leaveMeet();return}
   enter0(role);if(role==='t'&&!S.name)S.name='Teacher';paintMe();
   if(role==='s'&&S.db&&S.wr){S.admitted=false;S.status='waiting';$('stuView').classList.add('hide');$('wait').classList.remove('hide');watchSelf();sync(true)}
   else if(role==='s'&&S.db){watchSelf();sync(true)}
@@ -584,9 +630,11 @@ $('dl').onclick=async()=>{
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(S.tt);S.tt=setTimeout(()=>t.style.opacity=0,2500)};
 $('bMic').onclick=stuMic;
 $('enl').onclick=()=>scBig(!$('scrC').classList.contains('big'));$('scr').onclick=()=>scBig(!$('scrC').classList.contains('big'));
-$('tShare').onclick=shareScreen;$('tMic').onclick=hostMic;$('unm').onclick=()=>{const v=$('scr');v.muted=!v.muted;v.play().catch(()=>{});$('unm').textContent=v.muted?'🔊 Unmute':'🔇 Mute'};
+$('tShare').onclick=shareScreen;$('tMic').onclick=hostMic;$('unm').onclick=()=>{const a=$('hAud');
+  if(a.muted||a.paused){S.hmute=false;a.muted=false;a.play().then(()=>{S.needTap=false;$('unm').textContent='🔇 Mute'}).catch(()=>{S.needTap=true;$('unm').textContent='🔊 Tap to hear'})}
+  else{S.hmute=true;a.muted=true;$('unm').textContent='🔊 Unmute'}};
 function theme(m){document.documentElement.dataset.theme=m;$('dm').checked=m==='dark';$('mode').textContent=m==='dark'?'☀️':'🌙';LS.set('pc-theme',m)}
-function pick(role,from){S.from=from||'home';
+function pick(role,from){if(S.meeting){toast(MEETBUSY);return}S.from=from||'home';
   const h=role==='t';
   if(h){hostOpen();return}
   $('home').classList.add('hide');$('join').classList.remove('hide');document.body.classList.remove('hm');
@@ -628,7 +676,8 @@ function acct(){return window.__me||null}
 let amode='in',arole='b';
 
 function authShow(m){amode=m;$('welc').classList.add('hide');$('auth').classList.remove('hide');$('at').textContent=m==='in'?'Log in':'Sign up';$('ago').textContent=m==='in'?'Log in':'Create account';$('an').classList.toggle('hide',m==='in');$('ar').classList.toggle('hide',m==='in');$('arl').classList.toggle('hide',m==='in');$('am').textContent='';const a=acct();if(a&&m==='in')$('ae').value=a.email}
-function signedIn(a){S.acct=a;$('name').value=a.name;paintMe();$('auth').classList.add('hide');toast('Welcome, '+a.name+'!');$('welc').classList.add('hide');$('hb').classList.add('hide');$('home').classList.remove('hide')}
+function exLabel(){$('ex').textContent=S.acct?'🚪 Sign out':'🚪 Exit'}
+function signedIn(a){S.acct=a;$('name').value=a.name;paintMe();exLabel();$('auth').classList.add('hide');toast('Welcome, '+a.name+'!');$('welc').classList.add('hide');$('hb').classList.add('hide');$('hq').textContent='Welcome, '+a.name+'! What would you like to do?';$('hnote').classList.remove('hide');$('home').classList.remove('hide')}
 $('wlog').onclick=()=>authShow('in');$('wsign').onclick=()=>authShow('up');
 $('aback').onclick=()=>{$('auth').classList.add('hide');$('welc').classList.remove('hide')};
 $('wskip').onclick=()=>{$('welc').classList.add('hide');$('home').classList.remove('hide')};
@@ -651,11 +700,12 @@ $('hb').onclick=()=>{$('home').classList.add('hide');$('welc').classList.remove(
 $('gb').onclick=()=>$('guide').classList.add('hide');
 let exArm=false;
 $('ex').onclick=()=>{
-  if(!exArm){exArm=true;$('ex').textContent='Tap again to confirm exit';setTimeout(()=>{exArm=false;$('ex').textContent='🚪 Exit'},4000);return}
-  exArm=false;$('ex').textContent='🚪 Exit';menu(false);
-  back();S.acct=null;fetch('/api/logout',{method:'POST'}).finally(()=>location.replace(location.pathname));$('name').value='';$('code').value='';paintMe();
+  if(!exArm){exArm=true;$('ex').textContent=S.meeting?'Tap again to leave the meeting and sign out':S.acct?'Tap again to confirm sign out':'Tap again to confirm exit';setTimeout(()=>{exArm=false;exLabel()},4000);return}
+  const was=S.acct;exArm=false;menu(false);
+  back();S.acct=null;exLabel();fetch('/api/logout',{method:'POST'}).finally(()=>location.replace(location.pathname));$('name').value='';$('code').value='';paintMe();
   ['home','join','auth','guide','chatP'].forEach(i=>$(i).classList.add('hide'));
-  $('welc').classList.remove('hide');document.body.classList.add('hm');toast('You have exited.');
+  $('hnote').classList.add('hide');$('hq').textContent='Are you a…';
+  $('welc').classList.remove('hide');document.body.classList.add('hm');toast(was?'You have signed out.':'You have exited.');
 };
 const PWS={},LKS={};
 function gp(n){return Array.from({length:n},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('')}
@@ -709,6 +759,10 @@ function showInvite(code,r){
 }
 async function openDash(code){
   if(!S.db)return;
+  if(S.meeting){toast(MEETBUSY);return}
+  const mr=await S.db.meet(code,'t').catch(()=>({error:'x'}));
+  if(mr&&mr.error){toast(meetMsg(mr));return}
+  S.meeting=true;
   S.name=$('hn').value.trim()||S.name||'Teacher';$('name').value=S.name;paintMe();
   S.room=code;S.role='t';
   await S.db.collection('rooms').doc(code).update({live:true}).catch(()=>{});
@@ -773,6 +827,7 @@ $('icp').onclick=async()=>{const t=S.it+'\n'+(S.iwh?'When: '+whenTxt(S.iwh)+'\n'
 $('inp').onclick=async()=>{const pw=gp(8);try{await S.db.collection('rooms').doc(S.ic).update({ph:await hpw(S.ic,pw)});PWS[S.ic]=pw;LS.set('pc-pw-'+S.ic,pw);$('ip').textContent=pw;paintPw(S.ic);toast('New password set. It only works with this class code.')}catch(e){toast('Could not change the password.')}};
 function applyHash(auto){
   const m=(location.hash||'').replace('#','').toUpperCase().match(/^([A-Z0-9]{4,8})(?:-([A-Z0-9]{4,20}))?$/);if(!m)return;
+  if(S.meeting){if(auto!==true)toast(MEETBUSY);return}
   const c=m[1],pw=m[2]||'';$('code').value=c;$('wcode').value=c;S.lkey=pw;if(pw){$('pw').classList.add('hide');$('wpw').classList.add('hide')}
   const a=acct();if(a&&!$('name').value)$('name').value=a.name;
   if(auto!==true){['welc','home','auth','hostp'].forEach(i=>$(i).classList.add('hide'));pick('s','welc');paintMe();if(pw)$('dbnote').textContent='Invite link found. Enter your name and tap Join. No password needed.'}
@@ -795,14 +850,19 @@ $('bChat').onclick=openChat;$('tChat').onclick=openChat;$('cx').onclick=()=>$('c
 $('csend').onclick=sendChat;$('cin').onkeydown=e=>{if(e.key==='Enter')sendChat()};
 $('bHand').onclick=()=>{S.hand=!S.hand;$('bHand').classList.toggle('on',S.hand);sync(true);toast(S.hand?'Hand raised. Your teacher can see it.':'Hand lowered.')};
 $('bCam').onclick=()=>toast('Camera stays on for attendance detection.');
-$('bBrk').onclick=()=>$('brk').click();
+$('bBrk').onclick=()=>{if(S.status==='break'||S.status==='returning')endBreak();else takeBreak()};
 $('bEnd').onclick=()=>{if(S.on)end();else toast('Class has not started yet.')};
 setInterval(()=>{if(!S.cs)return;const t=Math.floor((Date.now()-S.cs)/1000);document.querySelectorAll('.clk').forEach(e=>e.textContent=fmt(t))},1000);
-$('start').onclick=start;$('brk').onclick=takeBreak;$('end').onclick=end;
+$('start').onclick=start;$('brk').onclick=takeBreak;$('ebrk').onclick=endBreak;$('end').onclick=end;
 $('reset').onclick=async()=>{if(!S.db)return;try{const s=await S.db.collection('students').where('room','==',S.room).get();await Promise.all(s.docs.map(d=>d.ref?d.ref.delete():S.db.collection('students').doc(d.id).delete()))}catch(e){}};
 $('pips').innerHTML='<div class="pip"></div><div class="pip"></div><div class="pip"></div>';
 setInterval(tick,TICK*1000);initDb();
-(async()=>{for(let i=0;i<100&&!S.db;i++)await new Promise(r=>setTimeout(r,60));const a=window.__me;if(a&&!location.hash){$('welc').classList.add('hide');signedIn(a)}})();
+(async()=>{
+  for(let i=0;i<100&&window.__me===undefined;i++)await new Promise(r=>setTimeout(r,60));
+  const a=window.__me||null;
+  if(a){S.acct=a;$('name').value=a.name;exLabel();paintMe();if(!location.hash)signedIn(a)}
+  else if(!location.hash)$('welc').classList.remove('hide');
+})();
 </script>
 </body>
 </html>

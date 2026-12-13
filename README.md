@@ -25,6 +25,7 @@ add a Render Disk (paid) mounted at /var/data and set DATA_DIR=/var/data, or hos
 - PORT: set by the host automatically
 - SESSION_SECRET: long random text that signs login cookies (render.yaml generates one)
 - DATA_DIR: where accounts and classes are saved
+- TURN_URL, TURN_USER, TURN_PASS (optional): a TURN relay so the host's voice and screen reach attendants on strict school, office or mobile networks. Without it only free Google STUN is used.
 
 ## What the server enforces
 - Passwords are hashed (scrypt). Login and signup are rate limited.
@@ -32,6 +33,11 @@ add a Render Disk (paid) mounted at /var/data and set DATA_DIR=/var/data, or hos
 - Class passwords and invite links are checked on the server; the hashes are never sent to students.
 - Students in a waiting room can't see chat or the screen share until admitted.
 - Students can only write their own attendance row. The chat teacher flag can't be faked.
+
+## Accounts, meetings and breaks
+- Every account is a hybrid (Host and Attendant). After sign up or log in, the home screen asks whether to host a meeting or join one as an attendant. Sign out is in ☰ Settings and returns to the first home page.
+- An account can be in only one meeting at a time (checked on the server, so a second tab or device is refused). It can host one meeting and attend a different one, never both roles in the same meeting.
+- Attendants have Take a break and End break. Ending early keeps the unused break time.
 
 ## Known limits
 - Screen share uses Google STUN only. Strict school or office networks may need a TURN server.
