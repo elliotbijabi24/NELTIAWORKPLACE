@@ -43,3 +43,6 @@ add a Render Disk (paid) mounted at /var/data and set DATA_DIR=/var/data, or hos
 - Screen share uses Google STUN only. Strict school or office networks may need a TURN server.
 - Attendance detection runs in the student's browser, so a determined student can tamper with it.
 - Live data (who is in the room, chat) is in memory and resets on restart. Run one instance only.
+
+## Look and feel
+Buttons and input fields use a Liquid Glass style (clear in light mode, dark-tinted in dark mode); the rest of the page keeps its flat look. Attendants get a confirmation pop-up before leaving a class (Leave, Back, End class, and the waiting room / lobby Back buttons).

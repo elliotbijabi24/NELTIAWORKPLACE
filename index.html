@@ -66,6 +66,63 @@ ul{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}li{paddin
 #scBar .dot{display:block;width:12px;height:12px}
 body.scbig{overflow:hidden}
 
+/* ===== Liquid Glass: buttons and input fields only (clear in light, dark-tinted in dark) ===== */
+:root{--acf:#0a84ff;--gf:rgba(33,150,243,.1);--gbd:rgba(33,150,243,.45);--gtx:#0a6fdc;--fi:rgba(33,150,243,.07);--fb:rgba(255,255,255,.9);--fr:rgba(33,100,170,.22);--hi:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+:root[data-theme="dark"]{--acf:#0a78ec;--gf:rgba(255,255,255,.08);--gbd:rgba(255,255,255,.24);--gtx:#fff;--fi:rgba(255,255,255,.07);--fb:rgba(255,255,255,.2);--fr:rgba(0,0,0,.6);--hi:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.04)}
+/* buttons */
+button{border-radius:999px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,color-mix(in srgb,var(--acf) 78%,#fff),var(--acf));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.1),0 6px 16px color-mix(in srgb,var(--acf) 35%,transparent);transition:transform .15s,box-shadow .2s}
+button:active{transform:scale(.96)}
+button.g{background:var(--gf);color:var(--gtx);border:1px solid var(--gbd);box-shadow:var(--hi),0 3px 10px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+#ex{border-color:color-mix(in srgb,var(--ab) 55%,transparent)}
+.seg button{border-radius:18px;background:var(--fi);color:var(--tx);border:1.5px solid var(--fb);box-shadow:var(--hi),0 0 0 1px var(--fr)}
+.seg button.on{background:color-mix(in srgb,var(--acf) 20%,var(--fi));border-color:var(--acf);box-shadow:var(--hi),0 0 0 4px color-mix(in srgb,var(--acf) 22%,transparent)}
+.bar2 button{border-radius:18px;background:var(--fi);color:var(--tx);border:1px solid var(--fb);box-shadow:var(--hi),0 0 0 1px var(--fr)}
+.bar2 button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--acf) 78%,#fff),var(--acf));color:#fff;border-color:rgba(255,255,255,.55)}
+.bar2 .lv{background:linear-gradient(180deg,color-mix(in srgb,var(--ab) 78%,#fff),var(--ab));color:#fff;border-color:rgba(255,255,255,.5)}
+/* input fields */
+input[type=text],input[type=password],input[type=datetime-local],select{border:1px solid var(--fb);background:var(--fi);color:var(--tx);border-radius:16px;box-shadow:inset 0 2px 5px rgba(0,0,0,.1),0 0 0 1px var(--fr);-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%)}
+input[type=text]:focus,input[type=password]:focus,input[type=datetime-local]:focus,select:focus{outline:0;border-color:var(--acf);box-shadow:inset 0 2px 5px rgba(0,0,0,.1),0 0 0 4px color-mix(in srgb,var(--acf) 25%,transparent)}
+select{padding:6px 10px}
+/* leave pop-up */
+#lvM{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.65)}
+.lvc{text-align:center;max-width:340px;width:100%;margin:0}.lvi{font-size:40px}
+.lvb{display:grid;gap:8px;margin-top:16px}.lvb button{width:100%;padding:13px 16px}
+#lvY{background:linear-gradient(180deg,color-mix(in srgb,var(--ab) 78%,#fff),var(--ab));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px color-mix(in srgb,var(--ab) 35%,transparent)}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+#lvM:not(.hide)>.lvc{animation:pop .22s ease-out}
+@media (prefers-reduced-motion:reduce){#lvM>.lvc{animation:none!important}button{transition:none}}
+
+/* ===== Vector icons + illustrated role cards (replaces emoji) ===== */
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.seg button span,.bar2 button span{display:flex;justify-content:center}.seg button span .ic{width:26px;height:26px;color:var(--acf)}.bar2 button span .ic{width:22px;height:22px}
+.ms-i{color:var(--acf)}.ms-i .ic{width:22px;height:22px}
+#warn span .ic{width:30px;height:30px}.sw span .ic,h2 .ic{color:var(--acf);margin-right:2px}
+.mi{width:72px;height:72px;margin:0 auto 10px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--acf) 14%,var(--card));color:var(--acf);font-size:36px}.mi .ic{width:38px;height:38px}.lvi.mi{font-size:36px}
+.role{--rc:#3b6cff;position:relative;overflow:hidden;gap:0;padding:18px 16px 18px 22px;border:1px solid color-mix(in srgb,var(--rc) 14%,var(--bd));border-radius:24px;box-shadow:0 12px 30px rgba(60,90,200,.12);text-align:left;font-weight:400;border-radius:24px;background:var(--card);color:var(--tx)}
+.role.r2{--rc:#7c5cff}:root[data-theme="dark"] .role{--rc:#7aa2ff}:root[data-theme="dark"] .role.r2{--rc:#a78bfa}
+.role::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--rc)}
+.role .ri{width:76px;height:76px;border-radius:22px;background:color-mix(in srgb,var(--rc) 13%,var(--card));font-size:0}.role .ri svg{width:58px;height:58px}
+.role .tx{flex:1;margin-left:18px;padding-left:18px;border-left:1.5px solid color-mix(in srgb,var(--rc) 28%,transparent)}
+.role b{font-size:23px;line-height:1.1;letter-spacing:-.3px}.role small{color:var(--rc);font-size:15px;letter-spacing:.6px;margin-top:4px;display:block}.role em{font-size:14px;line-height:1.35}
+.role .go{width:44px;height:44px;border-radius:50%;flex:none;margin-left:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--rc) 20%,var(--card));color:var(--tx)}.role .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.role:hover,.role:active{border-color:var(--rc);transform:translateY(-1px)}
+body:has(#home:not(.hide)){background:radial-gradient(120% 55% at 0% 0%,#c9d9ff 0,transparent 60%),linear-gradient(180deg,#f3f7ff,#e8f0ff)}
+:root[data-theme="dark"] body:has(#home:not(.hide)){background:radial-gradient(120% 55% at 0% 0%,#1d2a52 0,transparent 60%),#0b0b0b}
+#home .q{font-size:26px;font-weight:800;letter-spacing:-.4px;margin:6px 0 18px}
+
+/* ===== Welcome screen (first page) ===== */
+body:has(#welc:not(.hide)),body:has(#auth:not(.hide)){background:radial-gradient(120% 55% at 0% 0%,#c9d9ff 0,transparent 60%),linear-gradient(180deg,#f3f7ff,#e8f0ff)}
+:root[data-theme="dark"] body:has(#welc:not(.hide)),:root[data-theme="dark"] body:has(#auth:not(.hide)){background:radial-gradient(120% 55% at 0% 0%,#1d2a52 0,transparent 60%),#0b0b0b}
+#welc{max-width:520px;margin:0 auto}
+.wc,#auth{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,#3b6cff 14%,var(--bd));border-radius:24px;padding:20px 18px 18px 24px;box-shadow:0 12px 30px rgba(60,90,200,.12)}
+.wc::before,#auth::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:#3b6cff}
+:root[data-theme="dark"] .wc::before,:root[data-theme="dark"] #auth::before{background:#7aa2ff}
+.wh{display:flex;align-items:center;gap:14px;margin-bottom:6px}.wh h2{font-size:21px;font-weight:800;margin:0;letter-spacing:-.3px}.wh small{color:var(--mu);font-size:13px}
+.wt{width:64px;height:64px;border-radius:20px;background:color-mix(in srgb,#3b6cff 13%,var(--card));display:flex;align-items:center;justify-content:center;flex:none}.wt svg{width:48px;height:48px}
+.fi{position:relative}.fi .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mu);pointer-events:none}.fi input{padding-left:46px;margin:7px 0}
+button.go2{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;font-size:16px}
+#welc .row button.g,#welc .row button.g .ic{gap:6px}#welc .row button.g{display:inline-flex;align-items:center;padding:10px 20px}
+#welc .brand .bn{font-size:34px}
 </style>
 </head>
 <body class="hm">
@@ -92,9 +149,9 @@ body.scbig{overflow:hidden}
 </aside>
 <div id="welc" class="hide">
   <div class="brand"><div class="logo"><svg viewBox="0 0 64 16" width="44" height="11" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><circle cx="40" cy="8" r="6"/><circle cx="56" cy="8" r="6"/></svg></div><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div>
-  <div class="card"><h2>Have a class code?</h2><input type="text" id="wcode" placeholder="Enter class code" maxlength="8" style="text-transform:uppercase"><input type="text" id="wpw" placeholder="Class password" maxlength="20" autocomplete="off"><div class="row"><button id="wjoin" style="width:100%">Go to class</button></div></div>
+  <div class="card wc"><div class="wh"><span class="wt"><svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="32" rx="5" fill="none" stroke="#1d4fc4" stroke-width="3"/><path d="M22 52h20M32 44v8" stroke="#1d4fc4" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="26" r="5" fill="#17306b"/><path d="M15 38c0-5 4-7 9-7s9 2 9 7z" fill="#17306b"/><circle cx="40" cy="27" r="4" fill="#7c5cff"/><path d="M34 38c0-4 2-6 6-6s7 2 7 6z" fill="#7c5cff"/></svg></span><div><h2>Have a class code?</h2><small>Join your class in seconds.</small></div></div><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3L8 21M16 3l-2 18"/></svg><input type="text" id="wcode" placeholder="Enter class code" maxlength="8" style="text-transform:uppercase"></div><div class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="text" id="wpw" placeholder="Class password" maxlength="20" autocomplete="off"></div><div class="row"><button id="wjoin" class="go2" style="width:100%">Go to class <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
   <div class="mu" style="text-align:center;margin:14px 0 8px">or</div>
-  <div class="row" style="justify-content:center;margin-top:0"><button class="g" id="wlog">Log in</button><button class="g" id="wsign">Sign up</button></div>
+  <div class="row" style="justify-content:center;margin-top:0"><button class="g" id="wlog"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg> Log in</button><button class="g" id="wsign"><svg class="ic" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-7 8-7M19 8v6M16 11h6"/></svg> Sign up</button></div>
   <div style="text-align:center;margin-top:14px"><button class="g" id="wskip" style="border:0">Continue without an account →</button><br><button class="g" id="wg" style="border:0;margin-top:6px">📖 How to use</button></div>
 </div>
 <div id="auth" class="card hide"><h2 id="at">Log in</h2>
@@ -108,8 +165,8 @@ body.scbig{overflow:hidden}
 <div id="home" class="hide">
   <div class="brand"><div class="logo"><svg viewBox="0 0 64 16" width="44" height="11" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><circle cx="40" cy="8" r="6"/><circle cx="56" cy="8" r="6"/></svg></div><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div>
   <h2 class="q" id="hq">Are you a…</h2>
-  <button class="role" id="rHost"><span class="ri">🎓</span><span class="tx"><b>Host</b><small>Teacher</small><em>Start a class, share your screen and see who is present.</em></span></button>
-  <button class="role" id="rAtt"><span class="ri">🙋</span><span class="tx"><b>Attendant</b><small>Student</small><em>Join with your class code and take part.</em></span></button>
+  <button class="role r1" id="rHost"><span class="ri"><svg viewBox="0 0 64 64"><rect x="26" y="12" width="30" height="24" rx="2" fill="none" stroke="#1d4fc4" stroke-width="3"/><path d="M32 20h18M32 26h12" stroke="#7da2f0" stroke-width="3" stroke-linecap="round"/><path d="M42 40l-10-8" stroke="#1d4fc4" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="22" r="7" fill="#17306b"/><path d="M6 54v-8c0-6 5-10 14-10s11 3 12 6l-6 6v6z" fill="#17306b"/><path d="M20 36l-3 6 3 7 3-7z" fill="#5b8cff"/><path d="M20 36l-4 1 4 5 4-5z" fill="#fff"/></svg></span><span class="tx"><b>Host</b><small>Teacher</small><em>Start a class, share your screen and see who is present.</em></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  <button class="role r2" id="rAtt"><span class="ri"><svg viewBox="0 0 64 64"><circle cx="24" cy="22" r="9" fill="#2a1f6b"/><path d="M6 52c0-10 7-16 18-16s18 6 18 16z" fill="#2a1f6b"/><circle cx="46" cy="26" r="7" fill="#4b3aa8"/><path d="M36 52c0-8-1-12-5-15 4-3 9-4 14-3 8 1 14 6 14 18z" fill="#4b3aa8"/></svg></span><span class="tx"><b>Attendant</b><small>Student</small><em>Join with your class code and take part.</em></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
   <div class="mu hide" id="hnote" style="text-align:center;margin-top:6px">You can only be in one meeting at a time. Use Host for one meeting and Attendant for a different one, never both in the same meeting. To sign out, open ☰ Settings.</div>
   <div class="row" style="justify-content:center;margin-top:6px"><button class="g" id="hb">← Back</button></div>
 </div>
@@ -193,8 +250,9 @@ body.scbig{overflow:hidden}
   </div>
 </div>
 </main>
-<div id="endM" class="hide" style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="text-align:center;max-width:360px;margin:0"><div style="font-size:40px">🚪</div><div class="big">Leave and end this class?</div><div class="mu" style="margin:6px 0 14px">Leaving will end the class for everyone. Attendants will be disconnected, and your screen sharing and mic will stop.</div><div class="row" style="justify-content:center"><button id="endY" style="background:var(--ab);color:#fff">End class &amp; leave</button><button class="g" id="endN">Stay in class</button></div></div></div>
-<div id="chk" class="hide" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="text-align:center;max-width:340px;margin:0"><div style="font-size:40px">👋</div><div class="big">Are you there?</div><div class="mu" style="margin:6px 0 14px">Tap to confirm within <b id="chkT">1:00</b> or you will be marked absent.</div><button id="chkb" style="width:100%">I’m here</button></div></div>
+<div id="lvM" class="hide" role="alertdialog" aria-modal="true" aria-labelledby="lvT" aria-describedby="lvD"><div class="card lvc"><div class="lvi mi">🚪</div><div class="big" id="lvT">Leave this class?</div><div class="mu" id="lvD" style="margin:6px 0 0"></div><div class="lvb"><button class="g" id="lvN">Stay in class</button><button id="lvY">Leave class</button></div></div></div>
+<div id="endM" class="hide" style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="text-align:center;max-width:360px;margin:0"><div class="mi">🚪</div><div class="big">Leave and end this class?</div><div class="mu" style="margin:6px 0 14px">Leaving will end the class for everyone. Attendants will be disconnected, and your screen sharing and mic will stop.</div><div class="row" style="justify-content:center"><button id="endY" style="background:var(--ab);color:#fff">End class &amp; leave</button><button class="g" id="endN">Stay in class</button></div></div></div>
+<div id="chk" class="hide" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="text-align:center;max-width:340px;margin:0"><div class="mi">👋</div><div class="big">Are you there?</div><div class="mu" style="margin:6px 0 14px">Tap to confirm within <b id="chkT">1:00</b> or you will be marked absent.</div><button id="chkb" style="width:100%">I’m here</button></div></div>
 <div id="chatP" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--card);border-top:3px solid var(--ac);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));max-height:70vh"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">💬 Class chat</h2><button class="g" id="cx" style="padding:4px 12px">← Back</button></div><ul id="msgs" style="max-height:38vh;margin:8px 0"></ul><div style="display:flex;gap:8px"><input type="text" id="cin" placeholder="Message…" maxlength="300" style="margin:0"><button id="csend">Send</button></div></div>
 <div id="guide" class="hide" style="position:fixed;inset:0;z-index:85;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))"><div style="max-width:640px;margin:0 auto">
 <button class="g" id="gb" style="padding:4px 12px;margin-bottom:10px">← Back</button>
@@ -227,6 +285,17 @@ body.scbig{overflow:hidden}
 <div id="toast" style="position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ac);color:var(--onac);padding:8px 14px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60;text-align:center"></div>
 <audio id="hAud" autoplay playsinline></audio><video id="vid" playsinline muted></video><canvas id="cv" width="80" height="60"></canvas>
 
+<script>
+(function(){const I={"mic":"<rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8\"/>","micoff":"<path d=\"M9 9v2a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.8M5 11a7 7 0 0 0 11.3 5.5M19 11a7 7 0 0 1-.6 2.8M12 18v4M8 22h8M3 3l18 18\"/>","cam":"<path d=\"M23 7l-7 5 7 5z\"/><rect x=\"1\" y=\"5\" width=\"15\" height=\"14\" rx=\"3\"/>","chat":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>","hand":"<path d=\"M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.4 16a2 2 0 0 1 3.2-2.4L8 15\"/>","coffee":"<path d=\"M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v3M10 2v3M14 2v3\"/>","leave":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9\"/>","screen":"<rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/>","link":"<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>","clip":"<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M10.8 12.2L21 2M16 7l3 3\"/>","refresh":"<path d=\"M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5\"/>","dice":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01\"/>","play":"<path d=\"M7 4l13 8-13 8z\"/>","cal":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>","lock":"<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"3\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>","sliders":"<path d=\"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6\"/>","image":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M21 15l-5-5L5 21\"/>","id":"<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><circle cx=\"8\" cy=\"11\" r=\"2\"/><path d=\"M14 10h5M14 14h4M5 16c.6-1.6 4.4-1.6 6 0\"/>","grad":"<path d=\"M22 10L12 5 2 10l10 5z\"/><path d=\"M6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6\"/>","warn":"<path d=\"M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01\"/>","vol":"<path d=\"M11 5L6 9H2v6h4l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14\"/>","mute":"<path d=\"M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6\"/>","moon":"<path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>","book":"<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z\"/><path d=\"M4 19.5V22h16\"/>","cookie":"<path d=\"M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z\"/><path d=\"M8.5 8.5h.01M11 15h.01M16 16h.01\"/>","x":"<path d=\"M18 6L6 18M6 6l12 12\"/>","expand":"<path d=\"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7\"/>","shrink":"<path d=\"M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7\"/>"},M={"🎤":"mic","🎙":"mic","🔇":"micoff","🎚":"sliders","📷":"cam","💬":"chat","✋":"hand","🙋":"hand","👋":"hand","☕":"coffee","🚪":"leave","🖥":"screen","🔗":"link","📋":"clip","🔑":"key","🔄":"refresh","🎲":"dice","▶":"play","📅":"cal","🔐":"lock","🖼":"image","🪪":"id","🎓":"grad","⚠":"warn","🔊":"vol","🔈":"mute","🌙":"moon","☀":"sun","📖":"book","🍪":"cookie","✕":"x","⛶":"expand","⤡":"shrink"};
+const re=new RegExp('('+Object.keys(M).join('|')+')\\uFE0F?','g');
+const svg=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>';window.NIC=svg;
+const skip='.av,#avg,script,style,textarea,option,title';
+function conv(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;while(n=w.nextNode()){re.lastIndex=0;if(re.test(n.nodeValue)&&n.parentElement&&!n.parentElement.closest(skip))L.push(n)}
+ L.forEach(t=>{const s=document.createElement('span');s.style.display='contents';s.innerHTML=t.nodeValue.replace(/[&<]/g,c=>c=='&'?'&amp;':'&lt;').replace(re,(m,k)=>svg(M[k]));t.replaceWith(s)})}
+const mo=new MutationObserver(ms=>{ms.forEach(m=>{if(m.type=='characterData')conv(m.target.parentElement);else m.addedNodes.forEach(a=>conv(a.nodeType==3?a.parentElement:a))})});
+function go(){conv(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
+document.readyState!='loading'?go():document.addEventListener('DOMContentLoaded',go)})();
+</script>
 <script src="/client.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -478,7 +547,7 @@ function tryPlay(){
   const a=$('hAud'),v=$('scr');v.muted=true;v.play().catch(()=>{});
   if(S.hmute){a.muted=true;$('unm').textContent='🔊 Unmute';return}
   a.muted=false;
-  a.play().then(()=>{S.needTap=false;$('unm').textContent='🔇 Mute'}).catch(()=>{if(!S.needTap)toast('Tap “Tap to hear” to turn on the host’s sound.');S.needTap=true;$('unm').textContent='🔊 Tap to hear'});
+  a.play().then(()=>{S.needTap=false;$('unm').textContent='🔈 Mute'}).catch(()=>{if(!S.needTap)toast('Tap “Tap to hear” to turn on the host’s sound.');S.needTap=true;$('unm').textContent='🔊 Tap to hear'});
 }
 document.addEventListener('pointerdown',()=>{if(S.needTap&&!S.hmute&&$('hAud').srcObject)tryPlay()},true);
 async function answerOffer(d){
@@ -631,7 +700,7 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeou
 $('bMic').onclick=stuMic;
 $('enl').onclick=()=>scBig(!$('scrC').classList.contains('big'));$('scr').onclick=()=>scBig(!$('scrC').classList.contains('big'));
 $('tShare').onclick=shareScreen;$('tMic').onclick=hostMic;$('unm').onclick=()=>{const a=$('hAud');
-  if(a.muted||a.paused){S.hmute=false;a.muted=false;a.play().then(()=>{S.needTap=false;$('unm').textContent='🔇 Mute'}).catch(()=>{S.needTap=true;$('unm').textContent='🔊 Tap to hear'})}
+  if(a.muted||a.paused){S.hmute=false;a.muted=false;a.play().then(()=>{S.needTap=false;$('unm').textContent='🔈 Mute'}).catch(()=>{S.needTap=true;$('unm').textContent='🔊 Tap to hear'})}
   else{S.hmute=true;a.muted=true;$('unm').textContent='🔊 Unmute'}};
 function theme(m){document.documentElement.dataset.theme=m;$('dm').checked=m==='dark';$('mode').textContent=m==='dark'?'☀️':'🌙';LS.set('pc-theme',m)}
 function pick(role,from){if(S.meeting){toast(MEETBUSY);return}S.from=from||'home';
@@ -781,7 +850,7 @@ function lobbyWait(){
     const fin=v=>{done=true;if(un)un();$('lobby').classList.add('hide');if(!v){$('join').classList.remove('hide');if(S.stream){S.stream.getTracks().forEach(t=>t.stop());S.stream=null}}res(v)};
     un=S.db.collection('rooms').doc(S.room).onSnapshot(s=>{const d=s.exists?s.data():null;if(d&&d.live===true&&!done)fin(true)},()=>{});
     if(done)un();
-    $('lback').onclick=()=>fin(false);
+    $('lback').onclick=()=>askLeave('wait',()=>fin(false));
   });
 }
 let rosF='present';
@@ -840,7 +909,17 @@ $('ckm').onclick=()=>{menu(false);$('ck').classList.remove('hide')};
 $('gm').onclick=()=>{menu(false);$('guide').classList.remove('hide')};$('wg').onclick=()=>$('guide').classList.remove('hide');$('gx').onclick=()=>$('guide').classList.add('hide');
 $('gc').onchange=()=>{$('gallow').disabled=!$('gc').checked};
 $('wr').onchange=()=>{if(S.db&&S.room)S.db.collection('rooms').doc(S.room).update({wr:$('wr').checked}).catch(()=>{})};
-$('bkS').onclick=back;$('bkW').onclick=back;
+/* Leave-class confirmation pop-up */
+let lvAct=null;
+function askLeave(kind,onYes){
+  const m={end:['Leave this class?','Your attendance will be finalised as it is now and tracking will stop.','Leave class'],back:['Leave this class?','You will leave the class and go back to the home screen.','Leave class'],wait:['Leave the waiting room?','You will lose your place and the host will no longer see you waiting.','Leave']}[kind]||['Leave this class?','Are you sure you want to leave?','Leave'];
+  $('lvT').textContent=m[0];$('lvD').textContent=m[1];$('lvY').textContent=m[2];lvAct=onYes;$('lvM').classList.remove('hide');$('lvN').focus();
+}
+function lvClose(){$('lvM').classList.add('hide');lvAct=null}
+$('lvN').onclick=lvClose;$('lvY').onclick=()=>{const f=lvAct;lvClose();if(f)f()};
+$('lvM').onclick=e=>{if(e.target.id==='lvM')lvClose()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lvM').classList.contains('hide'))lvClose()});
+$('bkS').onclick=()=>askLeave('back',back);$('bkW').onclick=()=>askLeave('wait',back);
 $('bkT').onclick=()=>$('endM').classList.remove('hide');
 $('endN').onclick=()=>$('endM').classList.add('hide');
 $('endY').onclick=()=>{$('endM').classList.add('hide');back()};
@@ -851,9 +930,9 @@ $('csend').onclick=sendChat;$('cin').onkeydown=e=>{if(e.key==='Enter')sendChat()
 $('bHand').onclick=()=>{S.hand=!S.hand;$('bHand').classList.toggle('on',S.hand);sync(true);toast(S.hand?'Hand raised. Your teacher can see it.':'Hand lowered.')};
 $('bCam').onclick=()=>toast('Camera stays on for attendance detection.');
 $('bBrk').onclick=()=>{if(S.status==='break'||S.status==='returning')endBreak();else takeBreak()};
-$('bEnd').onclick=()=>{if(S.on)end();else toast('Class has not started yet.')};
+$('bEnd').onclick=()=>{if(S.on)askLeave('end',end);else toast('Class has not started yet.')};
 setInterval(()=>{if(!S.cs)return;const t=Math.floor((Date.now()-S.cs)/1000);document.querySelectorAll('.clk').forEach(e=>e.textContent=fmt(t))},1000);
-$('start').onclick=start;$('brk').onclick=takeBreak;$('ebrk').onclick=endBreak;$('end').onclick=end;
+$('start').onclick=start;$('brk').onclick=takeBreak;$('ebrk').onclick=endBreak;$('end').onclick=()=>askLeave('end',end);
 $('reset').onclick=async()=>{if(!S.db)return;try{const s=await S.db.collection('students').where('room','==',S.room).get();await Promise.all(s.docs.map(d=>d.ref?d.ref.delete():S.db.collection('students').doc(d.id).delete()))}catch(e){}};
 $('pips').innerHTML='<div class="pip"></div><div class="pip"></div><div class="pip"></div>';
 setInterval(tick,TICK*1000);initDb();
