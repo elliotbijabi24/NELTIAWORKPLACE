@@ -161,7 +161,7 @@ function write(c,m){
     if(prev&&prev.host!==c.uid)throw'denied';
     if(op==='delete'){if(prev)dropRoom(id);return}
     if(!prev){
-      if(op!=='set'||!c.user||c.user.role==='s')throw'denied';
+      if(op!=='set'||(c.user&&c.user.role==='s'))throw'denied'; /* guests (no account) can host too */
       if(Object.values(store.rooms).filter(r=>r.host===c.uid).length>=50)throw'limit';
     }
     if(d.live===true){const a=ACT[c.uid];if(!a||a.role!=='t'||a.code!==id)throw'busy'}
@@ -195,7 +195,7 @@ function write(c,m){
     if(cur&&cur.room!==room){C[id+'~'+cur.room]=cur;delete C[id];cur=undefined}
     const ak=id+'~'+room;
     if(!cur&&C[ak]){cur=C[ak];delete C[ak]}
-    const o={name:str(d.name,30),room,pic:/^data:image\/jpeg;base64,[\w+\/=]{0,30000}$/.test(d.pic||'')?d.pic:'',av:str(d.av,8),sid:str(d.sid,20),mic:!!d.mic,
+    const o={name:str(d.name,30),room,pic:/^data:image\/jpeg;base64,[\w+\/=]{0,30000}$/.test(d.pic||'')?d.pic:'',av:str(d.av,16),sid:str(d.sid,20),mic:!!d.mic,
       status:STAT.includes(d.status)?d.status:'idle',breaks:num(d.breaks,0,3),hand:!!d.hand,pool:num(d.pool,0,900),ok:num(d.ok,0,1e4),miss:num(d.miss,0,1e4),
       detected:!!d.detected,absentAt:num(d.absentAt,0,9e15),ts:num(d.ts,0,9e15)||Date.now()};
     if(!isAdm(c,room))o.status='waiting';

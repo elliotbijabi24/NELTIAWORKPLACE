@@ -52,7 +52,7 @@
   };
   window.claude={use:async n=>{
     const me=await meP;window.__me=me.account;
-    if(n==='user')return{id:async()=>me.uid,canEdit:async()=>!!me.account&&me.account.role!=='s',isOwner:async()=>false};
+    if(n==='user')return{id:async()=>me.uid,canEdit:async()=>!me.account||me.account.role!=='s',isOwner:async()=>false};
     if(n==='db')return db;
     if(n==='downloads')return{save:async({filename,data})=>{
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=filename;

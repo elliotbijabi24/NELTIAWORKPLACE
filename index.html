@@ -123,6 +123,24 @@ body:has(#welc:not(.hide)),body:has(#auth:not(.hide)){background:radial-gradient
 button.go2{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;font-size:16px}
 #welc .row button.g,#welc .row button.g .ic{gap:6px}#welc .row button.g{display:inline-flex;align-items:center;padding:10px 20px}
 #welc .brand .bn{font-size:34px}
+
+/* ===== avatar creator ===== */
+#avg .avl{font-size:12px;font-weight:700;color:var(--mu);margin:12px 0 6px}
+#avg .avr{display:grid;gap:6px}
+#avg button{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#avg button.avo{display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 0;background:none;border:0;color:var(--mu);font-size:10px;font-weight:600;border-radius:12px}
+#avg button.avo .avc{display:block;width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid transparent;box-sizing:content-box}
+#avg button.avo.on{color:var(--tx)}#avg button.avo.on .avc{border-color:var(--acf)}
+#avg button.avs{width:30px;height:30px;justify-self:center;padding:0;border-radius:50%;border:2px solid var(--bd)}
+#avg button.avs.on{border-color:var(--acf);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acf)}
+#avg button.avg2{padding:8px 0;font-size:13px;background:var(--fi);color:var(--tx);border:1.5px solid var(--fb);border-radius:12px}
+#avg button.avg2.on{background:color-mix(in srgb,var(--acf) 18%,var(--fi));border-color:var(--acf)}
+/* ===== shared screen: compact controls, no blur over live video (the blur re-rendered every frame and made it lag) ===== */
+#scrC .row{gap:6px;margin-top:8px;flex-wrap:wrap}
+#scrC .row button.sb{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;min-height:0;font-size:12px;font-weight:600;line-height:1;border-radius:8px;background:rgba(17,24,39,.8);color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#scrC .row button.sb svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#scrC.big #scBar{-webkit-backdrop-filter:none;backdrop-filter:none}
+#scrC.big.rot video{position:absolute;left:50%;top:50%;flex:none;width:calc(100vh - 86px - env(safe-area-inset-bottom,0px))!important;width:calc(100dvh - 86px - env(safe-area-inset-bottom,0px))!important;height:100vw!important;transform:translate(-50%,-50%) rotate(var(--rot,90deg))}
 </style>
 </head>
 <body class="hm">
@@ -138,8 +156,8 @@ button.go2{display:flex;align-items:center;justify-content:center;gap:8px;paddin
   <h2>Profile picture</h2>
   <div class="row" style="margin-top:0"><button id="upl">Upload photo</button><button class="g" id="rmv">Remove</button></div>
   <input type="file" id="fil" accept="image/*" class="hide">
-  <h2 style="margin-top:20px">Or pick an avatar</h2>
-  <div id="avg" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px"></div>
+  <h2 style="margin-top:20px">Or create your avatar</h2>
+  <div id="avg"></div>
   <h2 style="margin-top:20px">Appearance</h2>
   <label class="sw" style="margin-top:0"><span>🌙 Dark mode</span><input type="checkbox" id="dm"><i></i></label>
   <h2 style="margin-top:20px">Help &amp; privacy</h2>
@@ -215,7 +233,7 @@ button.go2{display:flex;align-items:center;justify-content:center;gap:8px;paddin
 <div id="stuView" class="hide">
   <div class="top"><button class="g" id="bkS" style="padding:4px 12px">← Back</button><span class="live">● LIVE</span><span style="color:var(--mu)">Code: <b class="rc" style="color:var(--ac)"></b></span><span class="clk">0:00</span></div>
   <div class="bar2"><button id="bMic" class="off"><span>🎤</span>Mic</button><button id="bCam"><span>📷</span>Camera</button><button id="bChat"><span>💬</span>Chat</button><button id="bHand"><span>✋</span>Hand</button><button id="bBrk" disabled><span>☕</span>Break</button><button id="bEnd" class="lv"><span>🚪</span>Leave</button></div>
-  <div id="scrC" class="card hide"><h2 id="scl">🖥 Teacher’s screen</h2><video id="scr" autoplay playsinline muted style="display:block;width:100%;border-radius:10px;background:#000"></video><div class="mu" id="scs">Connecting…</div><div class="row"><button class="g" id="unm">🔊 Unmute</button><button class="g" id="enl">⛶ Enlarge</button></div><div id="scBar"><span class="dot" id="scDot"></span><span id="scSt">Present</span></div></div>
+  <div id="scrC" class="card hide"><h2 id="scl">🖥 Teacher’s screen</h2><video id="scr" autoplay playsinline muted style="display:block;width:100%;border-radius:10px;background:#000"></video><div class="mu" id="scs">Connecting…</div><div class="row"><button class="sb" id="unm">Unmute</button><button class="sb" id="enl">Enlarge</button><button class="sb" id="rot">Rotate</button></div><div id="scBar"><span class="dot" id="scDot"></span><span id="scSt">Present</span></div></div>
   <div id="mreq" class="card hide" style="border-top-color:var(--wa)">🎤 The host requires your microphone to be on. Tap Mic.</div>
   <div id="warn"><span>⚠️</span><div>We can’t detect you!<div style="font-weight:400;font-size:14px" id="warnT"></div></div></div>
   <div class="card">
@@ -489,7 +507,10 @@ async function offerTo(uid,tries){
   const out=new MediaStream(outTracks());out.getTracks().forEach(t=>pc.addTrack(t,out));
   pc.addTransceiver('audio',{direction:'recvonly'});
   pc.ontrack=e=>{if(e.track.kind!=='audio')return;let a=document.getElementById('au-'+uid);if(!a){a=document.createElement('audio');a.id='au-'+uid;a.autoplay=true;document.body.append(a)}a.srcObject=new MediaStream([e.track]);a.play().catch(()=>{})};
-  try{await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);
+  try{await pc.setLocalDescription(await pc.createOffer());
+    /* higher bitrate ceiling + steady frame rate: the browser default is low and ramps slowly, which looked like lag */
+    pc.getSenders().forEach(s=>{if(s.track&&s.track.kind==='video'){try{const p=s.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];p.encodings[0].maxBitrate=2500000;p.encodings[0].maxFramerate=30;p.degradationPreference='balanced';s.setParameters(p).catch(()=>{})}catch(e){}}});
+    await waitIce(pc);
     await S.db.collection('sig').doc(S.room+'_'+uid).set({room:S.room,uid,oid,offer:pc.localDescription.sdp,ts:Date.now()})}catch(e){}
 }
 function syncPeers(rows){
@@ -504,7 +525,7 @@ async function shareScreen(){
   if(S.ss){stopShare();return}
   if(!S.db){toast('Sharing needs live sharing turned on.');return}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){toast('Screen sharing needs a computer browser, not iPhone.');return}
-  try{S.ss=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true})}catch(e){toast('Screen sharing was blocked or cancelled. Try opening the page link in its own browser tab.');return}
+  try{S.ss=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30,max:30},width:{ideal:1600,max:1920},height:{ideal:900,max:1080}},audio:true})}catch(e){toast('Screen sharing was blocked or cancelled. Try opening the page link in its own browser tab.');return}
   S.ss.getVideoTracks()[0].onended=stopShare;
   $('tShare').textContent='⏹ Stop sharing';rebuild();toast('Sharing your screen with the class.');
 }
@@ -538,18 +559,39 @@ function watchSig(){
       if(p&&x.answer&&x.oid===p.oid&&!p.done){p.done=true;p.pc.setRemoteDescription({type:'answer',sdp:x.answer}).catch(()=>{})}})
   },()=>{});
 }
-function showMedia(){const v=!!(S.rv&&S.rv.getVideoTracks().length>0);$('enl').classList.toggle('hide',!v);if(!v)scBig(false);$('scr').style.display=v?'block':'none';$('scl').textContent=v?'🖥 Teacher’s screen':'🎙 Teacher is speaking'}
+function showMedia(){const v=!!(S.rv&&S.rv.getVideoTracks().length>0);$('enl').classList.toggle('hide',!v);$('rot').classList.toggle('hide',!v);if(!v)scBig(false);$('scr').style.display=v?'block':'none';$('scl').textContent=v?'🖥 Teacher’s screen':'🎙 Teacher is speaking'}
 function scSync(){$('scSt').textContent=$('status').textContent+(S.hand?' · ✋':'');$('scDot').style.background=$('dot').style.background||'var(--mu)'}
-function scBig(on){const c=$('scrC');c.classList.toggle('big',!!on);document.body.classList.toggle('scbig',!!on);$('enl').textContent=on?'⤡ Shrink':'⛶ Enlarge';if(on)scSync()}
+const SBI={
+ vol:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg>',
+ mute:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>',
+ expand:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ shrink:'<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
+ rot:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.6-5.9M20 4v5h-5"/></svg>'};
+function sbSet(el,ic,t){if(el)el.innerHTML=SBI[ic]+'<span>'+t+'</span>'}
+function scBig(on){const c=$('scrC');c.classList.toggle('big',!!on);document.body.classList.toggle('scbig',!!on);
+  if(!on){S.rot=0;c.classList.remove('rot');c.style.removeProperty('--rot')}
+  sbSet($('enl'),on?'shrink':'expand',on?'Shrink':'Enlarge');sbSet($('rot'),'rot','Rotate');if(on)scSync()}
+function scRotate(){const c=$('scrC');S.rot=!S.rot?90:S.rot===90?270:0;
+  if(!S.rot){c.classList.remove('rot');c.style.removeProperty('--rot');return}
+  if(!c.classList.contains('big'))scBig(true);
+  c.style.setProperty('--rot',S.rot+'deg');c.classList.add('rot')}
+sbSet($('unm'),'mute','Unmute');sbSet($('enl'),'expand','Enlarge');sbSet($('rot'),'rot','Rotate');
 setInterval(()=>{if($('scrC').classList.contains('big'))scSync()},400);
 /* The host's voice plays through its own audio element (not the hidden video), so it can't be paused or blocked as a muted, invisible video. */
 function tryPlay(){
   const a=$('hAud'),v=$('scr');v.muted=true;v.play().catch(()=>{});
-  if(S.hmute){a.muted=true;$('unm').textContent='🔊 Unmute';return}
+  if(S.hmute){a.muted=true;sbSet($('unm'),'mute','Unmute');return}
   a.muted=false;
-  a.play().then(()=>{S.needTap=false;$('unm').textContent='🔈 Mute'}).catch(()=>{if(!S.needTap)toast('Tap “Tap to hear” to turn on the host’s sound.');S.needTap=true;$('unm').textContent='🔊 Tap to hear'});
+  a.play().then(()=>{S.needTap=false;sbSet($('unm'),'vol','Mute')}).catch(()=>{if(!S.needTap)toast('Tap “Tap to hear” to turn on the host’s sound.');S.needTap=true;sbSet($('unm'),'vol','Tap to hear')});
 }
 document.addEventListener('pointerdown',()=>{if(S.needTap&&!S.hmute&&$('hAud').srcObject)tryPlay()},true);
+/* ask the host's encoder to start at a high bitrate instead of crawling up from ~300 kbps (Chrome honours these hints) */
+function boostSdp(s){const hint='x-google-start-bitrate=1500;x-google-min-bitrate=600;x-google-max-bitrate=3000',out=[];
+  s.split(/\r\n/).forEach(l=>{const r=/^a=rtpmap:(\d+) (VP8|VP9|H264|AV1)\//.exec(l),f=/^a=fmtp:(\d+) /.exec(l);
+    if(f&&/(VP8|VP9|H264|AV1)/.test(s)&&new RegExp('a=rtpmap:'+f[1]+' (VP8|VP9|H264|AV1)/').test(s)&&!/x-google-start-bitrate/.test(l)){out.push(l+';'+hint);return}
+    out.push(l);
+    if(r&&!new RegExp('a=fmtp:'+r[1]+' ').test(s))out.push('a=fmtp:'+r[1]+' '+hint)});
+  return out.join('\r\n')}
 async function answerOffer(d){
   S.lo=d.oid;if(S.spc){try{S.spc.close()}catch(e){}}
   const pc=S.spc=new RTCPeerConnection(ICE);S.mtx=null;$('scs').textContent='Connecting…';
@@ -557,6 +599,7 @@ async function answerOffer(d){
   pc.ontrack=e=>{
     if(S.spc!==pc)return;
     const t=e.track,tgt=t.kind==='video'?rv:ra;if(!tgt.getTracks().includes(t))tgt.addTrack(t);
+    if(t.kind==='video'){try{if(e.receiver&&'jitterBufferTarget' in e.receiver)e.receiver.jitterBufferTarget=60;if(e.receiver&&'playoutDelayHint' in e.receiver)e.receiver.playoutDelayHint=0.05}catch(x){}}
     if($('scr').srcObject!==rv)$('scr').srcObject=rv;if($('hAud').srcObject!==ra)$('hAud').srcObject=ra;
     $('scrC').classList.remove('hide');showMedia();tryPlay();
   };
@@ -573,7 +616,9 @@ async function answerOffer(d){
       if(!tr){const au=pc.getTransceivers().filter(t=>t.receiver&&t.receiver.track&&t.receiver.track.kind==='audio');tr=au[au.length-1]||null}
       if(tr){tr.direction='sendonly';S.mtx=tr}
     }catch(e){}
-    await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);
+    const ans=await pc.createAnswer();let sdp=ans.sdp;try{sdp=boostSdp(sdp)}catch(x){}
+    try{await pc.setLocalDescription({type:'answer',sdp})}catch(x){await pc.setLocalDescription(ans)}
+    await waitIce(pc);
     await S.db.collection('sig').doc(S.room+'_'+S.uid).update({answer:pc.localDescription.sdp});
     if(S.mt&&S.mtx)S.mtx.sender.replaceTrack(S.mt).catch(()=>{});
   }catch(e){}
@@ -700,8 +745,9 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeou
 $('bMic').onclick=stuMic;
 $('enl').onclick=()=>scBig(!$('scrC').classList.contains('big'));$('scr').onclick=()=>scBig(!$('scrC').classList.contains('big'));
 $('tShare').onclick=shareScreen;$('tMic').onclick=hostMic;$('unm').onclick=()=>{const a=$('hAud');
-  if(a.muted||a.paused){S.hmute=false;a.muted=false;a.play().then(()=>{S.needTap=false;$('unm').textContent='🔈 Mute'}).catch(()=>{S.needTap=true;$('unm').textContent='🔊 Tap to hear'})}
-  else{S.hmute=true;a.muted=true;$('unm').textContent='🔊 Unmute'}};
+  if(a.muted||a.paused){S.hmute=false;a.muted=false;a.play().then(()=>{S.needTap=false;sbSet($('unm'),'vol','Mute')}).catch(()=>{S.needTap=true;sbSet($('unm'),'vol','Tap to hear')})}
+  else{S.hmute=true;a.muted=true;sbSet($('unm'),'mute','Unmute')}};
+$('rot').onclick=scRotate;
 function theme(m){document.documentElement.dataset.theme=m;$('dm').checked=m==='dark';$('mode').textContent=m==='dark'?'☀️':'🌙';LS.set('pc-theme',m)}
 function pick(role,from){if(S.meeting){toast(MEETBUSY);return}S.from=from||'home';
   const h=role==='t';
@@ -716,16 +762,80 @@ theme(tm);
 $('mode').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('rHost').onclick=()=>pick('t');$('rAtt').onclick=()=>pick('s');
 $('jb').onclick=()=>{$('join').classList.add('hide');$(S.acct?'home':S.from==='welc'?'welc':'home').classList.remove('hide');document.body.classList.add('hm');$('dbnote').textContent=''};
+/* ---------- custom avatar creator (simple flat SVG people) ---------- */
+const AVD={
+ sk:['#f8dcc4','#f0c4a0','#d9a177','#b97b52','#8d5a3a','#5f3b26'],
+ hc:['#1c1b1f','#4a2f1d','#8a5a2b','#d2a94a','#b4492a','#9aa0a6'],
+ hd:[{w:23,t:23,b:69,s:0},{w:19,t:20,b:71,s:0},{w:22,t:23,b:70,s:1}],
+ hn:['Round','Oval','Square'],fn:['Smile','Happy','Calm','Glasses'],
+ hs:{m:['Short','Buzz','Curly','Side part','Bald'],f:['Long','Bob','Bun','Curly','Pixie']},bn:['None','Stubble','Mustache','Beard']
+};
+const avOK=c=>typeof c==='string'&&/^~[mf][0-5][0-2][0-3][0-4][0-5][0-3]$/.test(c);
+const avParse=c=>{const n=c.slice(2).split('').map(Number);return{g:c[1],sk:n[0],hd:n[1],fc:n[2],hr:n[3],hc:n[4],bd:n[5]}};
+const avCode=o=>'~'+o.g+o.sk+o.hd+o.fc+o.hr+o.hc+o.bd;
+function avShade(h,f){const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v+(f<0?v*f:(255-v)*f)))));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
+function avSvg(o){
+  const sk=AVD.sk[o.sk],hc=AVD.hc[o.hc],H=AVD.hd[o.hd],W=H.w,T=H.t,B=H.b,L=50-W,R=50+W,M=(T+B)/2;
+  const sh=avShade(sk,-.16),ink='#2a2326';
+  const cap=(up,dip,e)=>`<path d="M${L-1.5} ${e} C${L-3} ${T-up},${R+3} ${T-up},${R+1.5} ${e} C${R} ${T+dip},${L} ${T+dip},${L-1.5} ${e}Z" fill="${hc}"/>`;
+  let back='',front='';
+  if(o.g==='m'){
+    if(o.hr===0)front=cap(13,6,43);
+    else if(o.hr===1)front=cap(14,3,42);
+    else if(o.hr===2){front=cap(11,7,43)+[[L+1,T+7],[L+7,T+1],[50,T-3],[R-7,T+1],[R-1,T+7],[L-1,T+15],[R+1,T+15]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${hc}"/>`).join('')}
+    else if(o.hr===3)front=cap(13,6,43)+`<path d="M${L-1} 44 C${L} ${T-2},${50+6} ${T-4},${R+1} 38 C${R-4} 36,${L+10} 34,${L+16} 40 C${L+8} 38,${L+3} 40,${L-1} 46Z" fill="${hc}"/>`;
+  }else{
+    if(o.hr===0){back=`<path d="M${L-6} 90 L${L-6} 44 C${L-6} ${T-10},${R+6} ${T-10},${R+6} 44 L${R+6} 90Z" fill="${hc}"/>`;front=cap(12,6,44)+`<path d="M50 ${T-1} C${L+2} ${T+4},${L-1} 40,${L-2} 56 C${L+4} 46,${L+12} 40,50 ${T+8}Z" fill="${hc}"/>`}
+    else if(o.hr===1){back=`<path d="M${L-5} 64 L${L-5} 44 C${L-5} ${T-9},${R+5} ${T-9},${R+5} 44 L${R+5} 64 Q50 69 ${L-5} 64Z" fill="${hc}"/>`;front=cap(12,6,44)}
+    else if(o.hr===2){back=`<circle cx="50" cy="${T-8}" r="9" fill="${hc}"/>`;front=cap(10,7,43)}
+    else if(o.hr===3){back=`<ellipse cx="50" cy="${M-4}" rx="${W+11}" ry="${(B-T)/2+9}" fill="${hc}"/>`;front=cap(10,7,43)}
+    else front=cap(11,9,41)+`<path d="M${L-1} 42 C${L} ${T-2},${R+1} ${T-4},${R+1} 40 C${R-8} 34,${L+8} 36,${L+10} 40 C${L+6} 38,${L+2} 40,${L-1} 48Z" fill="${hc}"/>`;
+  }
+  const bcol=o.g==='m'&&o.bd===3;
+  let bd='';
+  if(o.g==='m'){
+    if(o.bd===1)bd=`<path d="M${L+1} 50 Q${L} ${B+1} 50 ${B+2} Q${R} ${B+1} ${R-1} 50 Q${R-5} 55 56 56 Q50 53 44 56 Q${L+5} 55 ${L+1} 50Z" fill="${hc}" opacity=".28"/>`;
+    else if(o.bd===2)bd=`<path d="M42.5 55.5 Q46.5 52 50 54.2 Q53.5 52 57.5 55.5 Q53.5 57 50 56 Q46.5 57 42.5 55.5Z" fill="${hc}"/>`;
+    else if(o.bd===3)bd=`<path d="M${L} 48 Q${L-1} ${B+3} 50 ${B+5} Q${R+1} ${B+3} ${R} 48 Q${R-3} 57 57 56 Q50 53 43 56 Q${L+3} 57 ${L} 48Z" fill="${hc}"/>`;
+  }
+  const mc=bcol?'#f1d2c7':'#7a3b33';
+  const br=y=>`<path d="M36.5 ${y+1.5} Q41.5 ${y-1.5} 46.5 ${y}M53.5 ${y} Q58.5 ${y-1.5} 63.5 ${y+1.5}" stroke="${hc}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  let face='';
+  if(o.fc===0)face=br(41)+`<circle cx="41.5" cy="47.5" r="2" fill="${ink}"/><circle cx="58.5" cy="47.5" r="2" fill="${ink}"/><path d="M43.5 58 Q50 64 56.5 58" stroke="${mc}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  else if(o.fc===1)face=br(40)+`<path d="M38 48.5 Q41.5 44 45 48.5M55 48.5 Q58.5 44 62 48.5" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M42.5 56.5 Q50 69 57.5 56.5Z" fill="#7a2a33"/><path d="M44.5 57.2 Q50 59.2 55.5 57.2 Q50 60.6 44.5 57.2Z" fill="#fff"/>`;
+  else if(o.fc===2)face=br(42)+`<circle cx="41.5" cy="48" r="1.9" fill="${ink}"/><circle cx="58.5" cy="48" r="1.9" fill="${ink}"/><path d="M45 59.5 Q50 61 55 59.5" stroke="${mc}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  else face=br(39)+`<circle cx="41.5" cy="47.5" r="1.9" fill="${ink}"/><circle cx="58.5" cy="47.5" r="1.9" fill="${ink}"/><rect x="34.5" y="42" width="14" height="11" rx="4" fill="#fff" fill-opacity=".22" stroke="${ink}" stroke-width="1.8"/><rect x="51.5" y="42" width="14" height="11" rx="4" fill="#fff" fill-opacity=".22" stroke="${ink}" stroke-width="1.8"/><path d="M48.5 46.5 Q50 45 51.5 46.5" stroke="${ink}" stroke-width="1.6" fill="none"/><path d="M44.5 58.5 Q50 63 55.5 58.5" stroke="${mc}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const headEl=H.s?`<rect x="${L}" y="${T}" width="${2*W}" height="${B-T}" rx="14" fill="${sk}"/>`:`<ellipse cx="50" cy="${M}" rx="${W}" ry="${(B-T)/2}" fill="${sk}"/>`;
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true"><rect width="100" height="100" fill="#dbe6fb"/>${back}<path d="M12 100 C12 82 28 75 50 75 C72 75 88 82 88 100Z" fill="#2c4a86"/><rect x="43" y="62" width="14" height="19" rx="5" fill="${sh}"/><path d="M41 76 L50 87 L59 76 L55 74 L50 80 L45 74Z" fill="#fff" opacity=".92"/><circle cx="${L-.5}" cy="49" r="4.6" fill="${sk}"/><circle cx="${R+.5}" cy="49" r="4.6" fill="${sk}"/>${headEl}<path d="M50 49.5 Q47.4 54 50.6 54.6" stroke="${sh}" stroke-width="1.6" fill="none" stroke-linecap="round"/>${bd}${face}${front}</svg>`;
+}
+
 function paintAv(el,pic,av,name){
   el.textContent='';el.style.background='';
   if(typeof pic==='string'&&pic.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=pic;im.style.cssText='width:100%;height:100%;object-fit:cover';el.append(im)}
+  else if(avOK(av)){el.innerHTML=avSvg(avParse(av));el.style.background='transparent'}
   else if(av){el.textContent=av;el.style.background='var(--bg)'}
   else el.textContent=name?String(name)[0].toUpperCase():'👤';
 }
 function paintMe(){const n=S.name||$('name').value.trim();paintAv($('me'),S.pic,S.av,n);paintAv($('mePrev'),S.pic,S.av,n)}
 function saveProfile(){LS.set('pc-pic',S.pic||'');LS.set('pc-av',S.av||'');paintMe();if(S.db&&S.room&&S.name&&S.role==='s')sync(true)}
 S.pic=LS.get('pc-pic')||'';S.av=LS.get('pc-av')||'';
-['🦊','🐼','🦁','🐯','🐸','🐙','🦄','🐧','🚀','⚡','🎧','🌟','🦉','🐢','🎮'].forEach(a=>{const b=document.createElement('button');b.className='g';b.style.cssText='font-size:22px;padding:8px';b.textContent=a;b.onclick=()=>{S.av=a;S.pic='';saveProfile()};$('avg').append(b)});
+let AVS=avOK(S.av)?avParse(S.av):{g:'m',sk:1,hd:0,fc:0,hr:0,hc:1,bd:0};
+function avBuild(){
+  const box=$('avg');box.textContent='';
+  const set=o=>{AVS=o;S.av=avCode(o);S.pic='';saveProfile();avBuild()};
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+  const grp=(label,cols)=>{const g=el('div','avl',label),r=el('div','avr');r.style.gridTemplateColumns='repeat('+cols+',1fr)';box.append(g,r);return r};
+  const thumb=(r,o,label,on,fn)=>{const b=el('button','avo'+(on?' on':''));b.type='button';b.title=label;b.setAttribute('aria-label',label);const c=el('span','avc');c.innerHTML=avSvg(o);b.append(c,el('span','avt',label));b.onclick=fn;r.append(b)};
+  const sw=(r,col,label,on,fn)=>{const b=el('button','avs'+(on?' on':''));b.type='button';b.title=label;b.setAttribute('aria-label',label);b.style.background=col;b.onclick=fn;r.append(b)};
+  const gr=grp('Gender',2);[['m','Male'],['f','Female']].forEach(([k,t])=>{const b=el('button','avg2'+(AVS.g===k?' on':''),t);b.type='button';b.onclick=()=>set({...AVS,g:k,bd:k==='f'?0:AVS.bd});gr.append(b)});
+  const sr=grp('Skin colour',6);AVD.sk.forEach((c,i)=>sw(sr,c,'Skin '+(i+1),AVS.sk===i,()=>set({...AVS,sk:i})));
+  const hr=grp('Head shape',3);AVD.hn.forEach((t,i)=>thumb(hr,{...AVS,hd:i},t,AVS.hd===i,()=>set({...AVS,hd:i})));
+  const fr=grp('Face',4);AVD.fn.forEach((t,i)=>thumb(fr,{...AVS,fc:i},t,AVS.fc===i,()=>set({...AVS,fc:i})));
+  const hs=grp('Hair',5);AVD.hs[AVS.g].forEach((t,i)=>thumb(hs,{...AVS,hr:i},t,AVS.hr===i,()=>set({...AVS,hr:i})));
+  const cr=grp('Hair colour',6);AVD.hc.forEach((c,i)=>sw(cr,c,'Hair colour '+(i+1),AVS.hc===i,()=>set({...AVS,hc:i})));
+  if(AVS.g==='m'){const br=grp('Facial hair',4);AVD.bn.forEach((t,i)=>thumb(br,{...AVS,bd:i},t,AVS.bd===i,()=>set({...AVS,bd:i})))}
+}
+avBuild();
 const menu=o=>{$('menu').classList.toggle('hide',!o);$('menuB').classList.toggle('hide',!o)};
 $('mnu').onclick=()=>menu(true);$('me').onclick=()=>menu(true);$('mx').onclick=()=>menu(false);$('menuB').onclick=()=>menu(false);
 $('upl').onclick=()=>$('fil').click();$('rmv').onclick=()=>{S.pic='';S.av='';saveProfile()};

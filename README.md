@@ -29,7 +29,7 @@ add a Render Disk (paid) mounted at /var/data and set DATA_DIR=/var/data, or hos
 
 ## What the server enforces
 - Passwords are hashed (scrypt). Login and signup are rate limited.
-- Only logged-in Host or Both accounts can create classes. Only a class's host can change it.
+- Anyone can create a class, with or without an account (guests host too). Only a class's host can change it.
 - Class passwords and invite links are checked on the server; the hashes are never sent to students.
 - Students in a waiting room can't see chat or the screen share until admitted.
 - Students can only write their own attendance row. The chat teacher flag can't be faked.
