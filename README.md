@@ -46,3 +46,5 @@ add a Render Disk (paid) mounted at /var/data and set DATA_DIR=/var/data, or hos
 
 ## Look and feel
 Buttons and input fields use a Liquid Glass style (clear in light mode, dark-tinted in dark mode); the rest of the page keeps its flat look. Attendants get a confirmation pop-up before leaving a class (Leave, Back, End class, and the waiting room / lobby Back buttons).
+
+The welcome, log in and role screens use a soft glass look: a corner ribbon on each card, pill-shaped fields, a sun/moon switch in the header and a light-mode background with swooshes, dots and a graduation cap. Dark mode keeps its black, grey and white colours.

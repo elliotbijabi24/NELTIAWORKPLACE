@@ -172,12 +172,140 @@ button.dfo svg{display:block;width:100%;height:100%}
 .avw.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .35s ease,opacity .3s ease,visibility 0s}
 .avw>.avi{overflow:hidden;min-height:0}
 @media (prefers-reduced-motion:reduce){.avw,.avw.open,#avt .chev{transition:none}}
+
+/* =====================================================================
+   Redesign: soft glass cards, pill fields, corner ribbons, sun/moon switch.
+   Light mode gets the new blue look. Dark mode keeps its black / grey / white
+   colours exactly; only shapes and layout change there.
+   ===================================================================== */
+:root{--rb1:#9cc4fa;--rb2:#0a62e8;--navy:#0b2a8f;--line:#8fb0e0}
+:root[data-theme="dark"]{--rb1:rgba(255,255,255,.14);--rb2:rgba(255,255,255,.3);--navy:#fff;--line:rgba(255,255,255,.4)}
+
+/* ---- background decoration (light mode only) ---- */
+#deco{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none}
+body:has(#welc:not(.hide)) #deco,body:has(#auth:not(.hide)) #deco,body:has(#home:not(.hide)) #deco{display:block}
+:root[data-theme="dark"] #deco{display:none!important}
+body:has(#welc:not(.hide)),body:has(#auth:not(.hide)),body:has(#home:not(.hide)){background:linear-gradient(165deg,#f9fbff 0%,#eaf2ff 55%,#dfeafd 100%)}
+:root[data-theme="dark"] body:has(#welc:not(.hide)),:root[data-theme="dark"] body:has(#auth:not(.hide)),:root[data-theme="dark"] body:has(#home:not(.hide)){background:#0e0e0f}
+.dc{position:absolute;display:block}
+.dc-sw1{left:0;top:0;width:min(48vw,660px);height:min(28vw,380px)}
+.dc-sw2{right:0;bottom:0;width:min(62vw,860px);height:min(35vw,480px)}
+.dc-d{width:84px;height:84px}.dc-d1{left:4%;top:19%}.dc-d2{right:3%;bottom:11%}
+.dc-cap{left:-2%;top:33%;width:min(26vw,330px);opacity:.5;filter:blur(1.2px)}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(12px,9px)}}
+.dc-sw1,.dc-sw2{animation:drift 14s ease-in-out infinite alternate}.dc-sw2{animation-delay:-6s}
+@media (max-width:620px){.dc-cap,.dc-d1{display:none}.dc-d{width:60px;height:60px}}
+
+/* ---- header controls ---- */
+.hr{gap:10px}.hdr{margin-right:calc(50% - 50vw + 22px)}@media (max-width:940px){.hdr{margin-right:0}}
+.vsep{width:1.5px;height:34px;border-radius:2px;background:rgba(70,110,190,.3);margin:0 6px;flex:none}
+:root[data-theme="dark"] .vsep{background:rgba(255,255,255,.3)}
+#me{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 18px rgba(40,90,200,.18)}
+:root:not([data-theme="dark"]) #me{background:#fff;color:var(--navy);border:1px solid rgba(150,185,235,.55)}
+.av .pi{width:54%;height:54%;fill:currentColor;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+#mnu{width:46px;height:46px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+#mnu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round}
+:root:not([data-theme="dark"]) #mnu{background:#fff;color:var(--navy);border:1px solid rgba(150,185,235,.55);box-shadow:0 6px 18px rgba(40,90,200,.18)}
+#mode.tgl{position:relative;width:90px;height:46px;padding:0;flex:none;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+:root:not([data-theme="dark"]) #mode.tgl{background:rgba(255,255,255,.82);border:1px solid rgba(150,185,235,.6);box-shadow:0 6px 18px rgba(40,90,200,.16)}
+#mode .kn{position:absolute;top:4px;left:4px;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#2ba3ff,#0a5fe6);box-shadow:0 4px 12px rgba(10,98,232,.5);transition:transform .32s cubic-bezier(.4,0,.2,1)}
+#mode .tk{position:relative;z-index:1;width:45px;height:46px;display:flex;align-items:center;justify-content:center;transition:color .25s}
+#mode .tk svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mode .sun{color:#fff}#mode .moon{color:#6d84ad}
+:root[data-theme="dark"] #mode .kn{transform:translateX(44px);background:var(--acf);box-shadow:0 4px 14px rgba(255,255,255,.25)}
+:root[data-theme="dark"] #mode .sun{color:#a8a8ad}:root[data-theme="dark"] #mode .moon{color:#000}
+#mode:active{transform:scale(.96)}
+
+/* ---- brand ---- */
+.brand{margin:10px 0 26px}
+.logo{width:74px;height:74px;border-radius:23px;margin:0 auto 14px;background:linear-gradient(160deg,#27a8ff,#0a5fe6);box-shadow:0 14px 30px rgba(10,98,232,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+.logo svg{width:38px;height:13px}
+.bline{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,26px)}
+.bline>i{flex:1;max-width:170px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--line))}
+.bline>i:last-child{transform:scaleX(-1)}
+.bt{flex:none}
+.brand .bn{font-size:clamp(42px,10vw,60px);font-weight:900;letter-spacing:1px;line-height:1}
+.brand .bw{font-size:clamp(12px,2.6vw,15px);letter-spacing:.62em;margin-right:-.62em;margin-top:6px;font-weight:700}
+:root:not([data-theme="dark"]) .brand .bn,:root:not([data-theme="dark"]) .brand .bw{color:var(--navy)}
+
+/* ---- cards: corner ribbon replaces the old left stripe ---- */
+.wc,#auth,.role{border-radius:28px}
+:root:not([data-theme="dark"]) .wc,:root:not([data-theme="dark"]) #auth{background:rgba(255,255,255,.9);border:1px solid #dbe7f8;border-top:1px solid #dbe7f8;box-shadow:0 22px 50px rgba(40,90,200,.15)}
+.wc::before,#auth::before,.role::before{left:auto;bottom:auto;top:0;right:0;width:112px;height:70px;border-radius:0;background:radial-gradient(ellipse 100% 100% at 100% 0,var(--rb2) 0 98%,transparent 100%);z-index:0;pointer-events:none}
+.wc::after,#auth::after,.role::after{content:'';position:absolute;top:0;right:0;width:150px;height:98px;background:radial-gradient(ellipse 100% 100% at 100% 0,var(--rb1) 0 98%,transparent 100%);z-index:0;pointer-events:none}
+.wc::before,#auth::before,.role::before{z-index:1}
+.role::before{width:58px;height:36px}.role::after{width:84px;height:54px}
+:root[data-theme="dark"] .wc::before,:root[data-theme="dark"] #auth::before{background:radial-gradient(ellipse 100% 100% at 100% 0,var(--rb2) 0 98%,transparent 100%)}
+.wc>*,#auth>*{position:relative;z-index:2}
+#welc{max-width:560px}
+.wc{padding:26px 28px 26px}
+.wh{gap:0;margin-bottom:16px}
+.wt{width:70px;height:70px;border-radius:20px}.wt svg{width:52px;height:52px}
+:root:not([data-theme="dark"]) .wt{background:#dbe8fb}
+.wh>div{margin-left:18px;padding-left:18px;border-left:2px solid var(--navy)}
+.wh h2{font-size:24px;line-height:1.15}
+:root:not([data-theme="dark"]) .wh h2{color:var(--navy)}
+.wh small{font-size:15px;display:block;margin-top:3px}
+
+/* ---- pill fields ---- */
+.fi input{height:56px;margin:9px 0;border-radius:999px;padding:0 22px 0 68px;font-size:16px;font-weight:600;letter-spacing:.5px}
+.fi .ic{left:24px;width:22px;height:22px;z-index:1}
+.fi::after{content:'';position:absolute;left:55px;top:50%;height:26px;width:1.5px;border-radius:2px;transform:translateY(-50%);background:var(--navy);opacity:.2;pointer-events:none}
+:root:not([data-theme="dark"]) .fi .ic{color:#34507f}
+:root:not([data-theme="dark"]) .fi input{background:linear-gradient(180deg,#fff,#f2f7fd);border:1.5px solid #cfdbec;color:#1b3257;box-shadow:inset 0 1px 2px rgba(30,70,140,.07),0 3px 10px rgba(40,90,200,.07)}
+:root:not([data-theme="dark"]) .fi input::placeholder{color:#5f7596;letter-spacing:.9px;opacity:1}
+#auth input[type=text],#auth input[type=password]{border-radius:999px;height:54px;padding:0 22px;margin:8px 0;font-weight:600}
+:root:not([data-theme="dark"]) #auth input[type=text],:root:not([data-theme="dark"]) #auth input[type=password]{background:linear-gradient(180deg,#fff,#f2f7fd);border:1.5px solid #cfdbec;color:#1b3257}
+#auth h2{font-size:24px}:root:not([data-theme="dark"]) #auth h2{color:var(--navy)}
+
+/* ---- buttons ---- */
+button.go2{height:60px;font-size:20px;font-weight:600;letter-spacing:.2px;margin-top:6px}
+button.go2 .ic{width:24px;height:24px;stroke-width:2.2;transition:transform .2s}
+button.go2:hover .ic{transform:translateX(5px)}
+:root:not([data-theme="dark"]) button.go2,:root:not([data-theme="dark"]) #ago{background:linear-gradient(180deg,#1b88fb,#0655d5);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 28px rgba(8,90,220,.36)}
+#ago{height:54px;padding:0 34px;font-size:16px}
+#aback{height:54px;padding:0 26px}
+:root:not([data-theme="dark"]) #wlog,:root:not([data-theme="dark"]) #wsign,:root:not([data-theme="dark"]) .pl,:root:not([data-theme="dark"]) #aback{background:rgba(255,255,255,.8);color:var(--navy);border:1.5px solid #7fb1f3;box-shadow:inset 0 1px 0 #fff,0 7px 18px rgba(40,90,200,.1)}
+#welc .row button.g#wlog,#welc .row button.g#wsign{padding:12px 30px;font-size:16px;font-weight:600;gap:10px}
+.orl{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px auto 16px;max-width:380px;font-weight:500;color:var(--tx)}
+.orl i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}.orl i:last-child{transform:scaleX(-1)}
+.wfoot{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:16px}
+button.pl{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 30px;font-size:16px;font-weight:600;max-width:100%}
+button.pl .ic{width:22px;height:22px;stroke-width:2}
+button.g.hw{display:inline-flex;align-items:center;gap:12px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:16px;font-weight:600;padding:6px 10px}
+:root:not([data-theme="dark"]) button.g.hw{color:var(--navy)}
+button.hw .sq{width:26px;height:26px;border:2px solid currentColor;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;line-height:1}
+button.hw:hover .sq{background:color-mix(in srgb,currentColor 12%,transparent)}
+
+/* ---- home role cards ---- */
+.role{box-shadow:0 18px 40px rgba(40,90,200,.13)}
+.role>*{position:relative;z-index:2}
+#home .q{margin:6px 0 20px}
+:root:not([data-theme="dark"]) #home .q{color:var(--navy)}
+
+#welc .brand .bn{font-size:clamp(42px,10vw,60px)}
+body:has(#welc:not(.hide)),body:has(#auth:not(.hide)),body:has(#home:not(.hide)){background-attachment:fixed;background-repeat:no-repeat;min-height:100vh}
+/* ---- entrance motion ---- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#welc:not(.hide) .brand,#home:not(.hide) .brand{animation:rise .5s ease both}
+#welc:not(.hide) .wc,#auth:not(.hide){animation:rise .55s .08s ease both}
+#home:not(.hide) .role{animation:rise .55s .1s ease both}#home:not(.hide) .role.r2{animation-delay:.18s}
+@media (prefers-reduced-motion:reduce){.dc-sw1,.dc-sw2,#welc .brand,#welc .wc,#auth,#home .brand,#home .role{animation:none!important}#mode .kn{transition:none}}
+@media (max-width:480px){.wc::before,#auth::before{width:50px;height:32px}.wc::after,#auth::after{width:76px;height:48px}}
+@media (max-width:420px){.wc{padding:22px 18px}.wt{width:58px;height:58px}.wt svg{width:44px;height:44px}.wh h2{font-size:20px}.fi input{height:52px;padding-left:62px}.fi::after{left:51px}.fi .ic{left:20px}.vsep{margin:0 2px}#mode.tgl{width:82px}#mode .tk{width:41px}#mode .kn{width:36px}:root[data-theme="dark"] #mode .kn{transform:translateX(40px)}}
 </style>
 </head>
 <body class="hm">
 <div id="load"><div class="dots"><i></i><i></i><i></i><i></i></div><div style="text-align:center"><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div></div>
+<div id="deco" aria-hidden="true">
+<svg class="dc dc-sw1" viewBox="0 0 520 300" preserveAspectRatio="none"><defs><linearGradient id="dg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8db8f9"/><stop offset="1" stop-color="#d9e8ff" stop-opacity="0"/></linearGradient></defs><path d="M0 0H430C380 60 330 72 270 112C190 166 120 150 60 232C36 264 16 290 0 300Z" fill="url(#dg1)"/></svg>
+<svg class="dc dc-sw2" viewBox="0 0 640 360" preserveAspectRatio="none"><defs><linearGradient id="dg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db8f9"/><stop offset="1" stop-color="#d9e8ff" stop-opacity="0"/></linearGradient></defs><path d="M640 0C590 42 560 120 470 172C380 222 300 206 220 272C170 312 120 346 60 360H640Z" fill="url(#dg2)"/></svg>
+<svg class="dc dc-d dc-d1" viewBox="0 0 72 72"><defs><pattern id="dp" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.6" fill="#9dbcf0"/></pattern></defs><rect width="72" height="72" fill="url(#dp)"/></svg>
+<svg class="dc dc-d dc-d2" viewBox="0 0 72 72"><rect width="72" height="72" fill="url(#dp)"/></svg>
+<svg class="dc dc-cap" viewBox="0 0 300 350"><polygon points="150,36 292,98 150,160 8,98" fill="#7aa2e6"/><path d="M58 130V184C58 208 100 226 150 226C200 226 242 208 242 184V130L150 168Z" fill="#6790dc"/><path d="M268 106V196" stroke="#6790dc" stroke-width="5" stroke-linecap="round"/><rect x="259" y="192" width="18" height="38" rx="5" fill="#6790dc"/><rect x="22" y="262" width="256" height="30" rx="6" fill="#9dbcef"/><rect x="6" y="294" width="286" height="30" rx="6" fill="#86a9e8"/><path d="M34 277H262M20 309H278" stroke="#c9dbf8" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
 <main>
-<div class="hdr"><h1 class="hbtn" id="homeBtn" role="button" tabindex="0" aria-label="Back to home" title="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>NELTIA WORKPLACE</span></h1><div class="hr"><span class="av" id="me"></span><button class="g" id="mode">🌙</button><button class="g" id="mnu" aria-label="Menu">☰</button></div></div>
+<div class="hdr"><h1 class="hbtn" id="homeBtn" role="button" tabindex="0" aria-label="Back to home" title="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>NELTIA WORKPLACE</span></h1><div class="hr"><span class="av" id="me"></span><i class="vsep"></i><button class="g tgl" id="mode" type="button" aria-label="Switch between light and dark mode" aria-pressed="false"><i class="kn"></i><span class="tk sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span><span class="tk moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></span></button><button class="g" id="mnu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
 <p class="s">Your front camera is used only to detect presence. Video is never shown, saved or sent.</p>
 
 <div id="menuB" class="hide" style="position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.4)"></div>
@@ -199,11 +327,11 @@ button.dfo svg{display:block;width:100%;height:100%}
   <button id="ex" class="g" style="width:100%;border-color:var(--ab);color:var(--ab)">🚪 Exit</button>
 </aside>
 <div id="welc" class="hide">
-  <div class="brand"><div class="logo"><svg viewBox="0 0 64 16" width="44" height="11" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><circle cx="40" cy="8" r="6"/><circle cx="56" cy="8" r="6"/></svg></div><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div>
-  <div class="card wc"><div class="wh"><span class="wt"><svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="32" rx="5" fill="none" stroke="#1d4fc4" stroke-width="3"/><path d="M22 52h20M32 44v8" stroke="#1d4fc4" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="26" r="5" fill="#17306b"/><path d="M15 38c0-5 4-7 9-7s9 2 9 7z" fill="#17306b"/><circle cx="40" cy="27" r="4" fill="#7c5cff"/><path d="M34 38c0-4 2-6 6-6s7 2 7 6z" fill="#7c5cff"/></svg></span><div><h2>Have a class code?</h2><small>Join your class in seconds.</small></div></div><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3L8 21M16 3l-2 18"/></svg><input type="text" id="wcode" placeholder="Enter class code" maxlength="8" style="text-transform:uppercase"></div><div class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="text" id="wpw" placeholder="Class password" maxlength="20" autocomplete="off"></div><div class="row"><button id="wjoin" class="go2" style="width:100%">Go to class <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
-  <div class="mu" style="text-align:center;margin:14px 0 8px">or</div>
+  <div class="brand"><div class="logo"><svg viewBox="0 0 48 16" width="38" height="13" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="24" cy="8" r="5.5"/><circle cx="40" cy="8" r="5.5"/></svg></div><div class="bline"><i></i><div class="bt"><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div><i></i></div></div>
+  <div class="card wc"><div class="wh"><span class="wt"><svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="32" rx="5" fill="none" stroke="#1d4fc4" stroke-width="3"/><path d="M22 52h20M32 44v8" stroke="#1d4fc4" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="26" r="5" fill="#17306b"/><path d="M15 38c0-5 4-7 9-7s9 2 9 7z" fill="#17306b"/><circle cx="40" cy="27" r="4" fill="#7c5cff"/><path d="M34 38c0-4 2-6 6-6s7 2 7 6z" fill="#7c5cff"/></svg></span><div><h2>Have a class code?</h2><small>Join your class in seconds.</small></div></div><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5v14M7 5v14M10.5 5v14M14 5v14M17 5v14M20 5v14"/></svg><input type="text" id="wcode" placeholder="Enter class code" maxlength="8" style="text-transform:uppercase"></div><div class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="text" id="wpw" placeholder="Class password" maxlength="20" autocomplete="off"></div><div class="row"><button id="wjoin" class="go2" style="width:100%">Go to class <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  <div class="orl"><i></i><span>or</span><i></i></div>
   <div class="row" style="justify-content:center;margin-top:0"><button class="g" id="wlog"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg> Log in</button><button class="g" id="wsign"><svg class="ic" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-7 8-7M19 8v6M16 11h6"/></svg> Sign up</button></div>
-  <div style="text-align:center;margin-top:14px"><button class="g" id="wskip" style="border:0">Continue without an account →</button><br><button class="g" id="wg" style="border:0;margin-top:6px">📖 How to use</button></div>
+  <div class="wfoot"><button class="g pl" id="wskip" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12h8"/></svg><span>Continue without an account</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="g hw" id="wg" type="button"><span class="sq" aria-hidden="true">?</span><span>How to use</span></button></div>
 </div>
 <div id="auth" class="card hide"><h2 id="at">Log in</h2>
   <input type="text" id="an" placeholder="Your name" maxlength="30" class="hide">
@@ -214,7 +342,7 @@ button.dfo svg{display:block;width:100%;height:100%}
   <div class="row"><button id="ago">Log in</button><button class="g" id="aback">← Back</button></div>
   <div class="mu" style="margin-top:10px">Your account is saved on the server and your password is stored hashed, never in plain text.</div></div>
 <div id="home" class="hide">
-  <div class="brand"><div class="logo"><svg viewBox="0 0 64 16" width="44" height="11" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="24" cy="8" r="6"/><circle cx="40" cy="8" r="6"/><circle cx="56" cy="8" r="6"/></svg></div><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div>
+  <div class="brand"><div class="logo"><svg viewBox="0 0 48 16" width="38" height="13" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="24" cy="8" r="5.5"/><circle cx="40" cy="8" r="5.5"/></svg></div><div class="bline"><i></i><div class="bt"><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div><i></i></div></div>
   <h2 class="q" id="hq">Are you a…</h2>
   <button class="role r1" id="rHost"><span class="ri"><svg viewBox="0 0 64 64"><rect x="26" y="12" width="30" height="24" rx="2" fill="none" stroke="#1d4fc4" stroke-width="3"/><path d="M32 20h18M32 26h12" stroke="#7da2f0" stroke-width="3" stroke-linecap="round"/><path d="M42 40l-10-8" stroke="#1d4fc4" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="22" r="7" fill="#17306b"/><path d="M6 54v-8c0-6 5-10 14-10s11 3 12 6l-6 6v6z" fill="#17306b"/><path d="M20 36l-3 6 3 7 3-7z" fill="#5b8cff"/><path d="M20 36l-4 1 4 5 4-5z" fill="#fff"/></svg></span><span class="tx"><b>Host</b><small>Teacher</small><em>Start a class, share your screen and see who is present.</em></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
   <button class="role r2" id="rAtt"><span class="ri"><svg viewBox="0 0 64 64"><circle cx="24" cy="22" r="9" fill="#2a1f6b"/><path d="M6 52c0-10 7-16 18-16s18 6 18 16z" fill="#2a1f6b"/><circle cx="46" cy="26" r="7" fill="#4b3aa8"/><path d="M36 52c0-8-1-12-5-15 4-3 9-4 14-3 8 1 14 6 14 18z" fill="#4b3aa8"/></svg></span><span class="tx"><b>Attendant</b><small>Student</small><em>Join with your class code and take part.</em></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
@@ -781,7 +909,7 @@ $('tShare').onclick=shareScreen;$('tMic').onclick=hostMic;$('unm').onclick=()=>{
   if(a.muted||a.paused){S.hmute=false;a.muted=false;a.play().then(()=>{S.needTap=false;sbSet($('unm'),'vol','Mute')}).catch(()=>{S.needTap=true;sbSet($('unm'),'vol','Tap to hear')})}
   else{S.hmute=true;a.muted=true;sbSet($('unm'),'mute','Unmute')}};
 $('rot').onclick=scRotate;
-function theme(m){document.documentElement.dataset.theme=m;$('dm').checked=m==='dark';$('mode').textContent=m==='dark'?'☀️':'🌙';LS.set('pc-theme',m)}
+function theme(m){document.documentElement.dataset.theme=m;$('dm').checked=m==='dark';$('mode').setAttribute('aria-pressed',String(m==='dark'));LS.set('pc-theme',m)}
 function pick(role,from){if(S.meeting){toast(MEETBUSY);return}S.from=from||'home';
   const h=role==='t';
   if(h){hostOpen();return}
@@ -848,7 +976,8 @@ function paintAv(el,pic,av,name){
   if(typeof pic==='string'&&pic.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=pic;im.style.cssText='width:100%;height:100%;object-fit:cover';el.append(im)}
   else if(avOK(av)){el.innerHTML=avSvg(avParse(av));el.style.background='transparent'}
   else if(av){el.textContent=av;el.style.background='var(--bg)'}
-  else el.textContent=name?String(name)[0].toUpperCase():'👤';
+  else if(name)el.textContent=String(name)[0].toUpperCase();
+  else el.innerHTML='<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';
 }
 function paintMe(){const n=S.name||$('name').value.trim();paintAv($('me'),S.pic,S.av,n);paintAv($('mePrev'),S.pic,S.av,n)}
 function saveProfile(){LS.set('pc-pic',S.pic||'');LS.set('pc-av',S.av||'');paintMe();dfBuild();if(S.db&&S.room&&S.name&&S.role==='s')sync(true)}
