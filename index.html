@@ -155,7 +155,7 @@ button.go2{display:flex;align-items:center;justify-content:center;gap:8px;paddin
 :root[data-theme="dark"] #lvY{color:#fff}
 :root[data-theme="dark"] .bar2 .lv{color:#fff}
 :root[data-theme="dark"] .mi{background:rgba(255,255,255,.14)}
-:root[data-theme="dark"] input::placeholder{color:#c9c9ce;opacity:1}
+:root[data-theme="dark"] input::placeholder{color:#c9c9ce;opacity:1;text-transform:none!important}
 
 /* ===== Header title = back / home button on every inner page ===== */
 .hdr h1.hbtn{display:none;align-items:center;gap:8px;margin:0;padding:6px 14px 6px 10px;font-size:15px;letter-spacing:.6px;white-space:nowrap;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:999px;border:1px solid var(--gbd);background:var(--gf);color:var(--ac);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);transition:transform .15s}
@@ -253,7 +253,7 @@ body:has(#welc:not(.hide)),body:has(#auth:not(.hide)),body:has(#home:not(.hide))
 .fi::after{content:'';position:absolute;left:55px;top:50%;height:26px;width:1.5px;border-radius:2px;transform:translateY(-50%);background:var(--navy);opacity:.2;pointer-events:none}
 :root:not([data-theme="dark"]) .fi .ic{color:#34507f}
 :root:not([data-theme="dark"]) .fi input{background:linear-gradient(180deg,#fff,#f2f7fd);border:1.5px solid #cfdbec;color:#1b3257;box-shadow:inset 0 1px 2px rgba(30,70,140,.07),0 3px 10px rgba(40,90,200,.07)}
-:root:not([data-theme="dark"]) .fi input::placeholder{color:#5f7596;letter-spacing:.9px;opacity:1}
+:root:not([data-theme="dark"]) .fi input::placeholder{color:#5f7596;letter-spacing:.9px;opacity:1;text-transform:none!important}
 #auth input[type=text],#auth input[type=password]{border-radius:999px;height:54px;padding:0 22px;margin:8px 0;font-weight:600}
 :root:not([data-theme="dark"]) #auth input[type=text],:root:not([data-theme="dark"]) #auth input[type=password]{background:linear-gradient(180deg,#fff,#f2f7fd);border:1.5px solid #cfdbec;color:#1b3257}
 #auth h2{font-size:24px}:root:not([data-theme="dark"]) #auth h2{color:var(--navy)}
@@ -305,6 +305,16 @@ body:has(#welc:not(.hide)),body:has(#auth:not(.hide)),body:has(#home:not(.hide))
 :root[data-theme="dark"] .wc,:root[data-theme="dark"] #auth,:root[data-theme="dark"] .role{background:#19191b;border-color:#303034;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 :root[data-theme="dark"] #welc input,:root[data-theme="dark"] #auth input{background:#222225;border-color:#3a3a3f;box-shadow:none}
 .logd summary{cursor:pointer;font-weight:700}.logd[open] summary{margin-bottom:8px}.logd ul{max-height:220px;overflow:auto}
+
+/* ===== Inputs: flat frosted glass ===== */
+:root{--in-bg:rgba(255,255,255,.62);--in-bd:rgba(30,70,130,.14);--in-tx:#14294a;--in-ph:#6b7f9e;--in-hi:rgba(255,255,255,.9)}
+:root[data-theme="dark"]{--in-bg:rgba(255,255,255,.055);--in-bd:rgba(255,255,255,.11);--in-tx:#f3f3f5;--in-ph:#9a9aa2;--in-hi:rgba(255,255,255,.07)}
+:root:root input:is([type=text],[type=password],[type=email],[type=number],[type=datetime-local],[type=search],:not([type])),:root:root select,:root:root textarea{background:var(--in-bg)!important;border:1px solid var(--in-bd)!important;color:var(--in-tx);border-radius:14px!important;box-shadow:inset 0 1px 0 var(--in-hi)!important;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);font-weight:500;transition:border-color .15s,box-shadow .15s,background-color .15s}
+:root:root input::placeholder,:root:root textarea::placeholder{color:var(--in-ph)!important;font-weight:500;letter-spacing:0;opacity:1;text-transform:none!important}
+:root:root input:is([type=text],[type=password],[type=email],[type=number],[type=datetime-local],[type=search],:not([type])):focus,:root:root select:focus,:root:root textarea:focus{outline:0;border-color:var(--acf)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acf) 18%,transparent)!important}
+.fi input{height:52px;padding-left:50px}
+.fi .ic{left:18px;width:20px;height:20px}
+.fi::after{display:none}
 </style>
 </head>
 <body class="hm">
