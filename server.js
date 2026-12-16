@@ -4,7 +4,7 @@ const express=require('express'),{WebSocketServer}=require('ws');
 const PORT=+process.env.PORT||3000,DIR=process.env.DATA_DIR||path.join(__dirname,'data'),F=path.join(DIR,'db.json');
 fs.mkdirSync(DIR,{recursive:true});
 
-/* Accounts and classes are saved in DATA_DIR. Live data (students, chat, signaling) stays in memory. */
+/* Accounts and meetings are saved in DATA_DIR. Live data (students, chat, signaling) stays in memory. */
 let store={users:{},rooms:{}};
 try{store=Object.assign(store,JSON.parse(fs.readFileSync(F,'utf8')))}catch(e){}
 for(const u of Object.values(store.users))u.role='b'; /* every account is Host and Attendant */
@@ -107,17 +107,18 @@ function dropRoom(code){
   for(const k in mem)for(const id in mem[k])if(mem[k][id].room===code)delete mem[k][id];
   save();notify(...ALL);
 }
-const ROOMK=['hname','title','when','ph','lk','live','created','reqPic','reqId','micmode','wr','sharing'];
+const ROOMK=['hname','title','when','ph','lk','live','created','reqPic','reqId','micmode','wr','sharing','sens'];
 function pickRoom(d){
   const o={};
   for(const k of ROOMK){const v=d[k];if(typeof v==='string')o[k]=v.slice(0,120);else if(typeof v==='number'||typeof v==='boolean')o[k]=v}
   if(o.micmode&&!['off','opt','req'].includes(o.micmode))delete o.micmode;
+  if('sens' in o)o.sens=Math.round(Math.min(10,Math.max(1,+o.sens||6)));
   return o;
 }
 function join(c,m){
   const code=str(m.code,8).toUpperCase(),r=store.rooms[code];
   if(!r)return{error:'nf'};
-  if(hostOf(c,code))return{error:'host'}; /* hybrid accounts can't be host and attendant of the same class */
+  if(hostOf(c,code))return{error:'host'}; /* hybrid accounts can't be host and attendant of the same meeting */
   const ok=!r.ph||(m.lk&&r.lk&&m.lk===r.lk)||(m.ph&&m.ph===r.ph);
   if(!ok)return limited('jf'+c.ip+code,10,6e5)?{error:'rate'}:{error:'pw'};
   c.joined.add(code);if(!r.wr)admit(code,c.uid);
@@ -190,7 +191,7 @@ function write(c,m){
     const room=str(d.room,8).toUpperCase();
     if(!c.joined.has(room)||hostOf(c,room))throw'denied';
     const act=ACT[c.uid];if(!act||act.role!=='s'||act.code!==room)throw'busy';
-    /* Keep each class's record of this person: moving to another class files the old row away instead of overwriting it. */
+    /* Keep each meeting's record of this person: moving to another meeting files the old row away instead of overwriting it. */
     let cur=prev;
     if(cur&&cur.room!==room){C[id+'~'+cur.room]=cur;delete C[id];cur=undefined}
     const ak=id+'~'+room;
