@@ -155,7 +155,7 @@ button.go2{display:flex;align-items:center;justify-content:center;gap:8px;paddin
 :root[data-theme="dark"] #lvY{color:#fff}
 :root[data-theme="dark"] .bar2 .lv{color:#fff}
 :root[data-theme="dark"] .mi{background:rgba(255,255,255,.14)}
-:root[data-theme="dark"] input::placeholder{color:#c9c9ce;opacity:1;text-transform:none!important}
+:root[data-theme="dark"] input::placeholder{color:#c9c9ce;opacity:1}
 
 /* ===== Header title = back / home button on every inner page ===== */
 .hdr h1.hbtn{display:none;align-items:center;gap:8px;margin:0;padding:6px 14px 6px 10px;font-size:15px;letter-spacing:.6px;white-space:nowrap;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:999px;border:1px solid var(--gbd);background:var(--gf);color:var(--ac);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);transition:transform .15s}
@@ -253,7 +253,7 @@ body:has(#welc:not(.hide)),body:has(#auth:not(.hide)),body:has(#home:not(.hide))
 .fi::after{content:'';position:absolute;left:55px;top:50%;height:26px;width:1.5px;border-radius:2px;transform:translateY(-50%);background:var(--navy);opacity:.2;pointer-events:none}
 :root:not([data-theme="dark"]) .fi .ic{color:#34507f}
 :root:not([data-theme="dark"]) .fi input{background:linear-gradient(180deg,#fff,#f2f7fd);border:1.5px solid #cfdbec;color:#1b3257;box-shadow:inset 0 1px 2px rgba(30,70,140,.07),0 3px 10px rgba(40,90,200,.07)}
-:root:not([data-theme="dark"]) .fi input::placeholder{color:#5f7596;letter-spacing:.9px;opacity:1;text-transform:none!important}
+:root:not([data-theme="dark"]) .fi input::placeholder{color:#5f7596;letter-spacing:.9px;opacity:1}
 #auth input[type=text],#auth input[type=password]{border-radius:999px;height:54px;padding:0 22px;margin:8px 0;font-weight:600}
 :root:not([data-theme="dark"]) #auth input[type=text],:root:not([data-theme="dark"]) #auth input[type=password]{background:linear-gradient(180deg,#fff,#f2f7fd);border:1.5px solid #cfdbec;color:#1b3257}
 #auth h2{font-size:24px}:root:not([data-theme="dark"]) #auth h2{color:var(--navy)}
@@ -294,38 +294,93 @@ body:has(#welc:not(.hide)),body:has(#auth:not(.hide)),body:has(#home:not(.hide))
 @media (max-width:480px){.wc::before,#auth::before{width:50px;height:32px}.wc::after,#auth::after{width:76px;height:48px}}
 @media (max-width:420px){.wc{padding:22px 18px}.wt{width:58px;height:58px}.wt svg{width:44px;height:44px}.wh h2{font-size:20px}.fi input{height:52px;padding-left:62px}.fi::after{left:51px}.fi .ic{left:20px}.vsep{margin:0 2px}#mode.tgl{width:82px}#mode .tk{width:41px}#mode .kn{width:36px}:root[data-theme="dark"] #mode .kn{transform:translateX(40px)}}
 
-/* ===== Calmer finish for both modes: less glow, lighter shadows ===== */
-.logo svg{width:44px;height:11.4px}
-.logo{box-shadow:0 6px 16px rgba(10,98,232,.2)}
-:root[data-theme="dark"] .logo{box-shadow:0 0 14px rgba(255,255,255,.14)}
-:root[data-theme="dark"] .bn{text-shadow:none}
-:root[data-theme="dark"] button.go2,:root[data-theme="dark"] #mode .kn{box-shadow:0 2px 8px rgba(0,0,0,.4)}
-:root:not([data-theme="dark"]) button.go2{box-shadow:0 4px 10px rgba(8,90,220,.2)!important}
-.wc,#auth,.role{box-shadow:0 8px 24px rgba(30,60,130,.08)}
-:root[data-theme="dark"] .wc,:root[data-theme="dark"] #auth,:root[data-theme="dark"] .role{background:#19191b;border-color:#303034;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-:root[data-theme="dark"] #welc input,:root[data-theme="dark"] #auth input{background:#222225;border-color:#3a3a3f;box-shadow:none}
-.logd summary{cursor:pointer;font-weight:700}.logd[open] summary{margin-bottom:8px}.logd ul{max-height:220px;overflow:auto}
+/* =====================================================================
+   Split layout (Zoom-style first screen): hero panel left, sign-in right.
+   Dark mode keeps its black / grey / white colours.
+   ===================================================================== */
+#hero{display:none}
+body:has(#welc:not(.hide)) #hero,body:has(#auth:not(.hide)) #hero,body:has(#home:not(.hide)) #hero{display:block}
+body:has(#welc:not(.hide)) main,body:has(#auth:not(.hide)) main,body:has(#home:not(.hide)) main{max-width:1260px}
+#stageR{width:100%;max-width:560px;margin:0 auto}
+#welc{max-width:none}
+.dc-cap{display:none}
+.hdr{margin-bottom:18px}
+body:has(#welc:not(.hide)),body:has(#auth:not(.hide)),body:has(#home:not(.hide)){background:radial-gradient(900px 520px at 6% 0%,#bcd5fb 0,transparent 62%),radial-gradient(760px 520px at 100% 100%,#c6dafb 0,transparent 62%),linear-gradient(165deg,#f9fbff,#e8f1ff);background-attachment:fixed;background-repeat:no-repeat}
+:root[data-theme="dark"] body:has(#welc:not(.hide)),:root[data-theme="dark"] body:has(#auth:not(.hide)),:root[data-theme="dark"] body:has(#home:not(.hide)){background:#0e0e0f}
 
-/* ===== Inputs: flat frosted glass ===== */
-:root{--in-bg:rgba(255,255,255,.62);--in-bd:rgba(30,70,130,.14);--in-tx:#14294a;--in-ph:#6b7f9e;--in-hi:rgba(255,255,255,.9)}
-:root[data-theme="dark"]{--in-bg:rgba(255,255,255,.055);--in-bd:rgba(255,255,255,.11);--in-tx:#f3f3f5;--in-ph:#9a9aa2;--in-hi:rgba(255,255,255,.07)}
-:root:root input:is([type=text],[type=password],[type=email],[type=number],[type=datetime-local],[type=search],:not([type])),:root:root select,:root:root textarea{background:var(--in-bg)!important;border:1px solid var(--in-bd)!important;color:var(--in-tx);border-radius:14px!important;box-shadow:inset 0 1px 0 var(--in-hi)!important;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);font-weight:500;transition:border-color .15s,box-shadow .15s,background-color .15s}
-:root:root input::placeholder,:root:root textarea::placeholder{color:var(--in-ph)!important;font-weight:500;letter-spacing:0;opacity:1;text-transform:none!important}
-:root:root input:is([type=text],[type=password],[type=email],[type=number],[type=datetime-local],[type=search],:not([type])):focus,:root:root select:focus,:root:root textarea:focus{outline:0;border-color:var(--acf)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acf) 18%,transparent)!important}
-.fi input{height:52px;padding-left:50px}
-.fi .ic{left:18px;width:20px;height:20px}
-.fi::after{display:none}
+@media (min-width:980px){
+  body:has(#welc:not(.hide)) #stage,body:has(#auth:not(.hide)) #stage,body:has(#home:not(.hide)) #stage{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:clamp(32px,5vw,76px);align-items:center;min-height:calc(100vh - 130px)}
+  #stageR{margin:0;justify-self:center}
+}
+@media (max-width:979px){
+  #stage{display:flex;flex-direction:column}
+  #stageR{order:1}#hero{order:2;margin:40px auto 0;max-width:560px}
+  body:not(:has(#welc:not(.hide))) #hero{display:none!important}
+}
 
-/* ===== Clean backdrop: no swooshes, dots, cap or card ribbons ===== */
-#deco,.wc::before,.wc::after,#auth::before,#auth::after,.role::after{display:none!important}
-:root:root body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide)){background:radial-gradient(90% 55% at 50% 0%,rgba(46,120,240,.10),transparent 70%),#f4f6fa!important;background-attachment:fixed!important}
-:root:root[data-theme="dark"] body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide)){background:radial-gradient(90% 55% at 50% 0%,rgba(255,255,255,.055),transparent 70%),#0d0e10!important;background-attachment:fixed!important}
+/* ---- hero text ---- */
+.hbadge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.3px;color:var(--navy);background:rgba(255,255,255,.85);border:1px solid #cfe0f8;box-shadow:0 6px 16px rgba(40,90,200,.1)}
+.hbadge i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent);animation:pulse 2s ease-in-out infinite}
+:root[data-theme="dark"] .hbadge{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);box-shadow:none}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ok) 6%,transparent)}}
+#hero h2.hh{font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-1.4px;font-weight:900;margin:20px 0 16px;color:var(--navy)}
+:root[data-theme="dark"] #hero h2.hh{color:#fff}
+.hh .hl{background:linear-gradient(90deg,#1b88fb,#6a5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="dark"] .hh .hl{background:linear-gradient(90deg,#fff,#a8a8ad);-webkit-background-clip:text;background-clip:text}
+#hero p.hp{font-size:clamp(15px,1.5vw,18px);line-height:1.6;color:var(--mu);max-width:540px;margin:0 0 30px}
 
-/* ===== Layered backdrop: colour depth + fine fading grid ===== */
-:root:root body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide)){background:radial-gradient(60vmax 45vmax at 0% 0%,rgba(37,99,235,.24),transparent 70%),radial-gradient(55vmax 45vmax at 100% 100%,rgba(14,165,233,.22),transparent 70%),radial-gradient(45vmax 35vmax at 100% 8%,rgba(99,102,241,.14),transparent 70%),linear-gradient(160deg,#f7f9fd,#e9eef8)!important;background-attachment:fixed!important}
-:root:root[data-theme="dark"] body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide)){background:radial-gradient(60vmax 45vmax at 0% 0%,rgba(148,163,184,.17),transparent 70%),radial-gradient(55vmax 45vmax at 100% 100%,rgba(148,163,184,.13),transparent 70%),linear-gradient(160deg,#121418,#08090b)!important;background-attachment:fixed!important}
-body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide))::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;--ln:rgba(30,64,140,.09);background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:48px 48px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 30%,#000,transparent 100%);mask-image:radial-gradient(ellipse 85% 75% at 50% 30%,#000,transparent 100%)}
-:root:root[data-theme="dark"] body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide))::before{--ln:rgba(255,255,255,.065)}
+/* ---- live-class preview ---- */
+.mkw{position:relative;margin:0 0 6px}
+.mock{border-radius:26px;overflow:hidden;background:rgba(255,255,255,.94);border:1px solid #d6e4f8;box-shadow:0 34px 76px rgba(40,90,200,.22)}
+:root[data-theme="dark"] .mock{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);box-shadow:0 20px 50px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.mk-top{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--bd);font-size:14px}
+.mk-top b{flex:1;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-dots{display:flex;gap:6px}.mk-dots i{width:10px;height:10px;border-radius:50%;background:var(--bd)}
+:root:not([data-theme="dark"]) .mk-dots i:nth-child(1){background:#ff6b63}:root:not([data-theme="dark"]) .mk-dots i:nth-child(2){background:#ffbd44}:root:not([data-theme="dark"]) .mk-dots i:nth-child(3){background:#3ecf6a}
+.mk-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:99px;color:#fff;background:var(--ab)}
+.mk-live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse2 1.4s ease-in-out infinite}
+@keyframes pulse2{50%{opacity:.25}}
+.mk-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 16px 4px}
+.mk-sum div{text-align:center;padding:9px 4px;border-radius:14px;background:color-mix(in srgb,var(--ac) 7%,transparent);border:1px solid var(--bd)}
+.mk-sum b{display:block;font-size:21px;line-height:1.1;color:var(--navy)}
+:root[data-theme="dark"] .mk-sum b{color:#fff}
+.mk-sum span{font-size:11px;color:var(--mu);font-weight:600}
+.mk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 16px 16px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 6px 12px;border-radius:16px;background:linear-gradient(180deg,#f4f8ff,#e6effd);border:1px solid #d5e3f8;text-align:center}
+:root[data-theme="dark"] .tile{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.tav{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:var(--c,#2b7de9);box-shadow:0 6px 14px rgba(40,90,200,.25)}
+.tile:nth-child(2) .tav{--c:#7c5cff}.tile:nth-child(3) .tav{--c:#0ea5a4}.tile:nth-child(4) .tav{--c:#f08c2e}.tile:nth-child(5) .tav{--c:#e5568a}.tile:nth-child(6) .tav{--c:#3b6cff}
+:root[data-theme="dark"] .tav{background:#fff;color:#000;box-shadow:none}:root[data-theme="dark"] .tile:nth-child(even) .tav{background:#c7c7cc}
+.tile b{font-size:13px;color:var(--tx)}
+.mc{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;color:var(--c2);background:color-mix(in srgb,var(--c2) 16%,transparent)}
+.mc i{width:6px;height:6px;border-radius:50%;background:var(--c2)}
+.mc.ok{--c2:var(--ok)}.mc.wa{--c2:var(--wa)}.mc.br{--c2:var(--br)}
+:root:not([data-theme="dark"]) .mc.ok{--c2:#12803a}:root:not([data-theme="dark"]) .mc.wa{--c2:#c25e00}
+
+/* ---- floating cards ---- */
+.fl{position:absolute;display:flex;align-items:center;gap:11px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(255,255,255,.96);border:1px solid #d6e4f8;box-shadow:0 18px 40px rgba(40,90,200,.22);animation:flt 6s ease-in-out infinite}
+.fl b{display:block;font-size:13px;color:#10213f;line-height:1.2}.fl span:not(.fli){font-size:12px;color:#5b7189}
+.fli{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;background:linear-gradient(180deg,#2ba3ff,#0a5fe6)}
+.fli svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.fl1{right:-14px;bottom:-36px}.fl1 .fli{background:linear-gradient(180deg,#34d27b,#12a150)}
+.fl2{left:-14px;bottom:-36px;animation-delay:-3s}
+:root[data-theme="dark"] .fl{background:#2a2a2c;border-color:rgba(255,255,255,.24);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+:root[data-theme="dark"] .fl b{color:#f5f5f5}:root[data-theme="dark"] .fl span:not(.fli){color:#a8a8ad}
+:root[data-theme="dark"] .fli,:root[data-theme="dark"] .fl1 .fli{background:#fff;color:#000}
+@keyframes flt{50%{transform:translateY(-8px)}}
+
+/* ---- feature grid ---- */
+.hfeat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin-top:70px}
+.hf{display:flex;gap:14px;align-items:flex-start}
+.fi2{width:46px;height:46px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;color:#1b4fc7;background:#dbe8fb;box-shadow:inset 0 1px 0 #fff}
+.fi2 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .fi2{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.hf b{display:block;font-size:15px;color:var(--tx);margin-bottom:2px}
+.hf .d{font-size:13px;line-height:1.45;color:var(--mu)}
+
+@media (max-width:979px){.fl1{right:6px}.fl2{left:6px}.hfeat{gap:18px}}
+@media (max-width:520px){.hfeat{grid-template-columns:1fr}.mk-sum b{font-size:18px}.tav{width:36px;height:36px;font-size:12px}.mk-grid{gap:8px;padding:10px 12px 14px}.mk-sum{padding:12px 12px 2px;gap:8px}.tile b{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.fl,.hbadge i,.mk-live i{animation:none!important}}
 </style>
 </head>
 <body class="hm">
@@ -359,9 +414,25 @@ body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide))::before{content:'';
   <h2 style="margin-top:20px">Session</h2>
   <button id="ex" class="g" style="width:100%;border-color:var(--ab);color:var(--ab)">🚪 Exit</button>
 </aside>
+<div id="stage"><section id="hero" aria-label="About NELTIA Workplace">
+ <span class="hbadge"><i></i>Live classes, simplified</span>
+ <h2 class="hh">Run every class with <span class="hl">confidence.</span></h2>
+ <p class="hp">Start a class in seconds, see who is present as it happens, and keep every attendance record in one place. Built for teachers and students.</p>
+ <div class="mkw">
+  <div class="mock" aria-hidden="true">
+   <div class="mk-top"><span class="mk-dots"><i></i><i></i><i></i></span><b>Mathematics · Period 2</b><span class="mk-live"><i></i>LIVE</span></div>
+   <div class="mk-sum"><div><b>24</b><span>Present</span></div><div><b>2</b><span>Away</span></div><div><b>1</b><span>On break</span></div><div><b>96%</b><span>Attendance</span></div></div>
+   <div class="mk-grid"><div class="tile"><span class="tav">AK</span><b>Ama K.</b><span class="mc ok"><i></i>Present</span></div><div class="tile"><span class="tav">KB</span><b>Kofi B.</b><span class="mc ok"><i></i>Present</span></div><div class="tile"><span class="tav">ED</span><b>Esi D.</b><span class="mc ok"><i></i>Present</span></div><div class="tile"><span class="tav">YM</span><b>Yaw M.</b><span class="mc wa"><i></i>Away</span></div><div class="tile"><span class="tav">AS</span><b>Abena S.</b><span class="mc br"><i></i>On break</span></div><div class="tile"><span class="tav">NO</span><b>Nana O.</b><span class="mc ok"><i></i>Present</span></div></div>
+  </div>
+  <div class="fl fl1" aria-hidden="true"><span class="fli"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></span><div><b>Attendance saved</b><span>Just now</span></div></div>
+  <div class="fl fl2" aria-hidden="true"><span class="fli"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/></svg></span><div><b>Screen sharing</b><span>28 watching</span></div></div>
+ </div>
+ <div class="hfeat"><div class="hf"><span class="fi2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></span><div><b>Automatic attendance</b><span class="d">Presence is detected for you, no roll call.</span></div></div><div class="hf"><span class="fi2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/></svg></span><div><b>Screen sharing</b><span class="d">Show slides and notes to the whole class.</span></div></div><div class="hf"><span class="fi2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><div><b>Live class chat</b><span class="d">Questions and answers without interrupting.</span></div></div><div class="hf"><span class="fi2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><div><b>Waiting room</b><span class="d">Admit students only when you are ready.</span></div></div></div>
+</section>
+<div id="stageR">
 <div id="welc" class="hide">
-  <div class="brand"><div class="logo"><svg viewBox="0 0 62 16" width="44" height="11" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="23" cy="8" r="5.5"/><circle cx="38" cy="8" r="5.5"/><circle cx="53" cy="8" r="5.5"/></svg></div><div class="bline"><i></i><div class="bt"><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div><i></i></div></div>
-  <div class="card wc"><div class="wh"><span class="wt"><svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="32" rx="5" fill="none" stroke="#1d4fc4" stroke-width="3"/><path d="M22 52h20M32 44v8" stroke="#1d4fc4" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="26" r="5" fill="#17306b"/><path d="M15 38c0-5 4-7 9-7s9 2 9 7z" fill="#17306b"/><circle cx="40" cy="27" r="4" fill="#7c5cff"/><path d="M34 38c0-4 2-6 6-6s7 2 7 6z" fill="#7c5cff"/></svg></span><div><h2>Have a meeting code?</h2><small>Join your meeting in seconds.</small></div></div><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5v14M7 5v14M10.5 5v14M14 5v14M17 5v14M20 5v14"/></svg><input type="text" id="wcode" placeholder="Enter meeting code" maxlength="8" style="text-transform:uppercase"></div><div class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="text" id="wpw" placeholder="Meeting password" maxlength="20" autocomplete="off"></div><div class="row"><button id="wjoin" class="go2" style="width:100%">Go to meeting <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  <div class="brand"><div class="logo"><svg viewBox="0 0 48 16" width="38" height="13" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="24" cy="8" r="5.5"/><circle cx="40" cy="8" r="5.5"/></svg></div><div class="bline"><i></i><div class="bt"><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div><i></i></div></div>
+  <div class="card wc"><div class="wh"><span class="wt"><svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="32" rx="5" fill="none" stroke="#1d4fc4" stroke-width="3"/><path d="M22 52h20M32 44v8" stroke="#1d4fc4" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="26" r="5" fill="#17306b"/><path d="M15 38c0-5 4-7 9-7s9 2 9 7z" fill="#17306b"/><circle cx="40" cy="27" r="4" fill="#7c5cff"/><path d="M34 38c0-4 2-6 6-6s7 2 7 6z" fill="#7c5cff"/></svg></span><div><h2>Have a class code?</h2><small>Join your class in seconds.</small></div></div><div class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5v14M7 5v14M10.5 5v14M14 5v14M17 5v14M20 5v14"/></svg><input type="text" id="wcode" placeholder="Enter class code" maxlength="8" style="text-transform:uppercase"></div><div class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="text" id="wpw" placeholder="Class password" maxlength="20" autocomplete="off"></div><div class="row"><button id="wjoin" class="go2" style="width:100%">Go to class <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
   <div class="orl"><i></i><span>or</span><i></i></div>
   <div class="row" style="justify-content:center;margin-top:0"><button class="g" id="wlog"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg> Log in</button><button class="g" id="wsign"><svg class="ic" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-7 8-7M19 8v6M16 11h6"/></svg> Sign up</button></div>
   <div class="wfoot"><button class="g pl" id="wskip" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12h8"/></svg><span>Continue without an account</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="g hw" id="wg" type="button"><span class="sq" aria-hidden="true">?</span><span>How to use</span></button></div>
@@ -375,65 +446,66 @@ body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide))::before{content:'';
   <div class="row"><button id="ago">Log in</button><button class="g" id="aback">← Back</button></div>
   <div class="mu" style="margin-top:10px">Your account is saved on the server and your password is stored hashed, never in plain text.</div></div>
 <div id="home" class="hide">
-  <div class="brand"><div class="logo"><svg viewBox="0 0 62 16" width="44" height="11" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="23" cy="8" r="5.5"/><circle cx="38" cy="8" r="5.5"/><circle cx="53" cy="8" r="5.5"/></svg></div><div class="bline"><i></i><div class="bt"><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div><i></i></div></div>
+  <div class="brand"><div class="logo"><svg viewBox="0 0 48 16" width="38" height="13" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="24" cy="8" r="5.5"/><circle cx="40" cy="8" r="5.5"/></svg></div><div class="bline"><i></i><div class="bt"><div class="bn">NELTIA</div><div class="bw">WORKPLACE</div></div><i></i></div></div>
   <h2 class="q" id="hq">Are you a…</h2>
-  <button class="role r1" id="rHost"><span class="ri"><svg viewBox="0 0 64 64"><rect x="26" y="12" width="30" height="24" rx="2" fill="none" stroke="#1d4fc4" stroke-width="3"/><path d="M32 20h18M32 26h12" stroke="#7da2f0" stroke-width="3" stroke-linecap="round"/><path d="M42 40l-10-8" stroke="#1d4fc4" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="22" r="7" fill="#17306b"/><path d="M6 54v-8c0-6 5-10 14-10s11 3 12 6l-6 6v6z" fill="#17306b"/><path d="M20 36l-3 6 3 7 3-7z" fill="#5b8cff"/><path d="M20 36l-4 1 4 5 4-5z" fill="#fff"/></svg></span><span class="tx"><b>Host</b><small>Host</small><em>Start a meeting, share your screen and see who is present.</em></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-  <button class="role r2" id="rAtt"><span class="ri"><svg viewBox="0 0 64 64"><circle cx="24" cy="22" r="9" fill="#2a1f6b"/><path d="M6 52c0-10 7-16 18-16s18 6 18 16z" fill="#2a1f6b"/><circle cx="46" cy="26" r="7" fill="#4b3aa8"/><path d="M36 52c0-8-1-12-5-15 4-3 9-4 14-3 8 1 14 6 14 18z" fill="#4b3aa8"/></svg></span><span class="tx"><b>Attendant</b><small>Student</small><em>Join with your meeting code and take part.</em></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  <button class="role r1" id="rHost"><span class="ri"><svg viewBox="0 0 64 64"><rect x="26" y="12" width="30" height="24" rx="2" fill="none" stroke="#1d4fc4" stroke-width="3"/><path d="M32 20h18M32 26h12" stroke="#7da2f0" stroke-width="3" stroke-linecap="round"/><path d="M42 40l-10-8" stroke="#1d4fc4" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="22" r="7" fill="#17306b"/><path d="M6 54v-8c0-6 5-10 14-10s11 3 12 6l-6 6v6z" fill="#17306b"/><path d="M20 36l-3 6 3 7 3-7z" fill="#5b8cff"/><path d="M20 36l-4 1 4 5 4-5z" fill="#fff"/></svg></span><span class="tx"><b>Host</b><small>Teacher</small><em>Start a class, share your screen and see who is present.</em></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  <button class="role r2" id="rAtt"><span class="ri"><svg viewBox="0 0 64 64"><circle cx="24" cy="22" r="9" fill="#2a1f6b"/><path d="M6 52c0-10 7-16 18-16s18 6 18 16z" fill="#2a1f6b"/><circle cx="46" cy="26" r="7" fill="#4b3aa8"/><path d="M36 52c0-8-1-12-5-15 4-3 9-4 14-3 8 1 14 6 14 18z" fill="#4b3aa8"/></svg></span><span class="tx"><b>Attendant</b><small>Student</small><em>Join with your class code and take part.</em></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
   <div class="mu hide" id="hnote" style="text-align:center;margin-top:6px">You can only be in one meeting at a time. Use Host for one meeting and Attendant for a different one, never both in the same meeting. To sign out, open ☰ Settings.</div>
   <div class="row" style="justify-content:center;margin-top:6px"><button class="g" id="hb">← Back</button></div>
 </div>
+</div></div>
 
 <div id="join" class="card hide">
-  <h2 id="jt">Join a meeting</h2>
+  <h2 id="jt">Join a class</h2>
   <input type="text" id="name" placeholder="Your name" maxlength="30">
-  <input type="text" id="code" placeholder="Meeting code (attendants)" maxlength="8" style="text-transform:uppercase">
-  <input type="text" id="pw" placeholder="Meeting password" maxlength="20" autocapitalize="characters" autocomplete="off">
+  <input type="text" id="code" placeholder="Class code (students / attendants)" maxlength="8" style="text-transform:uppercase">
+  <input type="text" id="pw" placeholder="Class password" maxlength="20" autocapitalize="characters" autocomplete="off">
   <input type="text" id="sid" placeholder="Index number / ID (optional)" maxlength="20" autocomplete="off">
-  <div class="row"><button id="bs">Join meeting</button><button id="bt" class="hide">Start a new meeting</button><button class="g" id="jb">← Back</button></div>
+  <div class="row"><button id="bs">Join class</button><button id="bt" class="hide">Start a new class</button><button class="g" id="jb">← Back</button></div>
   <div class="mu" id="dbnote" style="margin-top:10px"></div>
 </div>
 
 <div id="hostp" class="hide">
- <div class="card"><h2>🗓 Host a meeting</h2>
+ <div class="card"><h2>🎓 Host a class</h2>
   <input type="text" id="hn" placeholder="Your name" maxlength="30">
-  <input type="text" id="ttl" placeholder="Meeting title (for example Maths, Period 2)" maxlength="40">
+  <input type="text" id="ttl" placeholder="Class title (for example Maths, Period 2)" maxlength="40">
   <label style="margin-top:4px">Date and time <input type="datetime-local" id="whn" style="font:inherit;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px"></label>
-  <div class="mic-set"><div class="ms-h"><span class="ms-i">🔐</span><div><b>Meeting code &amp; password</b><small>Made for you. This password only opens this meeting code.</small></div></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><div class="mu">Meeting code</div><input type="text" id="cdh" readonly style="margin:4px 0;font-weight:800;letter-spacing:3px;text-align:center"></div><div><div class="mu">Password</div><input type="text" id="pwh" readonly style="margin:4px 0;font-weight:800;letter-spacing:3px;text-align:center"></div></div>
+  <div class="mic-set"><div class="ms-h"><span class="ms-i">🔐</span><div><b>Class code &amp; password</b><small>Made for you. This password only opens this class code.</small></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><div class="mu">Class code</div><input type="text" id="cdh" readonly style="margin:4px 0;font-weight:800;letter-spacing:3px;text-align:center"></div><div><div class="mu">Password</div><input type="text" id="pwh" readonly style="margin:4px 0;font-weight:800;letter-spacing:3px;text-align:center"></div></div>
   <div class="row" style="margin-top:6px"><button type="button" class="g" id="pwr" style="padding:8px 14px">🎲 Make a new pair</button></div>
-  <div class="mu seg-note">After you create the meeting you also get a link that opens it with no password.</div></div>
-  <div class="mic-set"><div class="ms-h"><span class="ms-i">🎙</span><div><b>Attendant microphones</b><small>Choose how attendant mics work in this meeting</small></div></div><select id="mmc" class="hide"><option value="off">off</option><option value="opt" selected>opt</option><option value="req">req</option></select><div class="seg" data-for="mmc"><button type="button" data-v="off"><span>🔇</span><b>Off</b><small>Locked</small></button><button type="button" data-v="opt" class="on"><span>🎚️</span><b>Optional</b><small>Off until unmuted</small></button><button type="button" data-v="req"><span>🎤</span><b>Required</b><small>Must stay on</small></button></div><div class="mu seg-note"></div></div>
+  <div class="mu seg-note">After you create the class you also get a link that opens it with no password.</div></div>
+  <div class="mic-set"><div class="ms-h"><span class="ms-i">🎙</span><div><b>Student / Attendant microphones</b><small>Choose how student / attendant mics work in this class</small></div></div><select id="mmc" class="hide"><option value="off">off</option><option value="opt" selected>opt</option><option value="req">req</option></select><div class="seg" data-for="mmc"><button type="button" data-v="off"><span>🔇</span><b>Off</b><small>Locked</small></button><button type="button" data-v="opt" class="on"><span>🎚️</span><b>Optional</b><small>Off until unmuted</small></button><button type="button" data-v="req"><span>🎤</span><b>Required</b><small>Must stay on</small></button></div><div class="mu seg-note"></div></div>
   <label class="sw"><span>🖼️ Require a profile picture or avatar</span><input type="checkbox" id="rqp"><i></i></label>
   <label class="sw"><span>🪪 Require an index number / ID</span><input type="checkbox" id="rqi"><i></i></label>
-  <div class="mu">Every meeting gets a randomly made password. Attendants need the code and the password to join.</div>
+  <div class="mu">Every class gets a randomly made password. Students / attendants need the code and the password to join.</div>
   <div class="mu" id="hpn" style="color:var(--ab);margin-top:6px"></div>
   <div class="row"><button id="hnow">▶ Start now</button><button class="g" id="hsch">📅 Schedule</button><button class="g" id="hpb">← Back</button></div>
  </div>
- <div class="card"><h2>My meetings</h2><div id="mine" class="mu">No meetings yet.</div></div>
+ <div class="card"><h2>My classes</h2><div id="mine" class="mu">No classes yet.</div></div>
 </div>
-<div id="inv" class="card hide"><h2 id="it">Meeting</h2><div class="mu" id="iw"></div>
-  <div class="mu" style="margin-top:10px">Meeting link (opens the meeting with no password)</div><div id="il" style="word-break:break-all;font-weight:600"></div>
-  <div class="mu" style="margin-top:10px">Meeting code</div><div id="ic" style="font-size:26px;font-weight:800;letter-spacing:3px;color:var(--ac)"></div>
+<div id="inv" class="card hide"><h2 id="it">Class</h2><div class="mu" id="iw"></div>
+  <div class="mu" style="margin-top:10px">Class link (opens the class with no password)</div><div id="il" style="word-break:break-all;font-weight:600"></div>
+  <div class="mu" style="margin-top:10px">Class code</div><div id="ic" style="font-size:26px;font-weight:800;letter-spacing:3px;color:var(--ac)"></div>
   <div class="mu" style="margin-top:10px">Password</div><div id="ip" style="font-size:20px;font-weight:700;letter-spacing:2px"></div>
   <div id="il2" class="mu" style="margin-top:6px"></div>
   <div class="row"><button id="icl">🔗 Copy link</button><button class="g" id="ilk">🔄 New link</button></div>
   <div class="row"><button class="g" id="icp">📋 Copy full invite</button><button class="g" id="inp">🔑 New password</button></div>
   <div class="row"><button id="ist">▶ Start now</button><button class="g" id="ib">← Back</button></div>
-  <div class="mu" style="margin-top:10px">Share the link, or the code and password. Meeting passwords are checked by the server, not inside the page.</div></div>
-<div id="lobby" class="card hide" style="text-align:center"><div class="wv"><i></i><i></i><i></i><i></i></div><h2 id="lt" style="margin-top:12px">Meeting</h2><div style="display:flex;align-items:center;gap:12px;justify-content:center;margin:10px 0"><div class="av" id="lav" style="width:56px;height:56px;font-size:26px"></div><div style="text-align:left"><b id="lnm"></b><div class="mu" id="lid"></div><div class="mu" id="lmc"></div></div></div><div class="mu" id="lw"></div><div class="mu" style="margin-top:6px">You will join automatically when the host starts the meeting. Keep this page open.</div><div class="row" style="justify-content:center"><button class="g" id="lback">← Back</button></div></div>
+  <div class="mu" style="margin-top:10px">Share the link, or the code and password. Class passwords are checked by the server, not inside the page.</div></div>
+<div id="lobby" class="card hide" style="text-align:center"><div class="wv"><i></i><i></i><i></i><i></i></div><h2 id="lt" style="margin-top:12px">Class</h2><div style="display:flex;align-items:center;gap:12px;justify-content:center;margin:10px 0"><div class="av" id="lav" style="width:56px;height:56px;font-size:26px"></div><div style="text-align:left"><b id="lnm"></b><div class="mu" id="lid"></div><div class="mu" id="lmc"></div></div></div><div class="mu" id="lw"></div><div class="mu" style="margin-top:6px">You will join automatically when the host starts the class. Keep this page open.</div><div class="row" style="justify-content:center"><button class="g" id="lback">← Back</button></div></div>
 <div id="gate" class="card hide"><h2>📷 Camera permission needed</h2><div class="mu">To join, you must allow your front camera. It only checks that you are at your screen. Video is never shown, saved or sent to anyone.</div><label style="justify-content:flex-start;margin-top:12px"><input type="checkbox" id="gc"> I understand and agree</label><div class="mu" id="gmsg" style="color:var(--ab);margin-top:8px"></div>
   <button class="g hide" id="gcopy" style="margin-top:8px">📋 Copy link to open in Safari or Chrome</button><div class="mu" id="glink" style="word-break:break-all;margin-top:6px"></div><div class="row"><button id="gallow" disabled>Allow camera</button><button class="g" id="gno">← Back</button></div></div>
-<div id="wait" class="card hide"><h2>Waiting room</h2><div class="mu">The host will let you in soon. Keep this page open.</div><div class="row"><button class="g" id="bkW">← Back</button></div></div>
+<div id="wait" class="card hide"><h2>Waiting room</h2><div class="mu">The teacher will let you in soon. Keep this page open.</div><div class="row"><button class="g" id="bkW">← Back</button></div></div>
 <div id="stuView" class="hide">
   <div class="top"><button class="g" id="bkS" style="padding:4px 12px">← Back</button><span class="live">● LIVE</span><span style="color:var(--mu)">Code: <b class="rc" style="color:var(--ac)"></b></span><span class="clk">0:00</span></div>
   <div class="bar2"><button id="bMic" class="off"><span>🎤</span>Mic</button><button id="bCam"><span>📷</span>Camera</button><button id="bChat"><span>💬</span>Chat</button><button id="bHand"><span>✋</span>Hand</button><button id="bBrk" disabled><span>☕</span>Break</button><button id="bEnd" class="lv"><span>🚪</span>Leave</button></div>
-  <div id="scrC" class="card hide"><h2 id="scl">🖥 Host’s screen</h2><video id="scr" autoplay playsinline muted style="display:block;width:100%;border-radius:10px;background:#000"></video><div class="mu" id="scs">Connecting…</div><div class="row"><button class="sb" id="unm">Unmute</button><button class="sb" id="enl">Enlarge</button><button class="sb" id="rot">Rotate</button></div><div id="scBar"><span class="dot" id="scDot"></span><span id="scSt">Present</span></div></div>
+  <div id="scrC" class="card hide"><h2 id="scl">🖥 Teacher’s screen</h2><video id="scr" autoplay playsinline muted style="display:block;width:100%;border-radius:10px;background:#000"></video><div class="mu" id="scs">Connecting…</div><div class="row"><button class="sb" id="unm">Unmute</button><button class="sb" id="enl">Enlarge</button><button class="sb" id="rot">Rotate</button></div><div id="scBar"><span class="dot" id="scDot"></span><span id="scSt">Present</span></div></div>
   <div id="mreq" class="card hide" style="border-top-color:var(--wa)">🎤 The host requires your microphone to be on. Tap Mic.</div>
   <div id="warn"><span>⚠️</span><div>We can’t detect you!<div style="font-weight:400;font-size:14px" id="warnT"></div></div></div>
   <div class="card">
-    <div class="st"><div class="dot" id="dot"></div><div><div class="big" id="status">Not started</div><div class="mu" id="detail">Press Start meeting to begin tracking.</div></div></div>
+    <div class="st"><div class="dot" id="dot"></div><div><div class="big" id="status">Not started</div><div class="mu" id="detail">Press Start class to begin tracking.</div></div></div>
     <div class="bar"><i id="prog"></i></div>
-    <div class="row"><button id="start">Start meeting</button><button id="brk" class="g" disabled>Take a break</button><button id="ebrk" class="g hide">End break</button><button id="end" class="g" disabled>End meeting</button></div>
+    <div class="row"><button id="start">Start class</button><button id="brk" class="g" disabled>Take a break</button><button id="ebrk" class="g hide">End break</button><button id="end" class="g" disabled>End class</button></div>
   </div>
   <div class="card">
     <h2>Break time (15 min total, up to 3 breaks)</h2><div class="pips" id="pips"></div>
@@ -442,41 +514,42 @@ body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide))::before{content:'';
   <div class="card">
     <h2>Detection</h2>
     <div class="mu" id="sensor">Off</div><div class="bar"><i id="meter"></i></div>
+    <label>Sensitivity <input type="range" id="sens" min="1" max="10" value="6"></label>
     
+    <label>Demo speed <select id="speed"><option value="1" selected>Normal</option><option value="10">10× faster</option><option value="60">60× faster</option></select></label>
     <label>No camera? Simulate being at desk <input type="checkbox" id="sim" checked disabled></label>
   </div>
-  <details class="card logd"><summary>View my log</summary><ul id="log"></ul></details>
+  <div class="card"><h2>My log</h2><ul id="log"></ul></div>
 </div>
 
 <div id="tchView" class="hide">
-  <div class="top"><button class="g" id="bkT" style="padding:4px 12px">← Back</button><span class="live">● LIVE · Host</span><span class="clk">0:00</span></div>
-  <div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><div class="mu">Meeting code</div><b class="rc" style="font-size:22px;letter-spacing:3px;color:var(--ac)"></b></div><div style="flex:1;min-width:120px"><div class="mu">Password</div><b id="tPw" style="font-size:22px;letter-spacing:3px;color:var(--ac)">—</b></div><div class="row" style="margin:0;width:100%"><button id="tCp">🔗 Copy meeting link</button><button class="g" id="tCc">📋 Copy code &amp; password</button><button class="g hide" id="tNp">🔑 New password</button></div></div>
+  <div class="top"><button class="g" id="bkT" style="padding:4px 12px">← Back</button><span class="live">● LIVE · Teacher</span><span class="clk">0:00</span></div>
+  <div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:120px"><div class="mu">Class code</div><b class="rc" style="font-size:22px;letter-spacing:3px;color:var(--ac)"></b></div><div style="flex:1;min-width:120px"><div class="mu">Password</div><b id="tPw" style="font-size:22px;letter-spacing:3px;color:var(--ac)">—</b></div><div class="row" style="margin:0;width:100%"><button id="tCp">🔗 Copy class link</button><button class="g" id="tCc">📋 Copy code &amp; password</button><button class="g hide" id="tNp">🔑 New password</button></div></div>
   <div class="card">
-    <h2>Live meeting dashboard · code <span class="rc" style="color:var(--ac);letter-spacing:2px"></span></h2>
+    <h2>Live class dashboard · code <span class="rc" style="color:var(--ac);letter-spacing:2px"></span></h2>
     <div class="sum" id="sum"></div>
     <label class="sw"><span>🚪 Require approval (waiting room)</span><input type="checkbox" id="wr"><i></i></label>
-    <label>Detection sensitivity for attendants: <b id="sensV">6</b> of 10<input type="range" id="sens" min="1" max="10" value="6" style="width:100%"></label>
-  <div class="mic-set"><div class="ms-h"><span class="ms-i">🎙</span><div><b>Attendant microphones</b><small>Choose how attendant mics work in this meeting</small></div></div><select id="mm" class="hide"><option value="off">off</option><option value="opt" selected>opt</option><option value="req">req</option></select><div class="seg" data-for="mm"><button type="button" data-v="off"><span>🔇</span><b>Off</b><small>Locked</small></button><button type="button" data-v="opt" class="on"><span>🎚️</span><b>Optional</b><small>Off until unmuted</small></button><button type="button" data-v="req"><span>🎤</span><b>Required</b><small>Must stay on</small></button></div><div class="mu seg-note"></div></div><div id="wl"></div><div id="list"><div class="mu">Waiting for attendants to join…</div></div>
-    <div class="row"><button class="g" id="tInv">🔗 Meeting link</button><button class="g" id="tRos">📋 Roster</button><button class="g" id="tMic">🎤 Mic off</button><button id="tShare">🖥 Share screen</button><button class="g" id="tChat">💬 Chat</button><button id="dl">Download attendance (CSV)</button><button class="g" id="reset">Clear meeting list</button></div><div id="hmw" class="hide" style="margin-top:8px"><div class="mu">Your mic level. If this bar never moves, your browser is using the wrong microphone.</div><div class="bar"><i id="hmeter"></i></div></div><div class="mu" id="dlnote" style="margin-top:8px"></div>
+  <div class="mic-set"><div class="ms-h"><span class="ms-i">🎙</span><div><b>Student / Attendant microphones</b><small>Choose how student / attendant mics work in this class</small></div></div><select id="mm" class="hide"><option value="off">off</option><option value="opt" selected>opt</option><option value="req">req</option></select><div class="seg" data-for="mm"><button type="button" data-v="off"><span>🔇</span><b>Off</b><small>Locked</small></button><button type="button" data-v="opt" class="on"><span>🎚️</span><b>Optional</b><small>Off until unmuted</small></button><button type="button" data-v="req"><span>🎤</span><b>Required</b><small>Must stay on</small></button></div><div class="mu seg-note"></div></div><div id="wl"></div><div id="list"><div class="mu">Waiting for students / attendants to join…</div></div>
+    <div class="row"><button class="g" id="tInv">🔗 Class link</button><button class="g" id="tRos">📋 Roster</button><button class="g" id="tMic">🎤 Mic off</button><button id="tShare">🖥 Share screen</button><button class="g" id="tChat">💬 Chat</button><button id="dl">Download attendance (CSV)</button><button class="g" id="reset">Clear class list</button></div><div id="hmw" class="hide" style="margin-top:8px"><div class="mu">Your mic level. If this bar never moves, your browser is using the wrong microphone.</div><div class="bar"><i id="hmeter"></i></div></div><div class="mu" id="dlnote" style="margin-top:8px"></div>
   </div>
 </div>
 </main>
-<div id="lvM" class="hide" role="alertdialog" aria-modal="true" aria-labelledby="lvT" aria-describedby="lvD"><div class="card lvc"><div class="lvi mi">🚪</div><div class="big" id="lvT">Leave this meeting?</div><div class="mu" id="lvD" style="margin:6px 0 0"></div><div class="lvb"><button class="g" id="lvN">Stay in meeting</button><button id="lvY">Leave meeting</button></div></div></div>
-<div id="endM" class="hide" style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="text-align:center;max-width:360px;margin:0"><div class="mi">🚪</div><div class="big">Leave and end this meeting?</div><div class="mu" style="margin:6px 0 14px">Leaving will end the meeting for everyone. Attendants will be disconnected, and your screen sharing and mic will stop.</div><div class="row" style="justify-content:center"><button id="endY" style="background:var(--ab);color:#fff">End meeting &amp; leave</button><button class="g" id="endN">Stay in meeting</button></div></div></div>
+<div id="lvM" class="hide" role="alertdialog" aria-modal="true" aria-labelledby="lvT" aria-describedby="lvD"><div class="card lvc"><div class="lvi mi">🚪</div><div class="big" id="lvT">Leave this class?</div><div class="mu" id="lvD" style="margin:6px 0 0"></div><div class="lvb"><button class="g" id="lvN">Stay in class</button><button id="lvY">Leave class</button></div></div></div>
+<div id="endM" class="hide" style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="text-align:center;max-width:360px;margin:0"><div class="mi">🚪</div><div class="big">Leave and end this class?</div><div class="mu" style="margin:6px 0 14px">Leaving will end the class for everyone. Attendants will be disconnected, and your screen sharing and mic will stop.</div><div class="row" style="justify-content:center"><button id="endY" style="background:var(--ab);color:#fff">End class &amp; leave</button><button class="g" id="endN">Stay in class</button></div></div></div>
 <div id="chk" class="hide" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="text-align:center;max-width:340px;margin:0"><div class="mi">👋</div><div class="big">Are you there?</div><div class="mu" style="margin:6px 0 14px">Tap to confirm within <b id="chkT">1:00</b> or you will be marked absent.</div><button id="chkb" style="width:100%">I’m here</button></div></div>
-<div id="chatP" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--card);border-top:3px solid var(--ac);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));max-height:70vh"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">💬 Meeting chat</h2><button class="g" id="cx" style="padding:4px 12px">← Back</button></div><ul id="msgs" style="max-height:38vh;margin:8px 0"></ul><div style="display:flex;gap:8px"><input type="text" id="cin" placeholder="Message…" maxlength="300" style="margin:0"><button id="csend">Send</button></div></div>
+<div id="chatP" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--card);border-top:3px solid var(--ac);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));max-height:70vh"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">💬 Class chat</h2><button class="g" id="cx" style="padding:4px 12px">← Back</button></div><ul id="msgs" style="max-height:38vh;margin:8px 0"></ul><div style="display:flex;gap:8px"><input type="text" id="cin" placeholder="Message…" maxlength="300" style="margin:0"><button id="csend">Send</button></div></div>
 <div id="guide" class="hide" style="position:fixed;inset:0;z-index:85;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))"><div style="max-width:640px;margin:0 auto">
 <button class="g" id="gb" style="padding:4px 12px;margin-bottom:10px">← Back</button>
 <h2 style="font-size:20px">📖 How to use NELTIA Workplace</h2>
-<div class="card"><h2>🗓 If you are the Host</h2>
+<div class="card"><h2>🎓 If you are the Host (teacher)</h2>
 <p style="margin:6px 0"><b>1.</b> Sign up or log in as a Host, or tap Host on the home screen.</p>
-<p style="margin:6px 0"><b>2.</b> Tap Start now, or Schedule to pick a date. You get a link, a meeting code and a password to share.</p>
-<p style="margin:6px 0"><b>3.</b> Send the link (or the code) and the password to your attendants. Tick Require approval to let them in one by one.</p>
+<p style="margin:6px 0"><b>2.</b> Tap Start now, or Schedule to pick a date. You get a link, a class code and a password to share.</p>
+<p style="margin:6px 0"><b>3.</b> Send the link (or the code) and the password to your students / attendants. Tick Require approval to let them in one by one.</p>
 <p style="margin:6px 0"><b>4.</b> Watch the tiles: green is present, orange is a warning, grey is on a break and red is absent. Raised hands ✋ jump to the top.</p>
-<p style="margin:6px 0"><b>5.</b> Use Share screen to show your screen, Chat to talk to the meeting, and Excuse to fix a attendant marked absent by mistake.</p>
-<p style="margin:6px 0"><b>6.</b> When meeting ends, download the attendance CSV.</p></div>
-<div class="card"><h2>🙋 If you are an Attendant</h2>
-<p style="margin:6px 0"><b>1.</b> Open the host’s link, or enter the meeting code and password. If the host hasn’t started yet you wait, then join automatically.</p>
+<p style="margin:6px 0"><b>5.</b> Use Share screen to show your screen, Chat to talk to the class, and Excuse to fix a student / attendant marked absent by mistake.</p>
+<p style="margin:6px 0"><b>6.</b> When class ends, download the attendance CSV.</p></div>
+<div class="card"><h2>🙋 If you are an Attendant (student)</h2>
+<p style="margin:6px 0"><b>1.</b> Open the host’s link, or enter the class code and password. If the host hasn’t started yet you wait, then join automatically.</p>
 <p style="margin:6px 0"><b>2.</b> Allow your front camera. It only checks that you are there. Video is never shown, saved or sent.</p>
 <p style="margin:6px 0"><b>3.</b> Tracking starts by itself. Stay in view of the camera.</p>
 <p style="margin:6px 0"><b>4.</b> If the camera can’t see you for 5 seconds, a warning appears and your 15 minutes of break time starts counting down.</p>
@@ -488,7 +561,7 @@ body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide))::before{content:'';
 <div id="ck" class="hide" style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.25)"><div style="font-weight:700;margin-bottom:4px">🍪 Cookies &amp; storage</div><div class="mu">We use cookies and local storage on this device to remember your theme, profile picture and sign-in. Nothing from your camera is stored.</div><div class="row"><button id="cka">Accept</button><button class="g" id="ckd">Decline</button></div></div>
 <div id="rosP" class="hide" style="position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))"><div style="max-width:640px;margin:0 auto">
 <button class="g" id="rx" style="padding:4px 12px;margin-bottom:10px">← Back</button>
-<h2 style="font-size:20px">📋 Meeting roster</h2><div class="mu" id="rcnt"></div>
+<h2 style="font-size:20px">📋 Class roster</h2><div class="mu" id="rcnt"></div>
 <div class="seg" id="rf" style="margin:12px 0"><button type="button" data-v="present" class="on"><b>Present</b></button><button type="button" data-v="absent"><b>Absent</b></button><button type="button" data-v="all"><b>All</b></button></div>
 <div class="card"><div style="display:grid;grid-template-columns:24px 30px 1fr auto auto;gap:8px;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;padding-bottom:6px;border-bottom:1px solid var(--bd)"><span>#</span><span></span><span>Name</span><span>Index no. / ID</span><span>Status</span></div><div id="rlist"></div></div>
 </div></div>
@@ -497,7 +570,7 @@ body:has(#welc:not(.hide),#auth:not(.hide),#home:not(.hide))::before{content:'';
 <audio id="hAud" autoplay playsinline></audio><video id="vid" playsinline muted></video><canvas id="cv" width="80" height="60"></canvas>
 
 <script>
-(function(){const I={"mic":"<rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8\"/>","micoff":"<path d=\"M9 9v2a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.8M5 11a7 7 0 0 0 11.3 5.5M19 11a7 7 0 0 1-.6 2.8M12 18v4M8 22h8M3 3l18 18\"/>","cam":"<path d=\"M23 7l-7 5 7 5z\"/><rect x=\"1\" y=\"5\" width=\"15\" height=\"14\" rx=\"3\"/>","chat":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>","hand":"<path d=\"M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.4 16a2 2 0 0 1 3.2-2.4L8 15\"/>","coffee":"<path d=\"M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v3M10 2v3M14 2v3\"/>","leave":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9\"/>","screen":"<rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/>","link":"<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>","clip":"<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M10.8 12.2L21 2M16 7l3 3\"/>","refresh":"<path d=\"M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5\"/>","dice":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01\"/>","play":"<path d=\"M7 4l13 8-13 8z\"/>","cal":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>","lock":"<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"3\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>","sliders":"<path d=\"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6\"/>","image":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M21 15l-5-5L5 21\"/>","id":"<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><circle cx=\"8\" cy=\"11\" r=\"2\"/><path d=\"M14 10h5M14 14h4M5 16c.6-1.6 4.4-1.6 6 0\"/>","grad":"<path d=\"M22 10L12 5 2 10l10 5z\"/><path d=\"M6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6\"/>","warn":"<path d=\"M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01\"/>","vol":"<path d=\"M11 5L6 9H2v6h4l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14\"/>","mute":"<path d=\"M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6\"/>","moon":"<path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>","book":"<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z\"/><path d=\"M4 19.5V22h16\"/>","cookie":"<path d=\"M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z\"/><path d=\"M8.5 8.5h.01M11 15h.01M16 16h.01\"/>","x":"<path d=\"M18 6L6 18M6 6l12 12\"/>","expand":"<path d=\"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7\"/>","shrink":"<path d=\"M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7\"/>"},M={"🎤":"mic","🎙":"mic","🔇":"micoff","🎚":"sliders","📷":"cam","💬":"chat","✋":"hand","🙋":"hand","👋":"hand","☕":"coffee","🚪":"leave","🖥":"screen","🔗":"link","📋":"clip","🔑":"key","🔄":"refresh","🎲":"dice","▶":"play","📅":"cal","🔐":"lock","🖼":"image","🪪":"id","🗓":"grad","⚠":"warn","🔊":"vol","🔈":"mute","🌙":"moon","☀":"sun","📖":"book","🍪":"cookie","✕":"x","⛶":"expand","⤡":"shrink"};
+(function(){const I={"mic":"<rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8\"/>","micoff":"<path d=\"M9 9v2a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.8M5 11a7 7 0 0 0 11.3 5.5M19 11a7 7 0 0 1-.6 2.8M12 18v4M8 22h8M3 3l18 18\"/>","cam":"<path d=\"M23 7l-7 5 7 5z\"/><rect x=\"1\" y=\"5\" width=\"15\" height=\"14\" rx=\"3\"/>","chat":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>","hand":"<path d=\"M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.4 16a2 2 0 0 1 3.2-2.4L8 15\"/>","coffee":"<path d=\"M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v3M10 2v3M14 2v3\"/>","leave":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9\"/>","screen":"<rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/>","link":"<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>","clip":"<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M10.8 12.2L21 2M16 7l3 3\"/>","refresh":"<path d=\"M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5\"/>","dice":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01\"/>","play":"<path d=\"M7 4l13 8-13 8z\"/>","cal":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>","lock":"<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"3\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>","sliders":"<path d=\"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6\"/>","image":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M21 15l-5-5L5 21\"/>","id":"<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><circle cx=\"8\" cy=\"11\" r=\"2\"/><path d=\"M14 10h5M14 14h4M5 16c.6-1.6 4.4-1.6 6 0\"/>","grad":"<path d=\"M22 10L12 5 2 10l10 5z\"/><path d=\"M6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6\"/>","warn":"<path d=\"M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01\"/>","vol":"<path d=\"M11 5L6 9H2v6h4l5 4z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14\"/>","mute":"<path d=\"M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6\"/>","moon":"<path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>","book":"<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z\"/><path d=\"M4 19.5V22h16\"/>","cookie":"<path d=\"M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z\"/><path d=\"M8.5 8.5h.01M11 15h.01M16 16h.01\"/>","x":"<path d=\"M18 6L6 18M6 6l12 12\"/>","expand":"<path d=\"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7\"/>","shrink":"<path d=\"M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7\"/>"},M={"🎤":"mic","🎙":"mic","🔇":"micoff","🎚":"sliders","📷":"cam","💬":"chat","✋":"hand","🙋":"hand","👋":"hand","☕":"coffee","🚪":"leave","🖥":"screen","🔗":"link","📋":"clip","🔑":"key","🔄":"refresh","🎲":"dice","▶":"play","📅":"cal","🔐":"lock","🖼":"image","🪪":"id","🎓":"grad","⚠":"warn","🔊":"vol","🔈":"mute","🌙":"moon","☀":"sun","📖":"book","🍪":"cookie","✕":"x","⛶":"expand","⤡":"shrink"};
 const re=new RegExp('('+Object.keys(M).join('|')+')\\uFE0F?','g');
 const svg=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>';window.NIC=svg;
 const skip='.av,#avg,script,style,textarea,option,title';
@@ -523,19 +596,19 @@ function setStatus(s,m){S.status=s;if(m)log(m);sync(true)}
 async function initDb(){
   try{
     const user=await claude.use('user'),db=await claude.use('db');
-    if(!db){$('dbnote').textContent='Live sharing is unavailable here, so the host dashboard will only show this device.';return}
+    if(!db){$('dbnote').textContent='Live sharing is unavailable here, so the teacher dashboard will only show this device.';return}
     S.db=db;try{S.uid=await user.id()}catch(e){}
     let t=false;try{t=(await user.canEdit())||(await user.isOwner())}catch(e){}
     S.canHost=t;
-    $('dbnote').textContent=t?'You can open the host dashboard.':'Live sharing on. Your host can see your attendance status.';
+    $('dbnote').textContent=t?'You can open the teacher dashboard.':'Live sharing on. Your teacher can see your attendance status.';
     applyHash(true);
   }catch(e){$('dbnote').textContent='Live sharing is unavailable here.'}
 }
 const MEETBUSY='You are already in a meeting. Leave it first. You can only be in one meeting at a time.';
 function meetMsg(r){
   if(r&&r.error==='busy')return 'You are already in a meeting ('+r.code+(r.role==='t'?', as the host':', as an attendant')+'). Leave it first. You can only be in one meeting at a time.';
-  if(r&&r.error==='host')return 'You are the host of this meeting, so you can’t join it as an attendant too.';
-  if(r&&r.error==='nf')return 'That meeting was not found.';
+  if(r&&r.error==='host')return 'You are the host of this class, so you can’t join it as an attendant too.';
+  if(r&&r.error==='nf')return 'That class was not found.';
   return 'Could not enter the meeting. Try again.';
 }
 function leaveMeet(){if(!S.meeting)return;S.meeting=false;if(S.db&&S.db.unmeet)S.db.unmeet()}
@@ -553,7 +626,7 @@ function watchStudents(){
     const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.hand?1:0)-(a.hand?1:0)||a.name.localeCompare(b.name));
     S.rows=rows.filter(r=>r.status!=='waiting');syncPeers(S.rows);renderRoster();const now=Date.now(),c={present:0,break:0,warn:0,absent:0};
     const list=$('list');list.textContent='';
-    if(!rows.length)list.innerHTML='<div class="mu">Waiting for attendants to join…</div>';
+    if(!rows.length)list.innerHTML='<div class="mu">Waiting for students / attendants to join…</div>';
     const wl=$('wl');wl.textContent='';
     const w=rows.filter(r=>r.status==='waiting');
     if(w.length){const h=document.createElement('div');h.className='mu';h.textContent='Waiting room ('+w.length+')';wl.append(h)}
@@ -576,7 +649,7 @@ function watchStudents(){
     });
     $('sum').innerHTML='';
     [['Present',c.present],['Break',c.break],['Warning',c.warn],['Absent',c.absent]].forEach(([k,v])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=v;d.append(b,k);$('sum').append(d)});
-  },()=>{$('list').textContent='Could not load attendants.'});
+  },()=>{$('list').textContent='Could not load students / attendants.'});
 }
 
 /* ---------- detection ---------- */
@@ -589,7 +662,7 @@ async function start(){
     $('sensor').textContent='Front camera active · '+(S.fd?'face + motion':'motion')+' detection';
   }catch(e){S.cam=false;$('sim').disabled=false;$('sensor').textContent='Camera unavailable here. Use the simulation checkbox.'}
   Object.assign(S,{on:true,breaks:3,idle:0,ret:0,seen:0,prev:null,absentAt:0,pool:900,lt:0,nextChk:300+Math.random()*600,chk:0,ok:0,miss:0});
-  $('log').textContent='';setStatus('present','Meeting started.');
+  $('log').textContent='';setStatus('present','Class started.');
   $('brk').disabled=false;$('end').disabled=false;watchSelf();
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
 }
@@ -629,22 +702,22 @@ function watchSelf(){
     const d=s.exists?s.data():null;
     if(d&&d.lower&&d.lower>S.lw){S.lw=d.lower;S.hand=false;$('bHand').classList.remove('on')}
     if(d&&d.admit===true&&S.status==='waiting')admitMe();
-    if(d&&d.deny===true&&S.status==='waiting'){toast('The host declined your request.');S.db.collection('students').doc(S.uid).delete().catch(()=>{});back()}
-    if(d&&d.excuse&&d.excuse>S.exc){S.exc=d.excuse;if(S.status==='absent'){S.pool=Math.max(S.pool,300);S.seen=0;setStatus('present','Your host excused you. 5:00 of break time restored.')}}
+    if(d&&d.deny===true&&S.status==='waiting'){toast('The teacher declined your request.');S.db.collection('students').doc(S.uid).delete().catch(()=>{});back()}
+    if(d&&d.excuse&&d.excuse>S.exc){S.exc=d.excuse;if(S.status==='absent'){S.pool=Math.max(S.pool,300);S.seen=0;setStatus('present','Your teacher excused you. 5:00 of break time restored.')}}
   },()=>{});
 }
 function end(){
   S.on=false;S.chk=0;$('chk').classList.add('hide');if(S.stream)S.stream.getTracks().forEach(t=>t.stop());
-  const fin=S.status==='absent'?'ABSENT':'PRESENT';log('Meeting ended. Final: '+fin);
+  const fin=S.status==='absent'?'ABSENT':'PRESENT';log('Class ended. Final: '+fin);
   if(S.status!=='absent')S.status='left';sync(true);
   $('start').disabled=false;$('brk').disabled=true;$('end').disabled=true;$('ebrk').classList.add('hide');$('brk').classList.remove('hide');$('bBrk').innerHTML='<span>☕</span>Break';$('bBrk').disabled=true;
-  $('status').textContent='Meeting ended';$('detail').textContent='Final attendance: '+fin;$('warn').style.display='none';document.title='NELTIA Workplace';
+  $('status').textContent='Class ended';$('detail').textContent='Final attendance: '+fin;$('warn').style.display='none';document.title='PresenceClass';
 }
 function tick(){
   if(!S.on)return;
   const t=performance.now(),real=Math.min((t-(S.lt||t))/1000,5);S.lt=t;
-  const dt=real,v=motion();
-  const th=0.03-(S.sens||6)*0.0022;
+  const dt=real*(+$('speed').value),v=motion();
+  const th=0.03-(+$('sens').value)*0.0022;
   S.moving=S.cam?v>th:v>0;faceCheck();
   if(S.blocked)S.face=false;
   const here=!S.blocked&&(S.moving||S.face);
@@ -672,11 +745,11 @@ function render(){
   $('dot').style.background='var('+COL[s]+')';
   const warn=(s==='warning'||(s==='returning'&&S.seen>=CAN_SEE));
   $('warn').style.display=warn?'flex':'none';
-  document.title=warn&&Math.floor(Date.now()/700)%2?'⚠️ NOT DETECTED':'NELTIA Workplace';
+  document.title=warn&&Math.floor(Date.now()/700)%2?'⚠️ NOT DETECTED':'PresenceClass';
   if(warn)$('warnT').textContent=(S.blocked?'Your camera is covered or too dark. ':'Come back to the camera. ')+'Break time left: '+fmt(S.pool)+'.';
   const T={present:['Present','Detecting you. Break time left '+fmt(S.pool)+'.'],warning:['Not detected','Break time left '+fmt(S.pool)+'.'],
     break:['On break','Break ends in '+fmt(S.left)+' · total left '+fmt(S.pool)],returning:['Break over','Break time left '+fmt(S.pool)+'.'],
-    absent:['Marked absent','Rejoining won’t change this. Only your host can excuse you.']}[s];
+    absent:['Marked absent','Rejoining won’t change this. Only your teacher can excuse you.']}[s];
   if(T){$('status').textContent=T[0];$('detail').textContent=T[1]}
   $('prog').style.width=((1-S.pool/900)*100)+'%';
   $('pips').innerHTML=[0,1,2].map(i=>'<div class="pip'+(i<S.breaks?'':' u')+'"></div>').join('');
@@ -720,7 +793,7 @@ async function shareScreen(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){toast('Screen sharing needs a computer browser, not iPhone.');return}
   try{S.ss=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30,max:30},width:{ideal:1600,max:1920},height:{ideal:900,max:1080}},audio:true})}catch(e){toast('Screen sharing was blocked or cancelled. Try opening the page link in its own browser tab.');return}
   S.ss.getVideoTracks()[0].onended=stopShare;
-  $('tShare').textContent='⏹ Stop sharing';rebuild();toast('Sharing your screen with the meeting.');
+  $('tShare').textContent='⏹ Stop sharing';rebuild();toast('Sharing your screen with the class.');
 }
 function stopShare(){if(S.ss){S.ss.getTracks().forEach(t=>t.stop());S.ss=null}$('tShare').textContent='🖥 Share screen';if(S.role==='t')rebuild()}
 function meterOff(){clearInterval(S.mti);if(S.mctx){try{S.mctx.close()}catch(e){}S.mctx=null}$('hmw').classList.add('hide');$('hmeter').style.width='0'}
@@ -752,7 +825,7 @@ function watchSig(){
       if(p&&x.answer&&x.oid===p.oid&&!p.done){p.done=true;p.pc.setRemoteDescription({type:'answer',sdp:x.answer}).catch(()=>{})}})
   },()=>{});
 }
-function showMedia(){const v=!!(S.rv&&S.rv.getVideoTracks().length>0);$('enl').classList.toggle('hide',!v);$('rot').classList.toggle('hide',!v);if(!v)scBig(false);$('scr').style.display=v?'block':'none';$('scl').textContent=v?'🖥 Host’s screen':'🎙 Host is speaking'}
+function showMedia(){const v=!!(S.rv&&S.rv.getVideoTracks().length>0);$('enl').classList.toggle('hide',!v);$('rot').classList.toggle('hide',!v);if(!v)scBig(false);$('scr').style.display=v?'block':'none';$('scl').textContent=v?'🖥 Teacher’s screen':'🎙 Teacher is speaking'}
 function scSync(){$('scSt').textContent=$('status').textContent+(S.hand?' · ✋':'');$('scDot').style.background=$('dot').style.background||'var(--mu)'}
 const SBI={
  vol:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg>',
@@ -819,7 +892,7 @@ async function answerOffer(d){
 function setMic(){if(S.mst){S.mst.getTracks().forEach(t=>t.stop());S.mst=null}S.mt=null;S.micOn=false;if(S.mtx)S.mtx.sender.replaceTrack(null).catch(()=>{});$('bMic').classList.add('off');sync(true)}
 async function stuMic(){
   const m=S.mm||'opt';
-  if(m==='off'){toast('The host has turned attendant microphones off.');return}
+  if(m==='off'){toast('The host has turned student / attendant microphones off.');return}
   if(S.micOn){if(m==='req'){toast('The host requires your microphone to stay on.');return}setMic();toast('Mic off.');return}
   try{S.mst=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});S.mt=S.mst.getAudioTracks()[0]}catch(e){toast('Microphone blocked. Allow it in your browser settings.');return}
   if(S.mtx)S.mtx.sender.replaceTrack(S.mt).catch(()=>{});
@@ -830,8 +903,8 @@ function watchScreen(){
   S.u4=S.db.collection('sig').doc(S.room+'_'+S.uid).onSnapshot(s=>{const d=s.exists?s.data():null;if(d&&d.offer&&!d.answer&&d.oid!==S.lo)answerOffer(d)},()=>{});
   S.u5=S.db.collection('rooms').doc(S.room).onSnapshot(s=>{const d=s.exists?s.data():null;if(!d)return;
     if(!d.sharing){scBig(false);$('scrC').classList.add('hide');$('scr').srcObject=null;$('hAud').srcObject=null}
-    if(d.live===false&&S.role==='s'&&!S.endedShown){S.endedShown=true;toast('The host ended the meeting.');setTimeout(()=>{if(S.role==='s')back()},1800)}
-    S.sens=d.sens||6;S.mm=d.micmode||'opt';$('bMic').classList.toggle('lock',S.mm==='off');
+    if(d.live===false&&S.role==='s'&&!S.endedShown){S.endedShown=true;toast('The host ended the class.');setTimeout(()=>{if(S.role==='s')back()},1800)}
+    S.mm=d.micmode||'opt';$('bMic').classList.toggle('lock',S.mm==='off');
     if(S.mm==='off'&&S.micOn)setMic();
     $('mreq').classList.toggle('hide',!(S.mm==='req'&&!S.micOn));
   },()=>{});
@@ -874,7 +947,7 @@ function watchChat(){
   if(!S.db)return;
   S.u2=S.db.collection('chat').where('room','==',S.room).onSnapshot(snap=>{
     const ms=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.ts-b.ts).slice(-60),ul=$('msgs');ul.textContent='';
-    ms.forEach(m=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=m.name+(m.t?' (host)':'');if(m.t)b.style.color='var(--ac)';li.append(b,m.text);ul.append(li)});
+    ms.forEach(m=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=m.name+(m.t?' (teacher)':'');if(m.t)b.style.color='var(--ac)';li.append(b,m.text);ul.append(li)});
     ul.scrollTop=ul.scrollHeight;
     const l=ms[ms.length-1];
     if(l&&S.cn&&l.id!==S.cn&&l.uid!==S.uid&&$('chatP').classList.contains('hide'))toast('💬 '+l.name+': '+String(l.text).slice(0,40));
@@ -893,21 +966,21 @@ async function enter(role){
   if(role==='s'&&!$('name').value.trim()){$('name').focus();return}
   if(role==='t'){
     S.room=Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
-    if(S.db){try{await S.db.collection('rooms').doc(S.room).set({created:Date.now()})}catch(e){note.textContent='Could not create the meeting.';return}}
+    if(S.db){try{await S.db.collection('rooms').doc(S.room).set({created:Date.now()})}catch(e){note.textContent='Could not create the class.';return}}
   }else{
     S.room=$('code').value.trim().toUpperCase();
     if(S.db){
-      if(!S.room){$('code').focus();note.textContent='Enter the meeting code from your host.';return}
+      if(!S.room){$('code').focus();note.textContent='Enter the class code from your teacher.';return}
       const pw=$('pw').value.trim();
       try{const j=await S.db.join(S.room,pw?await hpw(S.room,pw):'',S.lkey?await hpw('L'+S.room,S.lkey):'');
-        if(j.error==='nf'){note.textContent='That meeting code was not found.';return}
+        if(j.error==='nf'){note.textContent='That class code was not found.';return}
         if(j.error==='host'){note.textContent=meetMsg(j);return}
         if(j.error==='rate'){note.textContent='Too many wrong tries. Wait a few minutes.';return}
-        if(j.error==='pw'){$('pw').classList.remove('hide');if(!pw)$('pw').focus();note.textContent=!pw?(S.lkey?'This link is no longer valid. Enter the meeting password.':'Enter the meeting password.'):'Wrong password for this meeting code.';return}
+        if(j.error==='pw'){$('pw').classList.remove('hide');if(!pw)$('pw').focus();note.textContent=!pw?(S.lkey?'This link is no longer valid. Enter the class password.':'Enter the class password.'):'Wrong password for this class code.';return}
         const d=j.room;
-        S.wr=d.wr===true;S.live=d.live===true;S.rt=d.title||'Class';S.rw=d.when||0;S.sens=d.sens||6;S.mm=d.micmode||'opt';S.reqPic=d.reqPic===true;S.reqId=d.reqId===true;
-        if(S.reqId&&!S.sid){note.textContent='This meeting needs your index number / ID. Enter it above.';return}
-        if(S.reqPic&&!S.pic&&!S.av){note.textContent='This meeting needs a profile picture or avatar. Open the ☰ menu to add one.';return}}catch(e){note.textContent='Could not check the code.';return}
+        S.wr=d.wr===true;S.live=d.live===true;S.rt=d.title||'Class';S.rw=d.when||0;S.mm=d.micmode||'opt';S.reqPic=d.reqPic===true;S.reqId=d.reqId===true;
+        if(S.reqId&&!S.sid){note.textContent='This class needs your index number / ID. Enter it above.';return}
+        if(S.reqPic&&!S.pic&&!S.av){note.textContent='This class needs a profile picture or avatar. Open the ☰ menu to add one.';return}}catch(e){note.textContent='Could not check the code.';return}
     }
   }
   if(role==='s'&&S.db){const mr=await S.db.meet(S.room,'s').catch(()=>({error:'x'}));if(mr&&mr.error){note.textContent=meetMsg(mr);return}S.meeting=true}
@@ -947,8 +1020,8 @@ function pick(role,from){if(S.meeting){toast(MEETBUSY);return}S.from=from||'home
   if(h){hostOpen();return}
   $('home').classList.add('hide');$('join').classList.remove('hide');document.body.classList.remove('hm');
   $('code').classList.toggle('hide',h);$('bs').classList.toggle('hide',h);$('bt').classList.toggle('hide',!h);
-  $('jt').textContent=h?'Start a meeting':'Join a meeting';
-  $('dbnote').textContent=(h&&S.db&&S.canHost===false)?'Log in with a Host account to host a meeting.':'';
+  $('jt').textContent=h?'Start a class':'Join a class';
+  $('dbnote').textContent=(h&&S.db&&S.canHost===false)?'Log in with a Host account to host a class.':'';
 }
 let tm=LS.get('pc-theme')||'light';
 theme(tm);
@@ -1100,7 +1173,7 @@ function whenTxt(w){return w?new Date(w).toLocaleString([],{weekday:'short',mont
 function hostOpen(){
   $('home').classList.add('hide');$('welc').classList.add('hide');$('hostp').classList.remove('hide');document.body.classList.remove('hm');
   S.role='t';$('hn').value=(S.acct&&S.acct.name)||$('hn').value||$('name').value||'';if(!$('pwh').value)$('pwh').value=gp(8);if(!$('cdh').value)$('cdh').value=gp(6);
-  $('hpn').textContent=(S.db&&S.canHost===false)?'Log in with a Host account to host a meeting.':'';
+  $('hpn').textContent=(S.db&&S.canHost===false)?'Log in with a Host account to host a class.':'';
   watchMine();
 }
 function watchMine(){
@@ -1108,11 +1181,11 @@ function watchMine(){
   S.u6=S.db.collection('rooms').where('host','==',S.uid).onSnapshot(snap=>{
     const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.when>0||Date.now()-r.created<86400000).sort((a,b)=>(a.when||a.created)-(b.when||b.created));
     const el=$('mine');el.textContent='';
-    if(!rows.length){el.textContent='No meetings yet.';return}
+    if(!rows.length){el.textContent='No classes yet.';return}
     rows.forEach(r=>{
       const x=document.createElement('div');x.style.cssText='display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap';
       const t=document.createElement('div');t.style.flex='1';const b=document.createElement('b');b.textContent=r.title||'Class';b.style.color='var(--tx)';
-      const s=document.createElement('div');s.className='mu';s.textContent=r.id+' · '+(r.when?whenTxt(r.when):'Instant meeting');t.append(b,s);
+      const s=document.createElement('div');s.className='mu';s.textContent=r.id+' · '+(r.when?whenTxt(r.when):'Instant class');t.append(b,s);
       const st=document.createElement('button');st.style.padding='4px 12px';st.textContent='Start';st.onclick=()=>openDash(r.id);
       const iv=document.createElement('button');iv.className='g';iv.style.padding='4px 12px';iv.textContent='Invite';iv.onclick=()=>showInvite(r.id,r);
       const dl=document.createElement('button');dl.className='g';dl.style.padding='4px 10px';dl.textContent='✕';dl.onclick=()=>S.db.collection('rooms').doc(r.id).delete().catch(()=>{});
@@ -1123,14 +1196,14 @@ function watchMine(){
 async function createClass(now){
   const note=$('hpn');note.textContent='';
   if(!S.db){note.textContent='Could not reach the server. Check your connection and refresh.';return}
-  if(S.canHost===false){note.textContent='Log in with a Host account to host a meeting.';return}
+  if(S.canHost===false){note.textContent='Log in with a Host account to host a class.';return}
   const name=$('hn').value.trim()||'Teacher',pw=$('pwh').value.trim().toUpperCase(),title=$('ttl').value.trim()||'Class';
   if(pw.length<4){note.textContent='Use a password of at least 4 characters.';return}
   let when=0;if(!now){const dv=$('whn').value;if(!dv){note.textContent='Pick a date and time to schedule.';return}when=new Date(dv).getTime()}
   S.name=name;$('name').value=name;paintMe();
   let code=($('cdh').value||gp(6)).toUpperCase();try{const ex=await S.db.collection('rooms').doc(code).get();if(ex.exists)code=gp(6)}catch(e){}
   const lkey=gp(10);
-  try{await S.db.collection('rooms').doc(code).set({host:S.uid,hname:name,title,when,ph:await hpw(code,pw),lk:await hpw('L'+code,lkey),live:false,created:Date.now(),reqPic:$('rqp').checked,reqId:$('rqi').checked,micmode:$('mmc').value})}catch(e){note.textContent='Could not create the meeting.';return}
+  try{await S.db.collection('rooms').doc(code).set({host:S.uid,hname:name,title,when,ph:await hpw(code,pw),lk:await hpw('L'+code,lkey),live:false,created:Date.now(),reqPic:$('rqp').checked,reqId:$('rqi').checked,micmode:$('mmc').value})}catch(e){note.textContent='Could not create the class.';return}
   PWS[code]=pw;LS.set('pc-pw-'+code,pw);LKS[code]=lkey;LS.set('pc-lk-'+code,lkey);
   if(now)openDash(code);else{showInvite(code,{title,when});$('whn').value='';$('ttl').value='';$('pwh').value=gp(8);$('cdh').value=gp(6)}
 }
@@ -1149,7 +1222,7 @@ async function openDash(code){
   S.name=$('hn').value.trim()||S.name||'Teacher';$('name').value=S.name;paintMe();
   S.room=code;S.role='t';
   await S.db.collection('rooms').doc(code).update({live:true}).catch(()=>{});
-  try{const r=await S.db.collection('rooms').doc(code).get();$('wr').checked=!!(r.exists&&r.data().wr);$('mm').value=(r.exists&&r.data().micmode)||'opt';segSync('mm');$('sens').value=$('sensV').textContent=(r.exists&&r.data().sens)||6}catch(e){}
+  try{const r=await S.db.collection('rooms').doc(code).get();$('wr').checked=!!(r.exists&&r.data().wr);$('mm').value=(r.exists&&r.data().micmode)||'opt';segSync('mm')}catch(e){}
   $('hostp').classList.add('hide');$('inv').classList.add('hide');$('tchView').classList.remove('hide');S.cs=Date.now();
   document.querySelectorAll('.rc').forEach(e=>e.textContent=code);paintPw(code);
   watchStudents();watchChat();watchSig();
@@ -1188,7 +1261,7 @@ function renderRoster(){
 $('tRos').onclick=()=>{$('rosP').classList.remove('hide');renderRoster()};
 $('rx').onclick=()=>$('rosP').classList.add('hide');
 $('rf').querySelectorAll('button').forEach(b=>b.onclick=()=>{rosF=b.dataset.v;$('rf').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderRoster()});
-const SEGN={off:'Attendants can’t turn their mic on.',opt:'Mics start off. Attendants unmute themselves when you ask a question.',req:'Attendants must keep their mic on.'};
+const SEGN={off:'Students / attendants can’t turn their mic on.',opt:'Mics start off. Students / attendants unmute themselves when you ask a question.',req:'Students / attendants must keep their mic on.'};
 function segSync(sg){sg=typeof sg==='string'?document.querySelector('.seg[data-for="'+sg+'"]'):sg;const sel=$(sg.dataset.for);sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===sel.value));const n=sg.parentElement.querySelector('.seg-note');if(n)n.textContent=SEGN[sel.value]||''}
 document.querySelectorAll('.seg[data-for]').forEach(sg=>{sg.querySelectorAll('button').forEach(b=>b.onclick=()=>{const sel=$(sg.dataset.for);sel.value=b.dataset.v;sel.dispatchEvent(new Event('change'));segSync(sg)});segSync(sg)});
 [$('pw'),$('wpw'),$('pwh')].forEach(el=>{el.oninput=()=>{const p=el.selectionStart;el.value=el.value.toUpperCase();try{el.setSelectionRange(p,p)}catch(e){}}});
@@ -1199,15 +1272,15 @@ $('hnow').onclick=()=>createClass(true);$('hsch').onclick=()=>createClass(false)
 $('hpb').onclick=()=>{$('hostp').classList.add('hide');if(S.u6){S.u6();S.u6=null}$(S.acct?'home':S.from==='welc'?'welc':'home').classList.remove('hide');document.body.classList.add('hm')};
 $('ib').onclick=()=>{$('inv').classList.add('hide');if(S.invDash){S.invDash=false;$('tchView').classList.remove('hide')}else $('hostp').classList.remove('hide')};
 const cpy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast('Copy was blocked. Select the link above and copy it by hand.')}};
-$('icl').onclick=()=>cpy(linkFor(S.ic),LKS[S.ic]||LS.get('pc-lk-'+S.ic)?'Meeting link copied. It joins without a password.':'Copied. This link still needs the password. Tap New link for a no-password link.');
+$('icl').onclick=()=>cpy(linkFor(S.ic),LKS[S.ic]||LS.get('pc-lk-'+S.ic)?'Class link copied. It joins without a password.':'Copied. This link still needs the password. Tap New link for a no-password link.');
 $('ilk').onclick=async()=>{const k=gp(10);try{await S.db.collection('rooms').doc(S.ic).update({lk:await hpw('L'+S.ic,k)});LKS[S.ic]=k;LS.set('pc-lk-'+S.ic,k);$('il').textContent=linkFor(S.ic);$('il2').textContent='Anyone with this link joins without a password. Share it only with people you invited.';toast('New link made. The old link no longer works.')}catch(e){toast('Could not make a new link.')}};
-$('tCp').onclick=async()=>{try{await ensureKey(S.room);cpy(linkFor(S.room),'Meeting link copied. Attendants join without a password.')}catch(e){toast('Could not make the link.')}};
-$('tCc').onclick=()=>{const pw=PWS[S.room]||LS.get('pc-pw-'+S.room);cpy('Meeting code: '+S.room+(pw?'\nPassword: '+pw:''),pw?'Meeting code and password copied.':'Meeting code copied. Tap New password to make a password.')};
-$('tNp').onclick=async()=>{const pw=gp(8);try{await S.db.collection('rooms').doc(S.room).update({ph:await hpw(S.room,pw)});PWS[S.room]=pw;LS.set('pc-pw-'+S.room,pw);paintPw(S.room);toast('New password set. It only works with this meeting code.')}catch(e){toast('Could not change the password.')}};
+$('tCp').onclick=async()=>{try{await ensureKey(S.room);cpy(linkFor(S.room),'Class link copied. Attendants join without a password.')}catch(e){toast('Could not make the link.')}};
+$('tCc').onclick=()=>{const pw=PWS[S.room]||LS.get('pc-pw-'+S.room);cpy('Class code: '+S.room+(pw?'\nPassword: '+pw:''),pw?'Class code and password copied.':'Class code copied. Tap New password to make a password.')};
+$('tNp').onclick=async()=>{const pw=gp(8);try{await S.db.collection('rooms').doc(S.room).update({ph:await hpw(S.room,pw)});PWS[S.room]=pw;LS.set('pc-pw-'+S.room,pw);paintPw(S.room);toast('New password set. It only works with this class code.')}catch(e){toast('Could not change the password.')}};
 $('tInv').onclick=async()=>{let r={};try{const d=await S.db.collection('rooms').doc(S.room).get();if(d.exists)r=d.data()}catch(e){}$('tchView').classList.add('hide');showInvite(S.room,r);$('ist').classList.add('hide');S.invDash=true};
 $('ist').onclick=()=>openDash(S.ic);
 $('icp').onclick=async()=>{const t=S.it+'\n'+(S.iwh?'When: '+whenTxt(S.iwh)+'\n':'')+'Link: '+linkFor(S.ic)+'\nClass code: '+S.ic+'\nPassword: '+$('ip').textContent;try{await navigator.clipboard.writeText(t);toast('Invite copied.')}catch(e){toast('Copy was blocked. Select the details and copy them by hand.')}};
-$('inp').onclick=async()=>{const pw=gp(8);try{await S.db.collection('rooms').doc(S.ic).update({ph:await hpw(S.ic,pw)});PWS[S.ic]=pw;LS.set('pc-pw-'+S.ic,pw);$('ip').textContent=pw;paintPw(S.ic);toast('New password set. It only works with this meeting code.')}catch(e){toast('Could not change the password.')}};
+$('inp').onclick=async()=>{const pw=gp(8);try{await S.db.collection('rooms').doc(S.ic).update({ph:await hpw(S.ic,pw)});PWS[S.ic]=pw;LS.set('pc-pw-'+S.ic,pw);$('ip').textContent=pw;paintPw(S.ic);toast('New password set. It only works with this class code.')}catch(e){toast('Could not change the password.')}};
 function applyHash(auto){
   const m=(location.hash||'').replace('#','').toUpperCase().match(/^([A-Z0-9]{4,8})(?:-([A-Z0-9]{4,20}))?$/);if(!m)return;
   if(S.meeting){if(auto!==true)toast(MEETBUSY);return}
@@ -1222,13 +1295,11 @@ $('ckd').onclick=()=>{S.consent='n';LS.set('pc-consent','n');['pc-theme','pc-pic
 $('ckm').onclick=()=>{menu(false);$('ck').classList.remove('hide')};
 $('gm').onclick=()=>{menu(false);$('guide').classList.remove('hide')};$('wg').onclick=()=>$('guide').classList.remove('hide');$('gx').onclick=()=>$('guide').classList.add('hide');
 $('gc').onchange=()=>{$('gallow').disabled=!$('gc').checked};
-$('sens').oninput=()=>{$('sensV').textContent=$('sens').value};
-$('sens').onchange=()=>{if(S.db&&S.room)S.db.collection('rooms').doc(S.room).update({sens:+$('sens').value}).catch(()=>{})};
 $('wr').onchange=()=>{if(S.db&&S.room)S.db.collection('rooms').doc(S.room).update({wr:$('wr').checked}).catch(()=>{})};
 /* Leave-class confirmation pop-up */
 let lvAct=null;
 function askLeave(kind,onYes){
-  const m={end:['Leave this meeting?','Your attendance will be finalised as it is now and tracking will stop.','Leave meeting'],back:['Leave this meeting?','You will leave the meeting and go back to the home screen.','Leave meeting'],wait:['Leave the waiting room?','You will lose your place and the host will no longer see you waiting.','Leave']}[kind]||['Leave this meeting?','Are you sure you want to leave?','Leave'];
+  const m={end:['Leave this class?','Your attendance will be finalised as it is now and tracking will stop.','Leave class'],back:['Leave this class?','You will leave the class and go back to the home screen.','Leave class'],wait:['Leave the waiting room?','You will lose your place and the host will no longer see you waiting.','Leave']}[kind]||['Leave this class?','Are you sure you want to leave?','Leave'];
   $('lvT').textContent=m[0];$('lvD').textContent=m[1];$('lvY').textContent=m[2];lvAct=onYes;$('lvM').classList.remove('hide');$('lvN').focus();
 }
 function lvClose(){$('lvM').classList.add('hide');lvAct=null}
@@ -1243,10 +1314,10 @@ window.addEventListener('beforeunload',e=>{if(S.role==='t'&&S.room&&!$('tchView'
 const openChat=()=>{$('chatP').classList.toggle('hide');$('cin').focus()};
 $('bChat').onclick=openChat;$('tChat').onclick=openChat;$('cx').onclick=()=>$('chatP').classList.add('hide');
 $('csend').onclick=sendChat;$('cin').onkeydown=e=>{if(e.key==='Enter')sendChat()};
-$('bHand').onclick=()=>{S.hand=!S.hand;$('bHand').classList.toggle('on',S.hand);sync(true);toast(S.hand?'Hand raised. Your host can see it.':'Hand lowered.')};
+$('bHand').onclick=()=>{S.hand=!S.hand;$('bHand').classList.toggle('on',S.hand);sync(true);toast(S.hand?'Hand raised. Your teacher can see it.':'Hand lowered.')};
 $('bCam').onclick=()=>toast('Camera stays on for attendance detection.');
 $('bBrk').onclick=()=>{if(S.status==='break'||S.status==='returning')endBreak();else takeBreak()};
-$('bEnd').onclick=()=>{if(S.on)askLeave('end',end);else toast('Meeting has not started yet.')};
+$('bEnd').onclick=()=>{if(S.on)askLeave('end',end);else toast('Class has not started yet.')};
 setInterval(()=>{if(!S.cs)return;const t=Math.floor((Date.now()-S.cs)/1000);document.querySelectorAll('.clk').forEach(e=>e.textContent=fmt(t))},1000);
 $('start').onclick=start;$('brk').onclick=takeBreak;$('ebrk').onclick=endBreak;$('end').onclick=()=>askLeave('end',end);
 $('reset').onclick=async()=>{if(!S.db)return;try{const s=await S.db.collection('students').where('room','==',S.room).get();await Promise.all(s.docs.map(d=>d.ref?d.ref.delete():S.db.collection('students').doc(d.id).delete()))}catch(e){}};
